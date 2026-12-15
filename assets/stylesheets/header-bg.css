@@ -1,0 +1,28 @@
+/* Header background image under a translucent veil.
+   Higher veil number = fainter image (light 0.85, dark 0.7). */
+.md-header {
+  background-image:
+    linear-gradient(rgba(237, 237, 237, 0.85), rgba(237, 237, 237, 0.85)),
+    url("../images/header-bg.webp");
+  background-size: cover;
+  background-position: center;
+}
+[data-md-color-scheme="slate"] .md-header {
+  background-image:
+    linear-gradient(rgba(42, 45, 51, 0.7), rgba(42, 45, 51, 0.7)),
+    url("../images/header-bg.webp");
+}
+
+/* Same background on the bottom support bar */
+.md-footer-meta {
+  background-image:
+    linear-gradient(rgba(237, 237, 237, 0.85), rgba(237, 237, 237, 0.85)),
+    url("../images/header-bg.webp");
+  background-size: cover;
+  background-position: center;
+}
+[data-md-color-scheme="slate"] .md-footer-meta {
+  background-image:
+    linear-gradient(rgba(42, 45, 51, 0.7), rgba(42, 45, 51, 0.7)),
+    url("../images/header-bg.webp");
+}

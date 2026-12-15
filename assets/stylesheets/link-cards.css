@@ -1,0 +1,148 @@
+/* Link preview cards ([card](URL) in Markdown, see extensions/link_cards.py) */
+:root {
+  --pt-card-bg: #FCFCFA;
+  --pt-card-border: #BFEFD0;
+  --pt-card-text: #2B2B2B;
+  --pt-card-muted: #5F6368;
+  --pt-card-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  --pt-card-shadow-hover: 0 6px 18px rgba(0, 0, 0, 0.14);
+}
+
+[data-md-color-scheme="slate"] {
+  --pt-card-bg: #24272E;
+  --pt-card-border: #3A3E46;
+  --pt-card-text: #E6E6E6;
+  --pt-card-muted: #A8ADB7;
+  --pt-card-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+  --pt-card-shadow-hover: 0 6px 18px rgba(0, 0, 0, 0.5);
+}
+
+.md-typeset .link-card {
+  display: flex;
+  align-items: stretch;
+  margin: 1.2em 0;
+  overflow: hidden;
+  color: var(--pt-card-text);
+  background: var(--pt-card-bg);
+  border: 1px solid var(--brand-orange);
+  border-radius: 6px;
+  box-shadow: var(--pt-card-shadow);
+  text-decoration: none;
+  transition: box-shadow 0.2s, border-color 0.2s, transform 0.2s;
+}
+
+.md-typeset .link-card:hover,
+.md-typeset .link-card:focus-visible {
+  color: var(--pt-card-text);
+  box-shadow: var(--pt-card-shadow-hover);
+  transform: translateY(-2px);
+}
+
+.md-typeset .link-card__body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 0;
+  padding: 0.9rem 1.1rem;
+}
+
+.md-typeset .link-card__title {
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--pt-card-text);
+}
+
+.md-typeset .link-card:hover .link-card__title {
+  color: var(--brand-blue);
+}
+
+.md-typeset .link-card__desc {
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: var(--pt-card-muted);
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+}
+
+.md-typeset .link-card__meta {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: auto;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--brand-orange);
+}
+
+.md-typeset .link-card__icon {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+}
+
+.md-typeset .link-card__thumb {
+  position: relative;
+  flex: 0 0 9rem;
+  min-height: 7.5rem;  
+}
+
+.md-typeset .link-card__thumb img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;  
+  object-position: center top;
+}
+
+@media screen and (max-width: 44.9375em) {
+  .md-typeset .link-card {
+    flex-direction: column-reverse;
+  }
+
+  .md-typeset .link-card__thumb {
+    flex-basis: auto;
+    max-width: none;
+    aspect-ratio: 1200 / 630;
+  }
+}
+
+/* "Check out my video course!" label over the top-left corner of each card */
+.md-typeset .link-card-wrap {
+  position: relative;
+  margin: 1.8em 0 1.2em;
+}
+
+.md-typeset .link-card-wrap .link-card {
+  margin: 0;
+}
+
+.md-typeset .link-card-wrap::before {
+  content: "CHECK OUT MY VIDEO COURSE!";
+  position: absolute;
+  top: 0;
+  left: 1.2rem;
+  z-index: 1;
+  transform: translateY(-55%);
+  padding: 0.15rem 0.6rem;
+  font-family: var(--md-code-font-family);
+  font-size: 0.8rem;
+  font-style: italic;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--brand-orange);
+  background: var(--md-default-bg-color);
+  border: 2px solid var(--brand-orange);
+  border-radius: 4px;
+  pointer-events: none;
+  transition: transform 0.2s;
+}
+
+.md-typeset .link-card-wrap:has(.link-card:hover)::before,
+.md-typeset .link-card-wrap:has(.link-card:focus-visible)::before {
+  transform: translateY(calc(-55% - 2px));
+}

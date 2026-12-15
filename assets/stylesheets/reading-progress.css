@@ -1,0 +1,20 @@
+/* Reading progress bar: fills blue to orange along the bottom of the header,
+   under the post column only. reading-progress.js sets the position. */
+.md-header::before,
+.md-header::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: var(--pt-progress-left, 0);
+  width: var(--pt-progress-width, 100%);
+  height: 3px;
+  pointer-events: none;
+}
+/* Faint track so the line is always there */
+.md-header::before {
+  background: var(--pt-header-border);
+}
+.md-header::after {
+  background: linear-gradient(to right, #2992CF, #CB4B16);
+  clip-path: inset(0 calc(100% - var(--pt-progress, 0) * 100%) 0 0);
+}

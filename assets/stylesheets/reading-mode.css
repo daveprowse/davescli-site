@@ -1,0 +1,75 @@
+/* Full-screen reading toggle (top right of each post) */
+.pt-reading-toggle {
+  float: right;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin: 0.4rem 0 0 0.6rem;
+  padding: 0.25rem;
+  color: var(--md-default-fg-color--light);
+  background: none;
+  border: 1px solid var(--md-default-fg-color--lighter);
+  border-radius: 0.3rem;
+  cursor: pointer;
+  transition: color 125ms, border-color 125ms, background-color 125ms;
+}
+
+.pt-reading-toggle svg {
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.pt-reading-toggle:hover,
+.pt-reading-toggle:focus-visible {
+  color: #FFFFFF;
+  background: var(--brand-orange, #CB4B16);
+  border-color: var(--brand-orange, #CB4B16);
+  outline: none;
+}
+
+/* Reading mode: hide everything but the post */
+html.pt-reading .md-header,
+html.pt-reading .md-tabs,
+html.pt-reading .md-banner,
+html.pt-reading .md-sidebar,
+html.pt-reading .md-path,
+html.pt-reading .pt-nav-toggle,
+html.pt-reading .md-footer-meta {
+  display: none;
+}
+
+html.pt-reading .md-main__inner.md-grid,
+html.pt-reading .md-main__inner:has(> .md-sidebar--secondary:not([hidden])) {
+  max-width: none;
+  margin-top: 0;
+  background: none;
+}
+
+html.pt-reading .md-content {
+  max-width: 44rem;
+  margin: 0;
+}
+
+html.pt-reading .md-footer {
+  padding-bottom: 0;
+}
+
+html.pt-reading .md-footer__inner {
+  max-width: 44rem;
+  margin: 0;
+}
+
+html.pt-reading .pt-reading-toggle {
+  position: fixed;
+  top: 0.6rem;
+  left: min(44rem - 0.8rem, 100vw - 2.6rem);
+  z-index: 5;
+  margin: 0;
+  background: var(--md-default-bg-color);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+}

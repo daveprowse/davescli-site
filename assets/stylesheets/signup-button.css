@@ -1,0 +1,29 @@
+/* Mailing list button in the header, between the light/dark toggle and search */
+.md-header .md-header__button.pt-signup {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin: 0 0.3rem;
+  padding: 0.3rem 0.65rem;    
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  opacity: 1;
+}
+.md-header .md-header__button.pt-signup svg {
+  width: 0.9rem;
+  height: 0.9rem;
+  fill: none;
+}
+
+/* Phones: icon only */
+@media screen and (max-width: 44.984375em) {
+  .md-header .md-header__button.pt-signup {
+    margin: 0 0.2rem;
+    padding: 0.35rem;
+  }
+  .pt-signup__label {
+    display: none;
+  }
+}

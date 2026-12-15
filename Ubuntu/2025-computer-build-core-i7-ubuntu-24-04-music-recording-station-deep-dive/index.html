@@ -1,0 +1,6201 @@
+
+
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://daveprowse.github.io/prowse-tech-zensical/Ubuntu/2025-computer-build-core-i7-ubuntu-24-04-music-recording-station-deep-dive/">
+      
+      
+      
+      
+        <link rel="prev" href="../../tmux/tmux-pure-terminal-power-video/">
+      
+      
+        <link rel="next" href="../../Vim/vim/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="zensical-0.1.3">
+    
+    
+      
+        <title>2025 Computer Build - Core i7 - Ubuntu 24.04 - Music Recording Station - DEEP DIVE! - PROWSE TECH: LINUX... and BEYOND!</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.e2cf241e.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/extra.css">
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/header-bg.css">
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/hero-terminal.css">
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/link-cards.css">
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/reading-mode.css">
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/reading-progress.css">
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/signup-button.css">
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/tux.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+        <aside class="md-banner">
+          <div class="md-banner__inner md-grid md-typeset">
+            
+              <button class="md-banner__button md-icon" aria-label="Don't show this again">
+                
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+              </button>
+            
+            
+  <strong>Live webinar:</strong> Hands-On Linux Networking & Security, Jan 13/14 at 10am ET.
+  <a href="https://oreillymedia.pxf.io/hands-on-linux"target="_blank">Save your seat!</a>
+
+          </div>
+          
+            <script>var el=document.querySelector("[data-md-component=announce]");if(el){var content=el.querySelector(".md-typeset");__md_hash(content.innerHTML)===__md_get("__announce")&&(el.hidden=!0)}</script>
+          
+        </aside>
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="PROWSE TECH: LINUX... and BEYOND!" class="md-header__button md-logo" aria-label="PROWSE TECH: LINUX... and BEYOND!" data-md-component="logo">
+      
+  <img src="../../assets/logo.png" alt="PROWSE TECH: LINUX... and BEYOND!">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            PROWSE TECH: LINUX... and BEYOND!
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              2025 Computer Build - Core i7 - Ubuntu 24.04 - Music Recording Station - DEEP DIVE!
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+      </label>
+    
+  
+</form>
+
+  <a href="../../signup/" class="md-header__button pt-signup" title="Sign up to find out about the latest lab and video!">
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-mail" viewBox="0 0 24 24"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect width="20" height="16" x="2" y="4" rx="2"/></svg>
+    <span class="pt-signup__label">Sign up</span>
+  </a>
+
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+        <a href="https://github.com/daveprowse/daves-linux-labs" target="_blank" rel="noopener" title="All of my Labs on GitHub!" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    daveprowse/daves-linux-labs
+  </div>
+</a>
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="PROWSE TECH: LINUX... and BEYOND!" class="md-nav__button md-logo" aria-label="PROWSE TECH: LINUX... and BEYOND!" data-md-component="logo">
+      
+  <img src="../../assets/logo.png" alt="PROWSE TECH: LINUX... and BEYOND!">
+
+    </a>
+    PROWSE TECH: LINUX... and BEYOND!
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/daveprowse/daves-linux-labs" target="_blank" rel="noopener" title="All of my Labs on GitHub!" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    daveprowse/daves-linux-labs
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-rocket" viewBox="0 0 24 24"><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09"/><path d="M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Home
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Assistants
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Assistants
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Assistants/test/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  AI test
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Debian
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Debian
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Debian/debian-sid-gnome-49-upgrade-failure/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Debian Sid — GNOME 49 Upgrade Failure
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Debian/debian-12-server-installation-to-an-hp-proliant/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Debian 12 Server Installation to an HP Proliant
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Debian/changing-the-resolution-and-font-type-in-debian-server/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Changing the Resolution and Font Type in Debian Server
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Debian/debian-12-install-to-9-year-old-laptop/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Debian 12 Install to 9-Year-Old Laptop
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Debian/debian-11-linux-install/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Debian 11 Linux Install (GUI) in a KVM Virtual Machine
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Debian/debian10-server/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  How to Install Debian Server
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Fedora
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Fedora
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Fedora/fedora-44-upgrade-kvm-install/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Fedora 44 Upgrade & KVM Install
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Fedora/fedora-38-ws-install-to-kvm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Fedora 38 WS Install to KVM
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  FreeIPA
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  FreeIPA
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../FreeIPA/freeipa-server-install-and-client-user-connection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  FreeIPA Server Install and Client/User Connection
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Kea DHCP
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_6">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Kea DHCP
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Kea/kea-dhcp4-installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Kea DHCP4 Installation & Configuration
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  KVM
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_7">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  KVM
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../KVM/test/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  KVM - TEST! DATE!!!
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../KVM/kvm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  KVM - Installation and Fundamentals
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Linux Commands
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_8">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Linux Commands
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Linux-Commands/basic-linux-system-analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Basic Linux System Analysis
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Linux-Commands/modifying-static-ip-addresses-and-network-connections-with-nmcli/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Modifying Static IP addresses and Network Connections with nmcli
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Linux-Commands/identify-ip-hosts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  How to Identify IP Hosts in Linux
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Linux-Commands/deep-dive-the-ip-command-in-linux/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Deep Dive: The ip Command in Linux
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Linux Tools
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_9">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Linux Tools
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Linux-Tools/top/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Analysis with top in Linux
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Linux-Tools/setting-up-an-rsyslog-server-in-linux/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Setting up an rsyslog Server in Linux
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Linux-Tools/working-with-rsync/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Working with rsync
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Markdown
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_10">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Markdown
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Markdown/markdown/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Markdown - My Go-to Markup Tool
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11" >
+        
+          
+          <label class="md-nav__link" for="__nav_11" id="__nav_11_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Networking
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_11">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Networking
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Networking/dhcp-intro/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  DHCP Intro
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Networking/fqdns/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  FQDNs
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Networking/networkmanager-tools-in-linux/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  NetworkManager Tools in Linux
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Networking/tcpip-linux/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  TCP/IP & Linux
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Networking/introduction-to-subnetting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Introduction to Subnetting
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Networking/classful-versus-classless-ip-networks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Classful versus Classless IP Networks
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12" >
+        
+          
+          <label class="md-nav__link" for="__nav_12" id="__nav_12_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Proxmox
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_12_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_12">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Proxmox
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Proxmox/raid-10-in-linux-with-proxmox-and-zfs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  RAID 10 in Linux with Proxmox and ZFS
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Proxmox/proxmox-prometheus-k8s/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Prometheus/K8s/Terraform - in Proxmox
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_13" >
+        
+          
+          <label class="md-nav__link" for="__nav_13" id="__nav_13_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Security
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_13_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_13">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Security
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Security/installing-security-updates-only-in-linux/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Installing Security Updates ONLY in Linux
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_14" >
+        
+          
+          <label class="md-nav__link" for="__nav_14" id="__nav_14_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  SSH
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_14_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_14">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  SSH
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SSH/disable-ssh-root-login-in-linux-openssh/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Disable SSH root login in Linux (OpenSSH)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SSH/ssh/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Basic Usage of  OpenSSH
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_15" >
+        
+          
+          <label class="md-nav__link" for="__nav_15" id="__nav_15_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tilix
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_15_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_15">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Tilix
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Tilix/how-i-use-tilix/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  How I use Tilix
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_16" >
+        
+          
+          <label class="md-nav__link" for="__nav_16" id="__nav_16_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  tmux
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_16_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_16">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  tmux
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tmux/tmux-pure-terminal-power-video/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  tmux — Pure Terminal Power (Video)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_17" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_17" id="__nav_17_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Ubuntu
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_17_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_17">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Ubuntu
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  2025 Computer Build - Core i7 - Ubuntu 24.04 - Music Recording Station - DEEP DIVE!
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  2025 Computer Build - Core i7 - Ubuntu 24.04 - Music Recording Station - DEEP DIVE!
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#specifications" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Specifications 🖺
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bios" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        BIOS 👨‍💻
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="BIOS 👨‍💻">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bios-updates" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        BIOS Updates
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#update-process" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Update Process
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#operating-system-installation" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Operating System Installation 🖥
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Operating System Installation 🖥">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#partitioning" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Partitioning
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#wireless-issue" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Wireless Issue
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gnome-desktop" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        GNOME Desktop
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#installation-issues" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Installation Issues
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#applications" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Applications 💽
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Applications 💽">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#firefox-and-snap" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Firefox and Snap
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#libreoffice-with-ubuntu-2404" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        LibreOffice with Ubuntu 24.04
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#partition-tables-and-storage-sizes-after-installations" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Partition Tables and Storage Sizes after Installations
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#terminal-emulator-and-shell" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Terminal Emulator and Shell
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-audio-software" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        The Audio Software 🎶
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The Audio Software 🎶">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#reaper" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Reaper
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#alsa" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        ALSA
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#wine-yabridge-and-dxvk" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Wine, Yabridge, and dxvk
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#other-audio-tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Other Audio Tools
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#audio-hardware" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Audio Hardware
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gaming-and-fun" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Gaming and Fun 🎲
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Gaming and Fun 🎲">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#steam" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Steam
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#razer-devices" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Razer Devices
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#performance-and-benchmarks" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Performance and Benchmarks 🏋️
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Performance and Benchmarks 🏋️">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#system-analysis" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        System Analysis
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#real-time-analysis-example" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Real-Time Analysis Example
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hardening" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Hardening 🛡️
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#backup" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        BACKUP!! 🖭
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="BACKUP!! 🖭">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#protect-the-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Protect the Data
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#clone-the-os" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Clone the OS
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#protect-against-power-issues" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Protect against Power Issues
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_18" >
+        
+          
+          <label class="md-nav__link" for="__nav_18" id="__nav_18_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Vim
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_18_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_18">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Vim
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Vim/vim/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Introduction to Vim
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_19" >
+        
+          
+          <label class="md-nav__link" for="__nav_19" id="__nav_19_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VirtualBox
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_19_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_19">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  VirtualBox
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../VirtualBox/virtualbox/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  How to Install VirtualBox with a NAT Network and SSH
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_20" >
+        
+          
+          <label class="md-nav__link" for="__nav_20" id="__nav_20_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Vocalinux
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_20_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_20">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Vocalinux
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Vocalinux/voice-dictation-in-linux-with-vocalinux/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Voice Dictation in Linux with Vocalinux
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_21" >
+        
+          
+          <label class="md-nav__link" for="__nav_21" id="__nav_21_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VS Code
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_21_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_21">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  VS Code
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../VS-Code/vs-code-integrated-terminal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VS Code Integrated Terminal
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../VS-Code/vs-code-basics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VS Code - Basics... and Beyond
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_22" >
+        
+          
+          <label class="md-nav__link" for="__nav_22" id="__nav_22_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Archive
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_22_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_22">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Archive
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_22_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_22_1" id="__nav_22_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  2026
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_22_1_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_22_1">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  2026
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Archive/2026/august-2026-updates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  August, 2026 Updates
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Archive/2026/july-2026-updates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  July, 2026 Updates
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Archive/2026/lost-linux-data-debacle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Lost Linux Data Debacle
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Archive/2026/june-2026-updates-rev-b/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  June, 2026 Updates - Rev B!
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Archive/2026/may-2026-updates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  May, 2026 Updates
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Archive/2026/new-gateway-device-netgate-4200/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  New Gateway Device - Netgate 4200
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Archive/2026/april-2026-updates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  APRIL, 2026 Updates
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Archive/2026/monthly-ts-configs-april-2026/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Monthly TS & Configs - April, 2026
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Archive/2026/supermicro-mb-bios-flash-the-bane-of-mankind/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Supermicro MB BIOS flash - The bane of mankind
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Archive/2026/march-2026-updates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  March, 2026 Updates
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Archive/2026/february-2026-updates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  February, 2026 Updates
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Archive/2026/january-2026-updates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  January, 2026 Updates
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_22_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_22_2" id="__nav_22_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  2025
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_22_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_22_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  2025
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Archive/2025/october-2025-updates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  October, 2025 Updates
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Archive/2025/august-2025-updates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  August, 2025 Updates
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Archive/2025/differences-between-the-a-core-1-220-1101-and-220-1201/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Differences between the A+ Core 1, 220-1101 and 220-1201
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Archive/2025/differences-between-the-a-core-2-220-1102-and-220-1202/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Differences between the A+ Core 2, 220-1102 and 220-1202
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Archive/2025/june-2025-updates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  June, 2025 Updates
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Archive/2025/april-2025-updates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  April, 2025 Updates
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Archive/2025/exam-taking-techniques-7-use-the-process-of-elimination/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exam-Taking Techniques #7 - Use the Process of Elimination
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_22_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_22_3" id="__nav_22_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  2024
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_22_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_22_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  2024
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Archive/2024/15/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  #15
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Archive/2024/14/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  #14
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Archive/2024/introduction-to-terraform-variables/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Introduction to Terraform Variables
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Archive/2024/using-tf_log-in-terraform/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Using TF_LOG in Terraform
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Archive/2024/13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  #13
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Archive/2024/terraform-coding-an-aws-configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Terraform: Coding an AWS Configuration
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Archive/2024/12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  #12
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Archive/2024/what-is-terraform/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  What is Terraform (Video)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Archive/2024/exam-taking-techniques-6-take-small-zen-breaks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exam-Taking Techniques #6 - Take Small "Zen" Breaks
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Archive/2024/prowse-tech-11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  #11
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Archive/2024/exam-taking-techniques-5-be-confident/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exam-Taking Techniques #5 - BE CONFIDENT!
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Archive/2024/prowse-tech-10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  PROWSE TECH #10
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Archive/2024/using-netplan-to-set-up-a-static-ip-configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Using Netplan to set up a Static IP Configuration
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Archive/2024/exam-taking-techniques-4-show-up-early/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exam-Taking Techniques #4 - Show up Early!
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Archive/2024/prowse-tech-9/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  PROWSE TECH #9
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Archive/2024/terraform-aws-with-ssh-and-outputs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Terraform: AWS with SSH and Outputs
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Archive/2024/vault-secrets-engines/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Vault: Secrets Engines
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Archive/2024/prowse-tech-8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  PROWSE TECH #8
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Archive/2024/exam-taking-techniques-3-prepare-your-testing-area/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exam-Taking Techniques #3 - Prepare your Testing Area
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_22_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_22_4" id="__nav_22_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  2023
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_22_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_22_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  2023
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Archive/2023/exam-taking-techniques-2-take-care-of-yourself/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exam-Taking Techniques #2 - Take Care of Yourself
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Archive/2023/exam-taking-techniques-1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exam-Taking Techniques - #1:  Pick a Good Time for the Exam
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Archive/2023/newsletter-7/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  PROWSE TECH #7
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Archive/2023/succeed/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Succeed
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Archive/2023/6-oct-2023/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  #6 - OCT. 2023
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Archive/2023/5-september-2023/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  #5 - September 2023
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Archive/2023/hashicorp-changes-from-mpl-to-bsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  HashiCorp Changes from MPL to BSL
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Archive/2023/newsletter-4-august-xx-2023/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  #4 - August 2023
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Archive/2023/the-age-of-the-nerd/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The Age of the Nerd (Satire)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Archive/2023/16-hashicorp-vault-exam-practice-questions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  16 HashiCorp Vault Exam Practice Questions
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Archive/2023/terraform-how-to-output-a-value-to-the-cli-from-a-child-module/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Terraform - How to output a value to the CLI from a child module
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Archive/2023/linux-fun-part-1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Linux Fun - Part 1
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Archive/2023/newsletter-3-june-30-2023/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  #3 - June 30, 2023
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Archive/2023/newsletter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  #2 - May 25, 2023
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Archive/2023/terraform-binary-install-linux/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Installing Terraform to Linux (with a Binary Download)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Archive/2023/how-to-install-terraform-on-debian-linux/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  How to Install Terraform on Debian Linux
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Archive/2023/newsletter-april-21-2023/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  #1- April 21, 2023
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Archive/2023/pfsense-setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  pfsense setup
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Archive/2023/the-beginning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The beginning...
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#specifications" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Specifications 🖺
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bios" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        BIOS 👨‍💻
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="BIOS 👨‍💻">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bios-updates" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        BIOS Updates
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#update-process" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Update Process
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#operating-system-installation" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Operating System Installation 🖥
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Operating System Installation 🖥">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#partitioning" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Partitioning
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#wireless-issue" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Wireless Issue
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gnome-desktop" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        GNOME Desktop
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#installation-issues" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Installation Issues
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#applications" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Applications 💽
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Applications 💽">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#firefox-and-snap" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Firefox and Snap
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#libreoffice-with-ubuntu-2404" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        LibreOffice with Ubuntu 24.04
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#partition-tables-and-storage-sizes-after-installations" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Partition Tables and Storage Sizes after Installations
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#terminal-emulator-and-shell" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Terminal Emulator and Shell
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-audio-software" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        The Audio Software 🎶
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The Audio Software 🎶">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#reaper" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Reaper
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#alsa" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        ALSA
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#wine-yabridge-and-dxvk" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Wine, Yabridge, and dxvk
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#other-audio-tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Other Audio Tools
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#audio-hardware" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Audio Hardware
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gaming-and-fun" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Gaming and Fun 🎲
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Gaming and Fun 🎲">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#steam" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Steam
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#razer-devices" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Razer Devices
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#performance-and-benchmarks" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Performance and Benchmarks 🏋️
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Performance and Benchmarks 🏋️">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#system-analysis" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        System Analysis
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#real-time-analysis-example" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Real-Time Analysis Example
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hardening" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Hardening 🛡️
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#backup" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        BACKUP!! 🖭
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="BACKUP!! 🖭">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#protect-the-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Protect the Data
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#clone-the-os" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Clone the OS
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#protect-against-power-issues" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Protect against Power Issues
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigation" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../.." class="md-path__link">
+        
+  
+  <span class="md-ellipsis">
+    Home
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-path__item">
+        <a href="././" class="md-path__link">
+          
+  
+  <span class="md-ellipsis">
+    Ubuntu
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+  
+  
+
+
+
+  
+  
+  
+
+
+  
+  <h1 id="2025-computer-build-core-i7-ubuntu-2404-music-recording-station-deep-dive">2025 Computer Build - Core i7 - Ubuntu 24.04 - Music Recording Station - DEEP DIVE!<a class="headerlink" href="#2025-computer-build-core-i7-ubuntu-2404-music-recording-station-deep-dive" title="Permanent link">&para;</a></h1>
+  <p class="pt-post-date"><time datetime="2025-02-11">February 11, 2025</time></p>
+  
+<div class="admonition note">
+<p>🤩 I'm excited about this Ubuntu 24.04 build with Reaper, Steam, and a bunch of other fun stuff. I wrote this article for anyone who wants to:<br />
+✩ Run Linux <strong>instead</strong> of Windows.<br />
+✩ Build a fairly powerful computer and not break the bank.<br />
+✩ Use a DAW in Linux to record music. (I'm using Reaper.)<br />
+✩ Game on Linux.<br />
+<strong>Spoiler alert</strong> - this article is extraordinarily long! <strong><strong>Read on!</strong></strong>  </p>
+<p>Also, I built another system for work that is very similar and recorded the entire process. See the video <a href="https://www.youtube.com/watch?v=kOSPSkaSAcc"><strong><strong>here</strong></strong></a>.</p>
+</div>
+<p>Greetings all! Well, it was time to build a new home PC. I wanted something that I could record music on—something fairly powerful. So, I researched some parts over the past few months, culminating in a hardware grab during mid-to-late-November, when the prices were at their lowest all year. Built the computer from December, 2024 to January, 2025. It was a fun build and it went pretty smooth. Here it is:</p>
+<p><a class="glightbox" data-type="image" href="../../assets/ghost/images/2024/12/20241230_123224-2-1-1-1.jpg"><img alt="" src="../../assets/ghost/images/2024/12/20241230_123224-2-1-1-1.jpg" /></a></p>
+<p><em>It's ALIVE!! Running properly, all hardware recognized, and all fans/lights working.</em></p>
+<div class="admonition note">
+<p>😄 A quote from one of the attendees at my last <a href="https://learning.oreilly.com/live-events/linux-networking-security-fundamentals/0636920507611">webinar</a>:<br />
+"<strong>It's the good old hobby days!</strong>" <br />
+Indeed... Indeed.</p>
+</div>
+<h2 id="specifications">Specifications 🖺<a class="headerlink" href="#specifications" title="Permanent link">&para;</a></h2>
+<p>Here are the specifications and cost of the devices. <br />
+(Prices are from November of 2024. Prices can change at any time. I like to show what I paid so you can get an idea of what is reasonable.)</p>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Model</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Motherboard</td>
+<td>MAG B760 TOMAHAWK WIFI</td>
+<td>$180</td>
+</tr>
+<tr>
+<td>CPU</td>
+<td>Intel Core i7-12700KF</td>
+<td>$185</td>
+</tr>
+<tr>
+<td>CPU Heatsink</td>
+<td>Cooler Master Hyper 212</td>
+<td>$29</td>
+</tr>
+<tr>
+<td>RAM</td>
+<td>Crucial 64 GB 5600 MHz</td>
+<td>$171</td>
+</tr>
+<tr>
+<td>Storage Drive</td>
+<td>Samsung 990 Pro 2 TB</td>
+<td>$151</td>
+</tr>
+<tr>
+<td>Storage Drive</td>
+<td>Samsung 970 Pro 1 TB</td>
+<td>nil (salvaged from older system)</td>
+</tr>
+<tr>
+<td>GPU</td>
+<td>MSI Nvidia RTX 3060 (12 GB DDR5)</td>
+<td>$279</td>
+</tr>
+<tr>
+<td>Case</td>
+<td>MSI MPG GUNGNIR 300R Airflow</td>
+<td>$155</td>
+</tr>
+<tr>
+<td>PSU</td>
+<td>MSI MAG A850GL</td>
+<td>$85</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Total</strong></td>
+<td><strong>$1235</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Not the latest components mind you. I usually go down at least one generation from the latest in order to SAVE MONEY!!! The technical differences from generation to generation are often minimal. (Not always, but often.) This mindset has served me well over the years.</p>
+<div class="admonition success">
+<p>🤩 Was I tempted to go with the very latest CPU and GPU? Or two GPUS?<br />
+Oh yes, but the discipline prevailed! And my overall budget of $1200 was almost met. I splurged on RGB lighting for fun.</p>
+</div>
+<p>For example, as of the writing of this post, Intel has Core i9 chips and plenty of newer i7 chips going into the 13<sup>th</sup> and 14<sup>th</sup> generations. However, the i7-12700KF is a proven winner and doesn't differ all that much from those newer generations (even though it was released 3 years before this build). It aged well, and I was able to find a great deal on it.<br />
+I approach AMD CPUs in a similar manner. Speaking of which, I was tempted to go with AMD, or perhaps build an ARM-based system, but went with Intel because compatibility for this particular system seemed to warrant it.</p>
+<p>I purchased from NewEgg, Amazon, and elsewhere. Wherever the price was lowest essentially. I used <a href="https://pcpartpicker.com/">https://pcpartpicker.com/</a> to aid in the search for compatible parts, for comparisons, and of course, for price checks.</p>
+<div class="admonition warning">
+<p>🕸️ However, always do your <strong><strong>due diligence</strong></strong>! Check the manufacturer's websites for the products you plan to buy and make sure they are fully compatible with each other! Don't rely solely on any one "checker" website.</p>
+</div>
+<p>So far, I absolutely love the motherboard (<a href="https://www.msi.com/Motherboard/MAG-B760-TOMAHAWK-WIFI/Specification">link</a> to specifications). It provides an excellent foundation for the rest of the system. Here are a few more pictures:</p>
+<p><a class="glightbox" data-type="image" href="../../assets/ghost/images/2024/12/20241220_205539-1.jpg"><img alt="" src="../../assets/ghost/images/2024/12/20241220_205539-1.jpg" /></a></p>
+<p><em>Top view - The CPU heatsink and the GPU take up a lot of real estate!</em></p>
+<p><a class="glightbox" data-type="image" href="../../assets/ghost/images/2024/12/20241220_205434-1.jpg"><img alt="" src="../../assets/ghost/images/2024/12/20241220_205434-1.jpg" /></a></p>
+<p><em>Angled view for perspective.</em></p>
+<p><a class="glightbox" data-type="image" href="../../assets/ghost/images/2025/01/20241220_205539-1-1.jpg"><img alt="" src="../../assets/ghost/images/2025/01/20241220_205539-1-1.jpg" /></a></p>
+<p><em>Top view - annotated: note the nice built in storage drive heat sinks!</em></p>
+<p><a class="glightbox" data-type="image" href="../../assets/ghost/images/2024/12/20241222_163814-1.jpg"><img alt="" src="../../assets/ghost/images/2024/12/20241222_163814-1.jpg" /></a></p>
+<p><em>Back side</em></p>
+<p>Cable management is pretty nice in this case. Still have some cleanup to do, but it'll be all buttoned up soon.</p>
+<p>Lots of spaces for 2.5" drives, but I'm not using any on this system. Perhaps I'll add a 2 TB SSD for cloning the entire OS later on, but I'm still testing what will be the cloning solution.</p>
+<p>One interesting setup is the Fan Control Board. I hadn't worked with particular board before, and I was intrigued. Take a look:</p>
+<p><a class="glightbox" data-type="image" href="../../assets/ghost/images/2025/01/20250108_215641-1-1.jpg"><img alt="" src="../../assets/ghost/images/2025/01/20250108_215641-1-1.jpg" /></a></p>
+<p><em>Fan Control Board on the back of the MSI case.</em></p>
+<p>This board can handle a whole boatload of fans. Currently there are only two incoming fan connections being made to it—one for the three front fans (FAN1 - bottom right) and one for the rear fan (FAN2). But as you can see, we can add four more fans–labeled FAN3 through FAN6 from right to left. Plus there are enough RGB connections for all of those additional fans. The case also came with a back panel swap out (where the slot covers go) to allow for an additional rear fan. However, 5 fans (including the CPU fan) is enough for me. If I had to go beyond that, I would probably consider a liquid cooled system.</p>
+<div class="admonition info">
+<p>💡 I might also consider liquid cooled if I had a 13<sup>th</sup> or 14<sup>th</sup> generation Intel chip—which tend to run hotter than the 12<sup>th</sup> generation chips.</p>
+</div>
+<p>Three connections leave the Fan Control Board: Fan control, LED, and SATA (for power). The fan control and LED (RGB) connectors go to the motherboard and the SATA power connector goes to the PSU's SATA cable. It's a cool setup and I dig it.</p>
+<p>Finally, we have the ports on the back of the system. Take a look at the image below showing the motherboard back panel ports.</p>
+<p><a class="glightbox" data-type="image" href="../../assets/ghost/images/2025/02/1024-1.png"><img alt="" src="../../assets/ghost/images/2025/02/1024-1.png" /></a></p>
+<p><em>Back ports of the motherboard.</em></p>
+<p>Starting on the left with USB, we've got four USB 2.0 ports, 4 USB 10 Gbps ports, and 1 USB Type C 20 Gbps port. (Some of the USB ports are also available on the top front of the case {via case connectors} but those are half-speed, as usual.) There is also a built-in DisplayPort and HDMI port for video. For networking we have a 2.5 Gbps wired RJ45 connector and wireless terminals for the Wi-Fi antennae. Finally, we have surround sound audio ports plus a Toslink optical port.</p>
+<h2 id="bios">BIOS 👨‍💻<a class="headerlink" href="#bios" title="Permanent link">&para;</a></h2>
+<p>BIOS (Basic Input/Output System) is a type of firmware. That means it is code that runs on a chip on the motherboard. In PCs and laptops, the BIOS boots up before your operating system. It locates and initializes the hardware in your system. The BIOS is also a program that you can enter when the system is booting. Common keys to access the BIOS include <code>del</code>, <code>F2</code>, <code>F1</code>, <code>F10</code>, and others. If your system doesn't have an operating system installed yet (like mine) then the computer will either boot to the BIOS automatically, or tell you that no OS is found. To access the BIOS for this board the default key is <code>del</code>.</p>
+<div class="admonition note">
+<p>📖 Learn more about the BIOS:<br />
+- BIOS Wiki: <a href="https://en.wikipedia.org/wiki/BIOS">link</a><br />
+- BIOS video: <a href="https://learning.oreilly.com/videos/comptia-a-core/9780138069155/9780138069155-CAP1_03_19_08/">link</a> (on O'Reilly - subscription required)</p>
+</div>
+<h3 id="bios-updates">BIOS Updates<a class="headerlink" href="#bios-updates" title="Permanent link">&para;</a></h3>
+<p>I always update the BIOS on my systems after building them (and before installing the operating system). BIOS updates can be crucial to the functionality, performance, and security of the system.</p>
+<p>This particular board (<a href="https://www.msi.com/Motherboard/MAG-B760-TOMAHAWK-WIFI/Overview">MSI MAG B760 TOMAHAWK WIFI</a>) had an original BIOS date of 3/20/2024. As it was 9 months later, I knew it would be wise to check the manufacturer website and see if there were any BIOS updates— and indeed there were!</p>
+<p>The BIOS updates for this board can be found at <a href="https://www.msi.com/Motherboard/MAG-B760-TOMAHAWK-WIFI/support#bios">this link</a>. When I viewed that website I found that there were several. I grabbed the latest one which was released in October.</p>
+<div class="admonition info">
+<p>💡 <strong><strong>Note:</strong></strong> There is another older board that is very similar called the MSI MAG B760 TOMAHAWK WIFI <strong>DDR4</strong> (<a href="https://www.msi.com/Motherboard/MAG-B760-TOMAHAWK-WIFI-DDR4">link</a>). It only supports DDR4, no DDR5. This one has separate BIOS updates that are not compatible with my board. <br />
+The nice thing is that even if you attempt to use a flash update file for that board, the newer board's BIOS I am using will not recognize them, so you can't accidentally install the wrong BIOS (and potentially brick the motherboard!) It looks for a file with the correct extension type, thus eliminating a lot of user error. SMART!!</p>
+</div>
+<div class="admonition note">
+<p>🔴 <strong><strong>IMPORTANT!</strong></strong> If you are not sure how to flash the BIOS, don't do it! <br />
+Wait until you learn what a BIOS flash is, how it is done properly, and how to select the <strong>exact</strong> BIOS for your system's exact motherboard.</p>
+</div>
+<div class="admonition warning">
+<p>📝 You might also decide against a BIOS update if there are no major changes listed in the changelog. However, a lot of the motherboard documentation out there can be somewhat vague as to the content of the update. You never know, it could say "microcode update" which might also include security updates (which you normally want). Because of this, I will normally update to the latest BIOS patch version, but I will ignore beta releases unless they are absolutely necessary.</p>
+</div>
+<h3 id="update-process">Update Process<a class="headerlink" href="#update-process" title="Permanent link">&para;</a></h3>
+<p>MSI has fairly good documentation. Included on their BIOS update page is a link to a <a href="https://storage-asset.msi.com/files/pdf/How_to_flash_the_BIOS.pdf">written</a> how-to and a separate <a href="https://youtu.be/sKMub20CUNI">video</a> demonstration. They use something called the M-Flash utility. It's built right into the BIOS and is super-easy to use.</p>
+<p>I always download flash updates to a USB flash drive that has been formatted as FAT32. Almost all motherboards will recognize that file system.</p>
+<p>The process was easy:</p>
+<ol>
+<li>Download the BIOS update file to USB flash drive. Place it in the root of the drive.</li>
+<li>Boot the computer and access the BIOS.</li>
+<li>Insert the USB flash drive into a USB port.</li>
+<li>Access the M-Flash utility.</li>
+<li>Locate the BIOS update file.</li>
+<li>Begin the update.</li>
+</ol>
+<p>Don't turn off the computer during the update. WAIT for it to complete.</p>
+<p><a class="glightbox" data-type="image" href="../../assets/ghost/images/2024/12/20241230_093246-1-1-1.jpg"><img alt="" src="../../assets/ghost/images/2024/12/20241230_093246-1-1-1.jpg" /></a></p>
+<p><em>Top right: Old BIOS version from 3/20/2024. Bottom left: M-Flash utility.</em></p>
+<p><a class="glightbox" data-type="image" href="../../assets/ghost/images/2024/12/20241230_102748-1-1-1-1.jpg"><img alt="" src="../../assets/ghost/images/2024/12/20241230_102748-1-1-1-1.jpg" /></a></p>
+<p><em>Updated to 10/07/2024 BIOS version. Note the difference in the BIOS version names. Went from A80 to AB0.</em></p>
+<h2 id="operating-system-installation">Operating System Installation 🖥<a class="headerlink" href="#operating-system-installation" title="Permanent link">&para;</a></h2>
+<p>Well, now it's time to install the operating system (or OS). For this build I chose Linux (of course). Specifically, Ubuntu Desktop 24.04. The reason for this choice was maximum compatibility with the hardware and software I want to use—with the least amount of technical effort.</p>
+<p>I plan on using the system primarily for recording music, but also playing games, video editing, running an "A.I." server, and more. From my years of working with Linux, and in my opinion, Ubuntu offers the best out-of-the-box experience for this particular type of system. Not that it's a <em>really</em> big deal which distro you use. I could probably get everything to work with most distros. But Ubuntu supports my mixing board and musical needs well.</p>
+<div class="admonition success">
+<p>🖥️ <strong><strong>There are many Linux variants!</strong></strong><br />
+I use all kinds of Linux including Debian (my main computer at work), Mint, Arch, Fedora/RHEL/CentOS, openSUSE, and others. <br />
+However, that common phrase rings true: "the right tool for the job". For me, and for this particular build, Ubuntu was the way to go. You never know, that could change in the future, but I see it as a viable long-term OS for this computer. My second choice would have been Linux Mint, then archlinux, then Debian sid. As I say though, anything Linux can work!<br />
+While Ubuntu is sometimes viewed as the Linux distro for "noobs" and Canonical (the company that develops Ubuntu) has made some bad decisions in the past, I still absolutely love the OS. It performs flawlessly for me, is somewhat cutting-edge without things breaking constantly, and a lot of hardware manufacturers and software developers look to it first when embracing Linux.</p>
+</div>
+<p>So... I downloaded Ubuntu 24.04.1 to flash drive. (I always wait for the first big patch release before using any OS seriously.) Booted to the flash drive and started the install.</p>
+<hr />
+<blockquote>
+<p><strong><a href="../../Pages/live-training/">💻 Live Training!</a></strong><br />
+Join me at one of my upcoming events. Learn, have fun, and increase your power. Prometheus Learn how to use Prometheus to monitor your Linux servers and K8s clusters.
+Click here to join me! You will want to have some type of Linux system and Kubernetes setup for this webinar.</p>
+</blockquote>
+<hr />
+<h3 id="partitioning">Partitioning<a class="headerlink" href="#partitioning" title="Permanent link">&para;</a></h3>
+<p>During the partitioning stage of the installation I had to choose how I would divvy up the 2 TB Samsung 990 Pro drive. This drive is located in the primary M.2 slot of the motherboard, the one that connects directly to the PCI Express x16 bus. This drive was recognized by Ubuntu 24.04 and was named <code>nvme1n1</code> as shown in the figure below.</p>
+<p><a class="glightbox" data-type="image" href="../../assets/ghost/images/2025/01/20250105_122032_HDR-1.jpg"><img alt="" src="../../assets/ghost/images/2025/01/20250105_122032_HDR-1.jpg" /></a></p>
+<p><em>Partition table during installation.</em></p>
+<p>I chose to set up the system with separate root (/) and home partitions. This way, the user account information is separated. This can be helpful in the case that a reinstall is necessary.</p>
+<p>To do this you have to select "manual partitioning". Then, start with a /boot partition, which Ubuntu creates as 1.13 GB and formats as FAT32. Then, decide on how big the root partition will be. I went with 300 GB. I figured that would be quite enough for the operating system and all of the applications I would install. That left 1.7 TB for the /home directory. Plenty of storage for my user account. I do plan to work with a lot of large music and video files (not to mention games—which are normally stored in the user's home directory) so a large partition was necessary. However, if I need to store more data (or archive it, I have a second M.2 drive (in the secondary M.2 slot in the motherboard) which gives another 1 TB of storage. This one is known as <code>nvme0n1</code>.</p>
+<div class="admonition info">
+<p>💡 Is this configuration necessary? No, you can simply have Ubuntu create the partition table for you automatically if you wish, but I really wanted that separation of OS and data on the primary drive.</p>
+</div>
+<p>Interesting that Ubuntu would see the secondary drive (which is in the 2<sup>nd</sup> M.2 port) as the "first" drive numerically—nvme0n1 as opposed to the actual primary drive—nvme1n1. I could have changed this in Linux, but I put that toward the end of my to-do list because it wasn't all that important to me at the time. Good thing, because I ended up having to install again (the first two installs failed because of my tinkering) and on the last install Ubuntu named the drives properly! You see? Sometimes doing nothing <em>is</em> the best solution! 😁</p>
+<h3 id="wireless-issue">Wireless Issue<a class="headerlink" href="#wireless-issue" title="Permanent link">&para;</a></h3>
+<p>There was one hardware issue concerning the Wi-Fi connection. The motherboard on this system has an Intel Wi-Fi 6E wireless M.2 module. Driver support is somewhat limited on Linux so connectivity was sporadic. When connecting directly to the wireless access point, it was usually good—until it wasn't. However, when connecting to my Deco mesh wireless it would perform abominably.</p>
+<div class="admonition success">
+<p>😒 <strong><strong>TLDR</strong></strong>: I ended up simply using the direct wireless connection instead of the mesh because the system is very close to the access point.</p>
+</div>
+<p>I did select "Third-party drivers" when I installed Ubuntu, so it did install the driver. When I ran the following command it showed that it saw the <code>iwlwifi</code> device:</p>
+<div class="language-console highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="go">&gt; ethtool -i wlo1 </span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="go">driver: iwlwifi</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="go">version: 6.8.0-51-generic</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="go">firmware-version: 86.fb5c9aeb.0 so-a0-gf-a0-86.uc</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="go">expansion-rom-version: </span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="go">bus-info: 0000:00:14.3</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="go">supports-statistics: yes</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="go">supports-test: no</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="go">supports-eeprom-access: no</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="go">supports-register-dump: no</span>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="go">supports-priv-flags: no</span>
+</span></code></pre></div>
+<p>We see the firmware version. I believe that an upcoming firmware version should fix the Deco mesh issue and will keep an eye on it. But I wanted better wireless speed <em>now</em>. So...</p>
+<p>Running an <code>iwconfig</code> gave the following information:</p>
+<div class="language-console highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="go">~&gt; iwconfig</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="go">lo        no wireless extensions.</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="go">enp4s0    no wireless extensions.</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="go">wlo1      IEEE 802.11  ESSID:"EMF-5B"  </span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="go">          Mode:Managed  Frequency:5.745 GHz  Access Point: 50:C7:BF:3B:96:78   </span>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="go">          Bit Rate=866.7 Mb/s   Tx-Power=22 dBm   </span>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="go">          Retry short limit:7   RTS thr:off   Fragment thr:off</span>
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="go">          Power Management:off</span>
+</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="go">          Link Quality=70/70  Signal level=-36 dBm  </span>
+</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="go">          Rx invalid nwid:0  Rx invalid crypt:0  Rx invalid frag:0</span>
+</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="go">          Tx excessive retries:0  Invalid misc:146   Missed beacon:0</span>
+</span></code></pre></div>
+<p>As you can see, the Bit Rate when connecting directly to the access point is 866 Mb/s. This card is 802.11ax (and Wi-Fi 6E) compliant so not too bad. Even the Deco mesh connection would show about 600 Mbps. But that is just the connection to the access point. When I would do Internet tests directly from the CLI (for example, with <code>speedtest-cli</code>) the throughput would be much less—especially for the mesh connection. We're talking in the range of 4 MB/sec (equivalent to about 32 Mbps - super slow). It would be quick (just after booting), and then slow down after a time. So, after some research I tried a couple of things that have helped other people on the Internet:</p>
+<ol>
+<li>Accessed <code>/etc/NetworkManager/conf.d/default-wifi-powersave-on.conf</code>. I then set the <code>wifi.powersave</code> setting to 2 which essentially disables the power saving feature. This seemed to permanently help with the direct connection to the access point, and would help temporarily with the mesh connection. Something about the power save option in Linux that would be triggered after <em>x</em> amount of time and wouldn't deactivate automatically when accessing the Internet. Still researching more about this but this is my primary solution for now.</li>
+<li>I modified the networking to prioritize IPv4 over IPv6. IPv6 prioritization is the current trend with Linux installations, but it doesn't suit my needs. So I accessed <code>/etc/gai.conf</code> and modified the 5<sup>th</sup> of the precedence line items to: <br />
+<code>precedence ::ffff:0:0/96 100</code> <br />
+   This appeared to help the direct connection to the access point somewhat, but did nothing for the mesh connection.</li>
+<li>I did a variety of updates (this was during the first install of Ubuntu) but found that none of them really helped much. I settled on using #1 and #2 during my final install of Ubuntu.</li>
+</ol>
+<div class="admonition info">
+<p>🛜 Ultimately, the lack of quick mesh wireless networking doesn't matter too much to me. I'll be using the wired connection more anyhow. That's a Realtek r8169 module that can access the LAN at up to 2.5 Gbps (with the right cabling). Linux historically works well with Realtek drivers (in general).<br />
+Another reason to use wired connections is because wireless has historically been known to indirectly cause latency issues when recording/playing back music.</p>
+</div>
+<h3 id="gnome-desktop">GNOME Desktop<a class="headerlink" href="#gnome-desktop" title="Permanent link">&para;</a></h3>
+<p>So I went with the default <a href="https://www.gnome.org/">GNOME</a> desktop (with built-in Ubuntu modifications). I'm a big fan of GNOME and use it most of the time. I do also run KDE, Cinnamon, and XFCE on other Linux systems, but GNOME is the champion for most of my work.</p>
+<div class="admonition info">
+<p>💡 Learn more about GNOME:<br />
+- Introduction: <a href="https://release.gnome.org/">https://release.gnome.org/</a><br />
+- GNOME Shell (Wiki): <a href="https://en.wikipedia.org/wiki/GNOME_Shell">https://en.wikipedia.org/wiki/GNOME_Shell</a></p>
+</div>
+<p>One of the reasons I like the GNOME desktop is because of its extensibility. You can install extensions that can do all kinds of wonderful things. In fact, I am the new maintainer for one that I've been using for a long time: <em>Draw On Gnome</em> (previously <em>Draw On Your Screen</em>), a tool that let's you, well... draw on your desktop—annotate it, and so on. It's a great tool. Check it out <a href="https://github.com/daveprowse/Draw-On-GNOME">here</a>. Another great extension is <em>Dash to Dock</em> (<a href="https://extensions.gnome.org/extension/307/dash-to-dock/">link</a>). It allows you to modify the Dash in GNOME in a variety of ways. Some of this functionality is built into the Ubuntu version of GNOME.</p>
+<p>Ubuntu and GNOME see all of my monitors and working with various windows and workspaces is easy as pie. Plus, the <code>Super</code> key on the keyboard is the best thing in the world. Here's an example of one of my displays after pressing the <code>Super</code> key:</p>
+<p><a class="glightbox" data-type="image" href="../../assets/ghost/images/2025/01/Screenshot-from-2025-01-21-22-41-53-1-1-1.png"><img alt="" src="../../assets/ghost/images/2025/01/Screenshot-from-2025-01-21-22-41-53-1-1-1.png" /></a></p>
+<p><em>Activities, windows, Search, and Dash shown when pressing the Super key.</em></p>
+<h3 id="installation-issues">Installation Issues<a class="headerlink" href="#installation-issues" title="Permanent link">&para;</a></h3>
+<p>One thing to note. I hosed the installation twice. Imagine that! I always do a lot of testing and push the envelope as far as possible when I first setup new computers. It's a great idea to see what the computer is capable of before settling on the OS install and storing any data on it. Well, I caused it to fail twice, or three times, depending on how you look at it. Here's what happened:</p>
+<ol>
+<li><strong>TLDR: Watch out for Linux third-party LED controlling software for the Cooler Master RGB fan - it could break your system.</strong> After installing Ubuntu I attempted to install a third-party driver for the LED lights in the Cooler Master fan. Bad mistake! While OpenRGB is awesome, it does not recognize that particular fan (as of the writing of this post). There was another person who had some software that "can" recognize it. However, this caused a spectacular system failure. Blinking cursor... all that. I was able to connect on another terminal (with <code>Ctrl+Alt+F3</code>) but the errors included video and hard drive issues. It's amazing that this simple fan controlling software could be so devastating. My guess is that it has to do with the installation of a kernel module. Those can wreak havoc with an install. While I'm sure I could fix it, I decided to simply reinstall Ubuntu—I don't need to spend too much time on RGB lights! In fact, the Cooler Master fan makes a little more noise than the MSI case fans; I might end up swapping it out later anyway.</li>
+<li><strong>TLDR: Ubuntu Studio wasn't necessary for me!</strong> I tried the standard Ubuntu install and loaded Ubuntu studio afterward.I also tried a fresh install of Ubuntu Studio (which is a separate download of Ubuntu 24.04). Both of these didn't appear to want to work with my hardware properly. Both times I installed the low-latency kernel. I expected to need this to record audio well in Linux (after all it's what I used back in the day). To my surprise, both Ubuntu Studio installs gave me issues. The culprit appeared to be the low-latency kernel. While I could have fixed these issues, I am looking for a clean out-of-the-box experience. I've found that if the system fails in the beginning, it will fail even more later on! <br />
+   One of the big reasons for using Ubuntu Studio is that it utilizes a "low-latency Linux kernel". However, I have found that the stock kernel that comes with Ubuntu 24.04 (6.8) is pretty darn low-latency. Plus, there are ways of increasing the performance of any kernel that you use. For the 24.04 kernels, the main tweak I use is <code>preempt=full nohz_full=all threadirqs</code>. More tweaks at <a href="https://discourse.ubuntu.com/t/fine-tuning-the-ubuntu-24-04-kernel-for-low-latency-throughput-and-power-efficiency/44834">this link</a>. <br />
+   Be especially careful installing Ubuntu Studio <em>after</em> installing Ubuntu. On my system, it caused a massive video driver failure (and two other service errors when running a <code>systemctl --failed</code>). Then I realized that I was acting like it was 2016. The package (and the low-latency kernel and driver) wasn't necessary for <em>my</em> needs. (Which BTW is the Reaper DAW working with a SoundCraft MTK 22 track board.) This is mainly because the standard Ubuntu Desktop version 24.04 - and many other current Linux distros - use PipeWire today for handling audio streams instead of the older PulseAudio, plus Jack, and associated programs/services. NICE! Thanks, Wim Taymans for your work on PipeWire! (a fellow Commodore 64 guy 😄)</li>
+</ol>
+<div class="admonition warning">
+<p>👨‍💻 Although <a href="https://ubuntustudio.org/">Ubuntu Studio</a> didn't work for me in this instance, it is an awesome "all-in-one" system including lots of open source audio, video, and graphic artist's tools. However, if you decide to use it, I strongly urge you to use the full Ubuntu Studio OS version, and not the add-on. Either way, do a lot of testing before you make it your main system!</p>
+</div>
+<p>So... third time is the charm right? Well, I installed the standard Ubuntu 24.04 LTS again, updated it (<code>sudo apt update &amp;&amp; sudo apt upgrade -y</code>), and started installing all the required applications. The system now runs like a champ. In this case, simpler is better.<br />
+It's freakishly good. Linux has been getting a lot of love from software developers, especially over the past several years. Our dreams are coming true my friends!</p>
+<p>Essentially, all hardware was working out-of-the-box. I couldn't be more pleased. It saw and installed drivers for all the devices <em>in</em> the computer. External device access is good too. Well... My Logitech webcam is still one of the pain points in Linux. But with <code>v4l-utils</code> or <code>guvcview</code> it is at least usable–and can look pretty good. Doesn't matter because I use an actual camera most of the time; the webcam is the backup.</p>
+<div class="admonition info">
+<p>💡 I have the camera connected to a <a href="https://amzn.to/3Sg4z9R">Nix</a> (HDMI to USB) converter ($30 as of May, 2025). Works pretty darn well and outputs 1080p no problem. <br />
+I also have my eye on the BlackMagic Quad HDMI Desklink for work, but that is an internal card (and much more $$$).</p>
+</div>
+<p>That said, Linux will not recognize <em>all</em> audio and video devices fully—especially brand new ones. One example is my RodeCaster Pro at work. It sees it as a stereo device, which is fine for my needs, but it won't play with ALSA nicely (though I never really troubleshot it much.) However, driver support is an ongoing process. A device that is not supported today might be supported tomorrow. (For example, the Focusrite 16 audio processor is supported by Linux kernel 6.14.) A huge thank you to all the committers for Linux and their endless pursuit of hardware compatibility! 🙏</p>
+<div class="admonition abstract">
+<p>🎤 <strong>Update 5/2025</strong>: I got a Rodecaster <a href="https://amzn.to/4diJDJn">Duo</a> for this system for easy streaming, podcasting, meetings etc. It is seen by Linux. Good device because almost everything is OS independent. Firmware updates can be done over Wi-Fi, and all audio effects are on board. The only thing that requires a Windows or macOS system is to copy over effect sounds that are triggered by the buttons, but I have a feeling there is a workaround for that as well. <br />
+Using an Audio-Technica <a href="https://amzn.to/3Sg4z9R">BPHS1</a> headset with it. Good mic, decent speakers, but I need to change out the pads, they are rough after an hour or so.</p>
+</div>
+<h2 id="applications">Applications 💽<a class="headerlink" href="#applications" title="Permanent link">&para;</a></h2>
+<p>So! The operating system was installed and updated. Now it was time to install the applications I need. Here's a short list:</p>
+<p><strong>Reaper, Steam, OBS, KVM, Firefox, Obsidian, KeypassXC, VS Code, Dolphin, Konsole, Discord, Kenku, Spotify, Tilix, <em>etc...</em></strong></p>
+<div class="admonition info">
+<p>📖 I use KVM as my virtualization platform. For more information about KVM see <a href="../../KVM/kvm/">this</a> in-depth article and video.</p>
+</div>
+<div class="admonition abstract">
+<p>👍 You might say: "But Dave, I thought you were an open source crusader of sorts?" In a way, it's true, especially for operating systems - I'm a Linux/BSD guy. And at work I'm probably 95% open source (besides Camtasia and the occasional need for Chrome). But for applications at home, I do use closed source tools including Reaper, Toontrack plugins, Discord, and others. When they offer something that is far beyond what the open source options offer, it's a no-brainer. However, the main goal here was to install Linux on the system, and <strong>NOT</strong> Windows and still have a productive system - perhaps a more powerful and efficient system. Mission accomplished! 🏆</p>
+</div>
+<p>Then there's all the fun command-line tools - there's a billion. Here is an example of some of the CLI tools that I install directly from the command line:</p>
+<p><code>curl neofetch speedtest-cli btop htop nwtop duf tilix tmux dolphin konsole obs-studio cowsay fortune rsync code</code></p>
+<p>The list goes on and on! More applications to come I'm sure. But the bulk of it is there - and it rocks.</p>
+<p>Applications is where the Ubuntu distro really shines. If a software or hardware developer decides to port their program or device for Linux, they often do it with Ubuntu in mind first. One example of this is BlackMagic Design. I've used Blackmagic cards and their Davinci software on both Ubuntu and Debian and it always works better out-of-the-box in Ubuntu.</p>
+<p>Can you get all this stuff to work in Debian, Arch, Fedora, and other distros? Of course, but it might require more doing. I know this from experience. For my main workstation at work I use Debian Sid, but it's always a balancing game.... Every time I turn around I see another application that was developed specifically for Ubuntu. (The latest was the new Presonus Studio One DAW.) I also have an Arch laptop with the the Hyprland tiling window manager (plus a bunch of servers and other distros...) But for home use, I want to maximize my time, and get the best out-of-box experience. Ubuntu does that for me. That's my reasoning. Like I say, it could change over time, but for now, it is working very well.</p>
+<div class="admonition warning">
+<p>⛑️ However, in my opinion, there are a couple of things that Ubuntu could improve upon. One of those is the Firefox implementation. Read on...</p>
+</div>
+<h3 id="firefox-and-snap">Firefox and Snap<a class="headerlink" href="#firefox-and-snap" title="Permanent link">&para;</a></h3>
+<p>Firefox comes installed as the default web browser in Ubuntu. However, it is installed as a snap. Many people out there will not notice a difference, but snaps are notorious for lesser performance because of their sand-boxed architecture. <br />
+Now, this system is fast, but I did notice some performance gaps, especially when accessing and downloading files—and perhaps a little during start-up of Firefox. This is in comparison to my main system at work (which is not nearly as powerful) that runs the Firefox package instead of the snap. It's hard to quantify the performance gap without fully bench-marking it, but the feeling is there.</p>
+<p>So, I got rid of the Snap version and installed the .deb package. Here's how I did it:</p>
+<div class="admonition note">
+<p>💿 Remember to <strong><strong>BACKUP</strong></strong> any bookmarks and profiles within Firefox before removing it!</p>
+</div>
+<p><strong>Remove the Firefox Snap:</strong></p>
+<ol>
+<li><code>snap disable firefox</code></li>
+<li><code>snap remove --purge firefox</code></li>
+</ol>
+<p><strong>Then, install the official .deb version of Firefox:</strong></p>
+<p>The step-by step list can be found <a href="https://support.mozilla.org/en-US/kb/install-firefox-linux#w_install-firefox-deb-package-for-debian-based-distributions">here</a>. But essentially, it's a 6 step process where you are installing the Debian keyring and signing key, checking the key, adding the Mozilla repository to the list of repos, configuring APT to prioritize Mozilla, updating with <code>apt</code>, and installing Firefox. (An alternate method can be found <a href="https://ubuntuhandbook.org/index.php/2022/04/install-firefox-deb-ubuntu-22-04/">here</a>.) <br />
+Note: For this to work I had to install the <code>firefox-esr</code> package.</p>
+<p>Once done, it seems to perform better. The problem is that Canonical is really in love with Snaps. I'm not particularly. But I will probably have to repeat the process when I upgrade to the next version of Ubuntu (which hopefully won't be for a long while!) Although not necessary, for now, I am also blocking snap updates with the following command:</p>
+<p><code>sudo apt-mark hold snapd</code></p>
+<p>However, use this command with caution as it can block other snaps that you might want to update.</p>
+<div class="admonition success">
+<p>🕸️ There are other options when it comes to web browsers: LibreWolf (based on Firefox), Brave, Tor, Chromium, etc... However, each have their pros and cons. <br />
+Personally, I like a hardened installation of Firefox (manual, Betterfox, or arkenfox) for the bulk of what I do. If a particular powerful web-based app doesn't run well in Firefox, then something Chromium-based is the solution.</p>
+</div>
+<h3 id="libreoffice-with-ubuntu-2404">LibreOffice with Ubuntu 24.04<a class="headerlink" href="#libreoffice-with-ubuntu-2404" title="Permanent link">&para;</a></h3>
+<p>LibreOffice was another trouble spot. It was installed during the installation of Ubuntu as part of the "extra" packages. Not as a snap. However, Writer and Calc simply wouldn't run.<br />
+I had not encountered this with previous versions of Ubuntu or with Debian, so it was interesting, but annoying.</p>
+<p>So, I removed LibreOffice altogether from a <em>Bash</em> terminal:</p>
+<p><code>sudo apt purge libreoffice*</code></p>
+<p>Then, ran:</p>
+<p><code>sudo apt autoremove</code></p>
+<p>Rebooted, then installed LibreOffice from the package manager:</p>
+<p><code>sudo apt install libreoffice</code></p>
+<p>Now it works just fine. All apps open instantaneously. Writer and Calc work great. Impress works well, but it doesn't like my multi-monitor setup when running presentations. I'll have to dig into that more.</p>
+<h3 id="partition-tables-and-storage-sizes-after-installations">Partition Tables and Storage Sizes after Installations<a class="headerlink" href="#partition-tables-and-storage-sizes-after-installations" title="Permanent link">&para;</a></h3>
+<p>Here are a couple more images of the partition table after the installation was done and programs installed. The first is generated from <code>gnome-disks</code> and the second is done with the <code>duf</code> program.</p>
+<p><a class="glightbox" data-type="image" href="../../assets/ghost/images/2025/01/Screenshot-from-2025-01-20-22-20-49-1.png"><img alt="" src="../../assets/ghost/images/2025/01/Screenshot-from-2025-01-20-22-20-49-1.png" /></a></p>
+<p><a class="glightbox" data-type="image" href="../../assets/ghost/images/2025/01/Screenshot-from-2025-01-20-22-43-44-1-1.png"><img alt="" src="../../assets/ghost/images/2025/01/Screenshot-from-2025-01-20-22-43-44-1-1.png" /></a></p>
+<p>The root (/) partition has over 200 GB left for applications. The /home partition has over 1.7 TB. Plus we have the second M.2 drive (1 TB) for overflow. This configuration should serve my purposes well.</p>
+<p>In my live streams I am sometimes asked about the swap partition. Many newer versions of Linux (including Ubuntu) don't use a separate swap <em>partition</em> anymore. Instead, Ubuntu automatically creates a swap <em>file</em> called <code>swap.img</code> within the root directory (/). It's a percentage of the RAM that you have onboard. In my case, it's about &#8539;th of the RAM, and comes in at close to 8.6 GB. To find out your swap.img file size go to the root directory (<code>cd /</code>) and use the <code>ls -la</code> command. See the image below:</p>
+<p><a class="glightbox" data-type="image" href="../../assets/ghost/images/2025/01/Screenshot-from-2025-01-20-22-47-26-1-1.png"><img alt="" src="../../assets/ghost/images/2025/01/Screenshot-from-2025-01-20-22-47-26-1-1.png" /></a></p>
+<p><em>ls -la command showing the swap.img file at 8.589 GB.</em></p>
+<p>Remember that this "swap" file will inhabit the root partition. So if you install Ubuntu with separate root and home partitions you should include this amount into your calculations.</p>
+<h3 id="terminal-emulator-and-shell">Terminal Emulator and Shell<a class="headerlink" href="#terminal-emulator-and-shell" title="Permanent link">&para;</a></h3>
+<p>If you are wondering, my favorite terminal emulator is Tilix. I don't need much for this system—a single window with two terminals side-by-side is enough. (At work, I run over 25 terminal windows in Tilix... I know, I'm weird...)</p>
+<div class="admonition note">
+<p>👨‍💻 For an in-depth video about Tilix, see <a href="../../Tilix/how-i-use-tilix/">this link</a>.</p>
+</div>
+<p>When necessary, I also use the built-in gnome-terminal, as well as konsole, and tmux (when working with servers). Thing is, there are so many awesome terminals out there (Kitty, Tabby, etc...), you could spend all day tooling with terminals! I settled on Tilix because it does what I want, has a decent level of configurability, doesn't crash, and increases my workflow speed!</p>
+<div class="admonition tip">
+<p>🎸 And if I ever started a College Rock Band I would definitely call it <strong>Tooling with Terminals</strong>.</p>
+</div>
+<p>I use the Fish shell (and Bash as necessary) and the Dracula color theme. At work I also use the Starship prompt, but not on this computer. Here's a screenshot of <code>neofetch</code> which shows a summary of the computer including the shell and terminal used:</p>
+<p><a class="glightbox" data-type="image" href="../../assets/ghost/images/2025/01/Screenshot-from-2025-01-22-00-41-14-1-1-1.png"><img alt="" src="../../assets/ghost/images/2025/01/Screenshot-from-2025-01-22-00-41-14-1-1-1.png" /></a></p>
+<p><em>neofetch is a nice little tool. All-in-all, this system is too much fun! 😁</em></p>
+<h2 id="the-audio-software">The Audio Software 🎶<a class="headerlink" href="#the-audio-software" title="Permanent link">&para;</a></h2>
+<p>Now we finally get to the main point of this computer: <em>Audio recording.</em> I love music—listening, playing, and recording. It's fun, and it prevents me from standing in the back yard shaking my fist at the clouds.</p>
+<h3 id="reaper">Reaper<a class="headerlink" href="#reaper" title="Permanent link">&para;</a></h3>
+<p>For many years I was a Pro Tools guy. It was awesome (except when it wasn't). But several years back I tried Reaper and really liked it. Then, they started supporting Linux and I fell in love. It's cross-platform, meaning you can take your tracks from a Linux system running Reaper and load them up to a Windows or macOS system if need be.</p>
+<p>Take a look at Reaper running on my system:</p>
+<p><a class="glightbox" data-type="image" href="../../assets/ghost/images/2025/01/Screenshot-from-2025-01-26-08-26-52.png"><img alt="" src="../../assets/ghost/images/2025/01/Screenshot-from-2025-01-26-08-26-52.png" /></a></p>
+<p><em>Still testing. Making sure it all works before I input my license - but it all looks good so far!</em></p>
+<p>Here's the mixing board I use:</p>
+<p><a class="glightbox" data-type="image" href="../../assets/ghost/images/2025/01/20250126_082845-1.jpg"><img alt="" src="../../assets/ghost/images/2025/01/20250126_082845-1.jpg" /></a></p>
+<p><em>Soundcraft 22 Track MTK - Manual</em></p>
+<p>After seeing it, you might say: "<em>Why in the world are you using this thing?!?</em>" <br />
+Well, I purchased it a ways back to do some live mixing. But I quickly found it worked great as a recording device (part of it's design intentions). I like having the ability to connect all my instruments and devices to it permanently. Plus it has faders right at my fingertips. In addition, the USB is pretty flawless, so I held onto it. Glad I did, because it works great with Reaper and Linux as well; out-of-the-box I might add. I don't know who wrote the driver code for Linux, but a million thank yous!</p>
+<div class="admonition success">
+<p>🎼 If you are an individual who only records one track at a time, then this is pretty overkill! In that case I would recommend something more simple, like the <strong>FocusRite Scarlett 2i2</strong>, or something from MOTU, PreSonus, or Behringer. Support for the 2i2 was merged into Linux at kernel 6.8. I keep one of these as a backup at work in case my main audio device goes down.</p>
+</div>
+<p>This board comes in different models. Most of them only support a 2-channel USB connection. However, this one (the 22 track MTK Signature) supports 22 simultaneous USB connections. This way, I can record multiple inputs at the same time. I can also split out the playback and record feeds.</p>
+<p>Key point! Remember to use a quality USB cable! I connect my board to the USB-C input on the back of the computer. Of the different options, that seems to work best. It is known to have less latency than USB-A connections, however your experience can vary!<br />
+Lots of other great options with this board, and I am sure a bunch that I don't even know of (or understand for that matter!)</p>
+<p>If I had to choose another multi-channel device, I might go with Soundcraft's rackmount option (<a href="https://www.sweetwater.com/store/detail/Ui24R--soundcraft-ui24r-remote-controlled-digital-mixer?mrkgadid=&amp;mrkgcl=28&amp;mrkgen=&amp;mrkgbflag=&amp;mrkgcat=&amp;acctid=21700000001645388&amp;dskeywordid=92700080603447604&amp;lid=92700080603447604&amp;ds_s_kwgid=58700008756027678&amp;ds_s_inventory_feed_id=97700000007215323&amp;dsproductgroupid=2339402721315&amp;product_id=Ui24R&amp;prodctry=US&amp;prodlang=en&amp;channel=online&amp;storeid=&amp;device=c&amp;network=g&amp;matchtype=&amp;adpos=largenumber&amp;locationid=9006934&amp;creative=709914980358&amp;targetid=pla-2339402721315&amp;campaignid=21587258354&amp;awsearchcpc=1&amp;gad_source=1&amp;gclid=Cj0KCQiA19e8BhCVARIsALpFMgFzyNO69uZ-a5DjJA9h7AKfhuMsTsmyXSCyAAJoadodyty7blkmFBUaAkocEALw_wcB&amp;gclsrc=aw.ds">link</a>). That one can be controlled via the browser. Also great. However, I prefer to not run browsers while working in a DAW - in my experience they tend to cause "interference". I suppose I could connect to it from a laptop via the browser; and therein lies the beauty of it! Something to chew on for later.</p>
+<p>But I digress... Back to Reaper! Another great thing about Reaper—it's cheap. In fact, the free version acts as a full-fledged DAW - you can do most things on it. For the "full version" you can get the personal license for $60 and the commercial license for $225 (same software, honor system.) Prices are as of January, 2025. That's pretty darn good on the wallet (especially coming from Pro Tools land.)</p>
+<p>Reaper is closed source, which I suppose it would have to be since they have versions for Windows, macOS, as well as Linux. Maybe they will open source the Linux version at some point, who knows. Regardless, I've <em>never</em> had Reaper crash (on it's own). It has stopped due to a faulty Wine configuration, but I can't blame Reaper for that.</p>
+<div class="admonition info">
+<p>☑️ If you are looking for a price of <strong><strong>nil</strong></strong>, fully <strong>open source</strong>, and good support for hardware and plugins, check out <a href="https://ardour.org/">Arduor</a> (included in Ubuntu Studio). That's my backup tool. <br />
+Other good DAWs for Linux include Bitwig, Renoise, and Mixbus.</p>
+</div>
+<h3 id="alsa">ALSA<a class="headerlink" href="#alsa" title="Permanent link">&para;</a></h3>
+<p>For this system, I rely heavily on Advanced Linux Sound Architecture (ALSA). It is the software in Linux that provides <em>kernel</em> driven audio device drivers—and a user space for API development so that the audio device (and associated applications) can interact directly with the kernel. With ALSA, the Soundcraft mixer board I use is seen easily by Reaper and works perfectly. Couldn't ask for more... Seriously, I almost fell on my face in shock...</p>
+<div class="admonition success">
+<p>🎶 If you are wondering how I got the Soundcraft board to work with Linux and Reaper:<br />
+- Turn on the board first (I always boot audio devices first).<br />
+- Boot the computer.<br />
+- Open Reaper and go to Preferences &gt; Input Devices.<br />
+- Change the Audio system to ALSA.<br />
+- Select the board for input and output. <br />
+- For input enter "22 channels".<br />
+(This board works well at a sample rate of 44.1 kHz but can also work at 48 kHz if need be.)<br />
+Boom! Everything works. I can record on 22 channels (I've only done 8 simultaneously) in Reaper without breaking a sweat. <strong>With VSTs running</strong>. It's 2025 and I'm so excited. Gonna go listen to the Pointer Sisters now.</p>
+</div>
+<p><a class="glightbox" data-type="image" href="../../assets/ghost/images/2025/01/Screenshot-from-2025-01-26-08-55-36.png"><img alt="" src="../../assets/ghost/images/2025/01/Screenshot-from-2025-01-26-08-55-36.png" /></a></p>
+<p><em>ALSA settings for the mixing board in Reaper.</em></p>
+<div class="admonition success">
+<p>🎧 Edit: I actually use a separate (and third) sound device for the output. This way I can output the tracks from Reaper but also listen (and record) tracks that come from computer audio. See the <a href="#audio-hardware">Audio Hardware</a> heading for more.</p>
+</div>
+<p><a class="glightbox" data-type="image" href="../../assets/ghost/images/2025/01/Screenshot-from-2025-01-26-09-05-00.png"><img alt="" src="../../assets/ghost/images/2025/01/Screenshot-from-2025-01-26-09-05-00.png" /></a></p>
+<p><em>alsamixer in the command line - sees the mixer board well, along with everything else.</em></p>
+<div class="admonition info">
+<p>💡 If you are wondering about getting MIDI devices to work in Reaper, such as the Yamaha P-105 piano I use, do the following (and see image below):<br />
+- Boot the MIDI device<br />
+- Go to Preferences (<code>Ctrl+P</code>).<br />
+- Go to Audio &gt; MIDI Inputs.<br />
+It should show up automatically (if Linux knows what it is).<br />
+- Double click the device (for me, it's <strong><strong>hw: Piano</strong></strong>).<br />
+- In the "Configure MIDI Input" window click the options for <br />
+ - Enable input from this device<br />
+ - Include input from this device in "All MIDI Inputs"<br />
+Done! Now, we can control any piano, synth, or other MIDI-based plugins, and input MIDI keystrokes into a MIDI editor.</p>
+</div>
+<p><a class="glightbox" data-type="image" href="../../assets/ghost/images/2025/01/Screenshot-from-2025-01-26-09-07-54-1.png"><img alt="" src="../../assets/ghost/images/2025/01/Screenshot-from-2025-01-26-09-07-54-1.png" /></a></p>
+<div class="admonition success">
+<p>🎶 <strong><strong>Interesting Note:</strong></strong> You might encounter a bit of latency with MIDI devices such as these. What I have found is that the right cable and connectivity can make all the difference. This particular piano sends MIDI data via a USB 2.0 connection. It turns out that the USB 2.0 ports on this particular computer provide less latency than the USB 3.0 ports in this situation. <br />
+Theoretically, latency should be less with the 3.0 ports (about 30 ms instead of 120 ms) but in practice, with the devices I use, the 2.0 port is audibly better - it <strong>feels</strong> better in this case. <br />
+In addition, the right cable is important. I use a 10 foot USB 2.0 A to B cable from Cable Matters. Latency is even better with that as opposed to any old cable lying around my studio. <br />
+Then, if necessary, RT Priority in Reaper can be increased, the kernel can be optimized, and if absolutely necessary, a different Linux kernel could be used, but I haven't needed to do that last one yet.</p>
+</div>
+<h3 id="wine-yabridge-and-dxvk">Wine, Yabridge, and dxvk<a class="headerlink" href="#wine-yabridge-and-dxvk" title="Permanent link">&para;</a></h3>
+<div class="admonition info">
+<p>‼️ <strong><strong>Disclaimer:</strong></strong> Wine (and Linux in general) is not for everyone. Windows-based apps and plugins that work in Wine today might not work tomorrow. (Either because of App updates, Wine updates, or other factors.) So it can be a frustrating experience for some. Results will vary from person to person!<br />
+You've been warned!</p>
+</div>
+<p>Well, well, running a DAW in Linux is all well and good. And there are some pretty darn good open source plugins for it: Guitarix, ACME tools, AVL Drums, etc.... And you could use them to create something awesome (and I have in the past). But imo most of them can't hold a candle to the pro stuff that is out there—stuff that is only designed for Windows and macOS. For example, I'm a big fan of Toontrack, Neural DSP, and Izotope plugins. But they are not fans of Linux—noooo! What to do? Install Wine and yabridge! Then run those plugins directly in Linux. YESSSS! Let me explain what I did.</p>
+<p><strong>Wine</strong> is an emulator for Windows programs in Linux. It's like a streamlined version of Windows—just for programs.</p>
+<div class="admonition danger">
+<p>🐧 If you've used WSL (Windows Subsystem for Linux) in the past, you will see similarities. WSL lets you run a basic Linux kernel within Windows. Conversely, Wine let's you run a basic Windows configuration in Linux. Neither use virtual machines. They sort of <strong>co-exist</strong>. (sounds creepy...👻)</p>
+</div>
+<p>However, using Wine requires some knowledge, patience, and work. Here's the key: Imagine what it takes to run a Windows-based application, <em>with a Windows-based GUI</em>, on your Linux system. You might need drivers, special settings, and so on. Be ready. Always keep that mindset.</p>
+<p>I installed Wine from <a href="https://gitlab.winehq.org/wine/wine/-/wikis/Debian-Ubuntu">here</a>. I went with the <em>staging</em> version as that apparently works best with yabridge. I am running Wine in Windows 11 mode, but other modes can work as well. Now, operating system updates could affect how Wine works. So I hold those packages back from updates. This I did with the command below. Other systems (arm and so on) might require you to include other packages as well. Run a <code>dpkg --list | grep wine</code> to see all your packages that are "Wine"-related.</p>
+<div class="language-console highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="go">sudo apt-mark hold wine-staging wine-staging-amd64 wine-staging-i386:i386 winehq-staging winetricks</span>
+</span></code></pre></div>
+<p>Command for holding back "Wine"-related packages.</p>
+<p><strong>yabridge</strong> is a utility for connecting your digital audio workstation (DAW) with plugins (VSTs and otherwise) that can be run through Wine. It's amazing. I installed yabridge from <a href="https://github.com/robbert-vdh/yabridge?tab=readme-ov-file">here</a>. Mostly, I followed the directions at the Github page. I also permanently added the yabridge executables by adding the path to <code>~/.profile</code> using the following command:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nb">export</span><span class="w"> </span><span class="nv">PATH</span><span class="o">=</span><span class="s2">"</span><span class="nv">$PATH</span><span class="s2">:</span><span class="nv">$HOME</span><span class="s2">/.local/share/yabridge"</span><span class="w"> </span>
+</span></code></pre></div>
+<p>This way, the binaries (like <code>yabridgectl</code>) work from any directory.</p>
+<div class="admonition success">
+<p>💾 Back in the day it was Jack and Carla (and other tools). Not quite necessary today with PipeWire as the backend and the super powerful ALSA. <br />
+And I'll say it again - thank you to Tim Wayans (and all the contributors) - PipeWire is a GameChanger.</p>
+</div>
+<div class="admonition abstract">
+<p>🙏 Many more millions of thanks to robbert-vdh, the primary maintainer of yabridge. Insanely awesome.</p>
+</div>
+<p>But then, another issue arose. The programs that the VSTs run in Wine often aren't displayed properly. That's because a lot of these programs require DirectX in Windows–and there is no such thing in Linux. Never fear, there is a DirectX replacement for Linux called dxvk. (essentially DirectX on Vulkan).</p>
+<p><strong>dxvk</strong> can be downloaded <a href="https://github.com/doitsujin/dxvk/releases">here</a>. In order to use it, your GPU needs to support Vulkan. Nvidia-based cards support it out of the box. You can check it by installing the Vulkan utilities <code>sudo apt install vulkan-tools</code> and running the <code>vulkaninfo</code> command. AMD-based cards might require a Vulkan installation. (See this <a href="https://www.vulkan.org/">link</a> for more.)</p>
+<div class="admonition info">
+<p>📛 By the way, dxvk (and Vulkan) is not just for plugins. Tons of people use it for games that don't run in Steam. So, once again, a bazillion thanks to the contributors (doitsujin, et al). You people are the best of the best! 🔥🔥</p>
+</div>
+<p>The dxvk installation requires some doing if you want to do it manually. This I did, but it wasn't perfect. Then I found out about the Wine Trick for dxvk. There are a variety of Wine Tricks out there that can help with the install and configuration of tools such as dxvk. Simply install Wine Tricks: <code>sudo apt install winetricks</code> and then install/configure dxvk in one shot with <code>winetricks dxvk</code>. <em>Done</em>. It's like walking the dog—without having to pick up any poop.</p>
+<div class="admonition note">
+<p>🪟 By the way, you might also be interested in <a href="https://github.com/winapps-org/winapps">winapps</a> for running actual Windows apps in Linux. Very awesome work going on over there.</p>
+</div>
+<h3 id="other-audio-tools">Other Audio Tools<a class="headerlink" href="#other-audio-tools" title="Permanent link">&para;</a></h3>
+<p>The standard Sound utility in GNOME is great for basic modifications like changing audio devices and testing them. I set up a keyboard shortcut directly to the Sound Applet using: <code>Ctrl + F8</code>. It works well.</p>
+<div class="admonition warning">
+<p>💡 BTW, in Linux, the GNOME Sound Applet is called: <br />
+<code>gnome-control-center sound</code> if you want to run it from the command line or attach a keyboard shortcut to it.</p>
+</div>
+<p><a class="glightbox" data-type="image" href="../../assets/ghost/images/2025/01/Screenshot-from-2025-01-26-09-28-42.png"><img alt="" src="../../assets/ghost/images/2025/01/Screenshot-from-2025-01-26-09-28-42.png" /></a></p>
+<p>Aside from <code>alsamixer</code>, I use <code>pavucontrol</code> which is a great tool for working with multiple audio devices. When you have a lot of audio connections and devices things can tend to get a little weird. You might find that input or output volumes can change based on a variety of factors. alsamixer and pavucontrol allow you to make the required adjustments to the inputs and outputs quickly. (In fact, I usually prefer to use pavucontrol in these scenarios.)</p>
+<p>You might also be interested in I/O patch bay tools such as <a href="https://github.com/rncbc/qpwgraph">qpwgraph</a> or helvum. These can help sort out complex audio setups. I don't currently need them, but could see the need arising in the future.</p>
+<div class="admonition warning">
+<p>🎧 One thing to remember is that <strong>too</strong> many audio tools can cause some conflicts over time. Know what you are installing before you do so!</p>
+</div>
+<p>For casual listening I use Spotify, Rhythm Box, and Strawberry.</p>
+<p>I also use an interesting tool called <a href="https://www.kenku.fm/">Kenku</a>. This allows me to share my audio feed through Discord while in video or audio chat. It's pretty awesome! I can share local playlists, Spotify music, and much more, and everyone hears it with decent audio quality (high-def if you boost your Discord server). Big shout out to Nicola and Mitch! (BTW, If you're into D&amp;D check out their <a href="https://owlbear.rodeo/">Owlbear Rodeo</a> VTT. Simply awesome.)</p>
+<p>I'm sure there are items I am missing, but that's about it for audio software for now!</p>
+<h3 id="audio-hardware">Audio Hardware<a class="headerlink" href="#audio-hardware" title="Permanent link">&para;</a></h3>
+<p>Take a look at the diagram below. My audio system is getting complex. To be able to record music through the Soundcraft board (with optimum latency on the USB connection), while outputting already recorded tracks, <em>and</em> while listening to (and importing) audio from the computer (Spotify, etc...) I had to make a pretty wild configuration. I also wanted an all-in-one device for podcasting/streaming. For this I added a Rodecaster Duo audio device.</p>
+<div class="admonition warning">
+<p>🎧 Previously, I used DBX channel strips for compression and noise gate, and that is another great option going into the SoundCraft, but the Duo has a lot of other tools that I like to use.</p>
+</div>
+<p><a class="glightbox" data-type="image" href="../../assets/ghost/images/2025/05/audio-config.png"><img alt="" src="../../assets/ghost/images/2025/05/audio-config.png" /></a></p>
+<p><em>Audio Device Configuration</em></p>
+<ul>
+<li><strong>Blue</strong> is for the USB inputs from the Soundcraft mixer board and the Rode Duo. I connect the SoundCraft board to a USB 2.0 Type A port on the back of the computer and the Duo to the USB-C port. <br />
+Originally I had connected the SoundCraft via a USB Type B to USB-C, but I experienced some connectivity conflicts on USB for the board. This board's USB port is only 2.0 (which is all that is really needed for audio) and when I connected it to a USB 2.0 port, most problems went away. <br />
+Once in a while however, the Rodecaster (if running at the same time) will cause the SoundCraft to lose its connection to Linux. This is an interesting phenomena and I am troubleshooting it further. Not a big deal, because I normally use one or the other (Duo for livestreaming/zoom/etc... and the SoundCraft for recording music) so neither are turned on at the same time, normally.  </li>
+<li><strong>Green</strong> is the output from the motherboard's integrated audio line out into a stereo track on the Soundcraft mixer board. I use this as the Reaper output device. By the way, that line out is pretty darn clean for an integrated audio device! Even better with a shielded cable. (At the time of writing, Disino makes a pretty good one.)   </li>
+<li><strong>Orange</strong> is the line out from a separate Asus Xonar sound card that I installed. I use this to listen to computer audio. Pretty clean. No discernible audible difference between the two sound cards on the computer right now. However this connection has a bit of noise. Something to troubleshoot, but nothing major.  </li>
+<li>The board connects via XLR to powered <em>JBL Professional 308P MkII</em> speakers. They sound very nice. Could do with a sub though.  </li>
+<li>For podcasting/streaming/zooming/discording, I use an <em>Audio-Technica BPHS1</em> headset connected to the Duo with a passive <em>Pro Max2</em> noise isolator box in between to make it even cleaner. Upgraded the headset with <em>Dekoni</em> earpads–much more comfortable. Also use a <em>Beyerdynamic M88</em> dynamic microphone which is great for everything.   </li>
+<li>I also use a <em>Logitech G Pro X</em> wired headset which connects via USB to a front panel port on the computer. That's the backup in case the Duo fails. The audio quality from that headset is surprisingly good, and it's pretty comfortable. However, you can't run the Logitech Blue Voice program in Linux (without Wine that is). That is an excellent program that takes a very basic and thin microphone and makes it sound pretty great. The closest alternative that I have found is <a href="https://github.com/wwmm/easyeffects">EasyEffects</a> for Linux.</li>
+</ul>
+<div class="admonition info">
+<p>👁️‍🗨️ <strong><strong>ALSA sees everything. It's awesome.</strong></strong></p>
+</div>
+<div class="admonition success">
+<p>🤔 Do I recommend this type of setup to the causal user? Or someone who is not a techie? Of course not. If a person is not tech-savvy and just wants to record music, then buy a Mac - plain and simple. Nothing wrong with that. (Aside from the inherent problems of buying a Mac!)<br />
+However, this article is all about Linux, so - onward!</p>
+</div>
+<h2 id="gaming-and-fun">Gaming and Fun 🎲<a class="headerlink" href="#gaming-and-fun" title="Permanent link">&para;</a></h2>
+<p>Well, if you have a system like this you may as well game, right? So be it. I just have to remember to keep the discipline—meaning not staying up until 2:30 in the morning playing <em>Civilization VII</em>. A tall order—especially because the game hadn't been released at the time I wrote this article!</p>
+<h3 id="steam">Steam<a class="headerlink" href="#steam" title="Permanent link">&para;</a></h3>
+<p>The ultimate thanks goes to Valve, the creator of Steam. Steam is an online platform for gaming that can be installed to Linux and other OSes. Install it, download games. Play. Some games require that Compatibility be turned on in Settings and that a version of Proton be used. (I'm using Proton 9.0-4 currently). But that requires only a quick toggle button and a restart. (Much easier than back in the day!)<br />
+What can I say? Steam rules. End of story. For games that don't run on Steam (there are some, yes) then it's off to Wine with you... And we've already taken care of that!</p>
+<p>Here's a great start to gaming—one of the classics! 🖮</p>
+<p><a class="glightbox" data-type="image" href="../../assets/ghost/images/2025/01/Screenshot-from-2025-01-27-21-44-34.png"><img alt="" src="../../assets/ghost/images/2025/01/Screenshot-from-2025-01-27-21-44-34.png" /></a></p>
+<p><em>Zork I - Pure typing nirvana.</em></p>
+<p>In a Debian-based system (such as Ubuntu) the Steam games, and supporting apps, are downloaded by default to this path:</p>
+<p><code>~/.steam/debian-installation/steamapps/common</code></p>
+<p>This location could differ depending on your distro and other factors. The reason I bring it up is because .steam resides inside the user's Home directory. That's one of the reasons I made that /home partition so big.</p>
+<div class="admonition abstract">
+<p>🎮 I'll be honest. The thought of running <strong>Doom: The Dark Ages</strong> was in the back of my mind as I built this computer. There... I said it. <br />
+But then I read <a href="https://medium.com/@mickgordon/my-full-statement-regarding-doom-eternal-5f98266b27ce">this</a>... Oh, the world we live in! But that is way off topic.... Back to it.</p>
+</div>
+<h3 id="razer-devices">Razer Devices<a class="headerlink" href="#razer-devices" title="Permanent link">&para;</a></h3>
+<p>It's interesting how I have gravitated toward (and collected a bunch of) Razer devices over the years. So, instead of buying new devices I'm just using those:</p>
+<ul>
+<li>Keyboard—Ornata</li>
+<li>Mouse—DeathAdder Elite</li>
+<li>Controller—OrbWeaver (they don't even make this anymore!)</li>
+</ul>
+<p>Of course, I want to be able to change their backlit colors. To do that in Linux, two main programs are required: <a href="https://openrazer.github.io/#download">OpenRazer</a> and a GUI-based tool, such as <a href="https://polychromatic.app/download/">PolyChromatic</a>. OpenRazer is the backend that communicates with the devices. PolyChromatic is the frontend GUI tool that you can use to modify the colors of the devices.</p>
+<p>I was a little leary of installing OpenRazer because it also installs a kernel module. Kernel module additions have a way of messing with the system (as was the case with the OpenRGB program). However, I did the standard install for Ubuntu Linux and it worked fine. It did require a MOK with password which has to be confirmed upon reboot, but it all went well.</p>
+<p>Polychromatic installed and ran perfectly. Plus, it saw all three devices—no problem.</p>
+<p><a class="glightbox" data-type="image" href="../../assets/ghost/images/2025/01/Screenshot-from-2025-01-20-15-31-05-1-1.png"><img alt="" src="../../assets/ghost/images/2025/01/Screenshot-from-2025-01-20-15-31-05-1-1.png" /></a></p>
+<p><em>Polychromatic running in Ubuntu 24.04. Sees all my Razer devices.</em></p>
+<p>There are other tools for the frontend, such as RazerGenie, Snake, razerCommander and razer-cli, but Polychromatic worked perfectly for me. Some people might also benefit from some kind of key mapping software as well, for example Input Remapper.</p>
+<p>It really is a joy at this point. Thanks? Yes, one jillion. Us Linux people sincerely appreciate all the open source contributors of both OpenRazer and Polychromatic.</p>
+<ul>
+<li>OpenRazer link: <a href="https://openrazer.github.io/#project">https://openrazer.github.io/#project</a></li>
+<li>Polychromatic link: <a href="https://polychromatic.app/">https://polychromatic.app/</a></li>
+</ul>
+<div class="admonition note">
+<p>😱 I would venture to say that the combination of these programs is better than the Windows version! Linux snobbiness? You be the judge.</p>
+</div>
+<p>For audio during gaming, I'm also using the previously mentioned BPHS1 headset and wired Logitech G PRO headset. As I stated before, Ubuntu sees them no problem. They work great for gaming and in Discord and other meeting software programs. Once in a while I'll blast a game through the JBL monitors - sounds really nice. The only thing that is missing is a sub-woofer - but there's always next year...</p>
+<div class="admonition note">
+<p>😬 This system is really coming together. I hope I don't break it. Because, and I learned this long ago: Linux rarely fails me, but I can definitely fail <strong>it</strong>.</p>
+</div>
+<h2 id="performance-and-benchmarks">Performance and Benchmarks 🏋️<a class="headerlink" href="#performance-and-benchmarks" title="Permanent link">&para;</a></h2>
+<p>This system runs great as is, so I didn't do much to increase performance. I did however have to change the Power Mode to "Performance" because it was set to Balanced by default. In GNOME, that's done in <strong>Settings &gt; Power</strong>.</p>
+<p>Then, I made sure that there were no applications starting up automatically or running in the background. I did this with the <code>gnome-tweaks</code> program in "Startup Applications".</p>
+<div class="admonition warning">
+<p>👍 Other than the kernel tweaks I mentioned previously, that's it for "Performance". I'm very impressed with Ubuntu 24.04 out-of-the-box.</p>
+</div>
+<h3 id="system-analysis">System Analysis<a class="headerlink" href="#system-analysis" title="Permanent link">&para;</a></h3>
+<p>Well, I love statistics and analytics. However, I tend to take them with a grain of salt. They are decent indicators of the performance of a system, but I tend to go by "feel" more than anything else. By that I mean, if the system "feels" sluggish, then it needs some work.</p>
+<p>So while benchmarking tools like fio, Phoronix Test Suite, Geekbench, Sysbench, and glxgears are fun and interesting, and I've used them in the past, I'd rather not fill up my system with extra programs like this (not to mention their dependencies).</p>
+<p>Instead, for this system, I prefer to perform actions with built-in tools and low-footprint tools, and analyze with those and from within the applications that I run.</p>
+<p>Here are some of the tools I have used so far to check performance and monitor the system: <code>top, btop, gnome-system-monitor, and nvtop</code>.</p>
+<div class="admonition info">
+<p>🔝 I absolutely love <code>top</code>. I use it all the time, especially with Linux servers. <br />
+Check out this <a href="../../Linux-Tools/top/">deep-dive article</a> I did about top.</p>
+</div>
+<p>Below you can see <code>nvtop</code> running. It measures the Nvidia GPU's processing, memory usage, temperature, fan usage, and power usage. This program is not included by default in Ubuntu 24.04 and has to be installed:</p>
+<p><code>sudo apt install nvtop</code></p>
+<p><a class="glightbox" data-type="image" href="../../assets/ghost/images/2025/02/Screenshot-from-2025-02-10-22-12-06.png"><img alt="" src="../../assets/ghost/images/2025/02/Screenshot-from-2025-02-10-22-12-06.png" /></a></p>
+<p><em>Image of nvtop running with the GPU mostly idle.</em></p>
+<p>The <code>gnome-system-monitor</code> program (shown below) gives nice graphical visualizations of your CPU, memory, network, and disk.</p>
+<p><a class="glightbox" data-type="image" href="../../assets/ghost/images/2025/02/Screenshot-from-2025-02-10-22-13-15.png"><img alt="" src="../../assets/ghost/images/2025/02/Screenshot-from-2025-02-10-22-13-15.png" /></a></p>
+<p><em>Image of gnome-system-monitor running mostly idle.</em></p>
+<p>While I run power-hungry applications, I'll also run nvtop and gnome-system-monitor on other monitors to analyze what is happening on the system in real-time. It works pretty well and allows me to find out if there are any bottlenecks or other performance issues.</p>
+<h3 id="real-time-analysis-example">Real-Time Analysis Example<a class="headerlink" href="#real-time-analysis-example" title="Permanent link">&para;</a></h3>
+<p>For example, I used a "graphics-intensive game" as my test bed for analyzing the GPU. I viewed the nvtop and gnome-system-monitor programs while running the game.</p>
+<p>In-game frame rates were as high as 200 FPS (which shouldn't be possible, but there it is). To review, the GPU is an NVIDIA GeForce RTX 3060 with 12 GB of DDR5. The main monitor I use is an Asus TUF 34" Curved Gaming Monitor which refreshes at a maximum of 165 Hz. So really, the video card could effectively push more frames per second (fps), but the monitor can only display 165 fps maximum. (Either way, it's arguably more than the eye can track.)</p>
+<div class="admonition warning">
+<p>Ubuntu did not set it to that by default, I had to specify 165 Hz for that monitor in <strong><strong>Settings &gt; Displays</strong></strong>. (For new users as well...)</p>
+</div>
+<p>The test was done running 2560 x 1440 resolution (1440P). While in-game, the fans started to run a bit harder, and the system started to generate a little heat. Finally! I was getting worried because it was so idle when any other applications were running! Even Reaper with lots of tracks and plugins, or Davinci with huge video renders. It's a testament to how well Linux makes use of hardware my friends.</p>
+<p>While running these tests I watched the real-time results as shown in the figure below.</p>
+<p><a class="glightbox" data-type="image" href="../../assets/ghost/images/2025/02/Screenshot-from-2025-02-10-23-07-04-1.png"><img alt="" src="../../assets/ghost/images/2025/02/Screenshot-from-2025-02-10-23-07-04-1.png" /></a></p>
+<p><em>nvtop displaying results during gaming.</em></p>
+<p><strong>GPU:</strong> The GPU consistently ran between 90 to 99%—so it was pretty much maxed out. On average it used 5.4 GB of the 12 GB of onboard RAM. It ran as hot as 70 degrees C. The fans averaged 60%. And it was pretty much maxed out on power: 163 out of 170 watts (though that would fluctuate &plusmn; 5%. Pretty good, but I wouldn't be able to do any higher resolutions without a second GPU.</p>
+<p><strong>CPU:</strong> The CPU ran at 460% on average. That's Linux measurements, which for this system is 23% of total CPU power. (The system has 20 cores.) This displayed the same in top and nvtop (they both use the same CPU controls).</p>
+<p><strong>RAM:</strong> As shown by <code>top</code> the game used a maximum of 3.68 GB of resident memory but hovered around 2.5 GB when "idle". That's only about 5.75% of the total RAM in this system.</p>
+<p>So while there are plenty of CPU and RAM resources left, the bottleneck obviously becomes the GPU. (It always comes down to the GPU, right?) The system is fine as is, but if I wanted to do any higher resolutions, I would need another GPU, which would mean a more powerful PSU, and possibly liquid cooling.</p>
+<p>There are plenty of other ways to increase performance while gaming or doing other resource-intensive jobs (video editing, audio editing, etc...). <br />
+You can implement low-latency kernels, prioritize apps, use different and updated versions of Proton, and so on, but they don't appear to be necessary on this system.</p>
+<div class="admonition success">
+<p>🎮 Attention gamers! Use a wired connection! Most motherboards today come with 2.5 Gbps NICs which will easily outperform the fastest wireless connections. Run that patch cable!</p>
+</div>
+<h2 id="hardening">Hardening 🛡️<a class="headerlink" href="#hardening" title="Permanent link">&para;</a></h2>
+<p>Linux security is a large part of what I do for work, especially on the server side. So I understand the depths to which we can go regarding operating system security! Check out my <a href="https://learning.oreilly.com/course/linux-security/9780135338001/"><em>Linux Security - Basics and Beyond</em></a> video course for more about that kind of stuff.</p>
+<blockquote>
+<p><strong><a href="https://learning.oreilly.com/course/linux-security/9780135338001/">Linux Security - Basics and Beyond</a></strong><br />
+Use Linux as a server and learn how to secure it against attacks. Overview: Learn how to harden, patch, update and lock down your Linux system. Understand how to secure … - Selection from Linux Security - Basics and Beyond [Video]</p>
+</blockquote>
+<p>However, for Linux home-based client systems I'm not <em>quite</em> as concerned with security. That said, on this system I am doing the following:</p>
+<ul>
+<li>Thinking before I click. (This is the #1 most important thing for users.)</li>
+<li>Installing security updates when they become available.</li>
+<li>Running AppArmor.</li>
+<li>Using strong passwords (and passkeys!)</li>
+<li>Protecting the root account!</li>
+<li>Storing secondary passwords in an encrypted location using KeePassXC.</li>
+<li>Implementing periodic scanning with tools.</li>
+<li>Using Proton for email.</li>
+<li>Installing BIOS updates (as mentioned in the beginning of this incredibly long article!)</li>
+</ul>
+<p>That's about it. Not running AV software of any kind. Not doing full disk encryption. I don't have an IDS installed. Etc, etc, etc... In my experience, those things don't seem necessary for this type of system. Remember, the more you secure, the less accessible things become—and often, security comes with a <em>loss of performance</em>!</p>
+<div class="admonition note">
+<p>🛡️ Note that the level of security I implement could change at ANY MOMENT. Also, this article does not take into account any network security that I run.</p>
+</div>
+<h2 id="backup">BACKUP!! 🖭<a class="headerlink" href="#backup" title="Permanent link">&para;</a></h2>
+<p>You've got to have a plan—a backup plan! Let's do this. My main concerns: protect the data, clone the OS, and protect against power-based issues.</p>
+<div class="admonition info">
+<p>💡 Keep in mind that I have a good portion of the "data" stored on a separate M.2 drive.</p>
+</div>
+<h3 id="protect-the-data">Protect the Data<a class="headerlink" href="#protect-the-data" title="Permanent link">&para;</a></h3>
+<p>Generally, I do file copying/backup with <code>rsync</code>. An excellent program, rsync is installed with Ubuntu 24.04. To test it, I downloaded a 6 GB Ubuntu installation ISO and did a couple things with it.</p>
+<ul>
+<li>First, I made a bunch of copies. The 6 GB file took 1.2 seconds (on the average) to copy on the same drive.</li>
+<li>Next, I copied all of them from one drive to the other with <code>rsync</code>. Both drives are NVME M.2 drives–the source is a Samsung 990 Pro and the destination is a Samsung 970 Pro. The rsync utility maxed out at 2 GB/sec. Not bad. In fact, plenty good for my purposes.</li>
+</ul>
+<p>I like to use rsync with the archive option turned on as well as verbose mode and watch the progress. <br />
+A generic example is <code>rsync -avP &lt;source&gt; &lt;target&gt;</code>.</p>
+<p>As I mentioned, most of the data is stored on the second drive anyway, but sometimes I will keep audio and video files on the primary drive (because it is faster) and then move them with rsync when I am done with them. (You might also be interested in the <a href="https://github.com/bit-team/backintime">BackInTime</a> program for Linux - which is also rsync-based.)</p>
+<div class="admonition success">
+<p>💿 Now, is this a <strong>real</strong> backup? You could argue <strong>no;</strong> it is more of a local copy (even though it is stored on a separate storage drive).<br />
+If at all possible, it's important to backup to something external from the computer. A network-based NAS device is one good method. Or backup to another computer, which is what I do currently. <br />
+I use a system that I built in 2012 which runs Debian Linux and Nextcloud. It has a RAID 1 mirror that houses photos, videos, music projects, work projects, and more. <a href="https://nextcloud.com/">Nextcloud</a> is an open source, self-hosted, cloud collaborative software that has gotten so good over the past couple of years. I only use it for locally stored backup of data, but it can do a lot more. Check it out.</p>
+</div>
+<div class="admonition info">
+<p>💡 You might pose the question: "Dave, 2012? Aren't you worried about outdated hardware?" To that I would answer: "No." Why? The beauty of Linux. It supports old CPUs for a long, long time. Also, by Linux standards, the CPU in this system (an Intel Core i5-3450 Quad-Core 3.1GHz) is not old at all!<br />
+Let me explain. As of the writing of this article in 2025, The newest Linux kernel version 6.15 will be dropping support for the 486 chip. Most people won't even know what that chip is, but the 486 (also known as the 80486 or the i486) was common between 1989 and 1995 - meaning the last one of the series was released <strong>30 years ago</strong>. It's fastest variant ran at 100 MHz, that's <strong>mega</strong>hertz. So Linux supports some old sh*t. Sure beats planned hardware obsolescence of 5 years, right?<br />
+In addition, as far as I know, this was the first CPU support removal in the Linux kernel since 2012. <br />
+Mind you, that's the latest kernel. Debian uses older kernels. This system runs Debian 12 (Bookworm) which uses kernel 6.1 by default, and that OS version has extended support through 2033. I could effectively use an old 486 computer until then if I wanted to (and if I could find one that works). But with the awesome Linux support for my Core i5, I could easily upgrade Debian to Trixie and then to Forky and beyond...<br />
+So, in a nutshell: 13 years since the last CPU removal and the one removed hadn't been built for at least 30 years. Therefore, I'm confident in my current system. If we go by history, Linux should support my Core i5 chip until at least 2040. Good thing, cuz I don't like change! Heck, I haven't even changed the PSU in that system yet!  </p>
+<hr />
+<p><strong>That was quite a tangent - back to the 2025 build!</strong></p>
+</div>
+<h3 id="clone-the-os">Clone the OS<a class="headerlink" href="#clone-the-os" title="Permanent link">&para;</a></h3>
+<p>I think I shall clone my drive! Yeah dude, the ultimate in redundancy. One thing to be mindful of when cloning the drive is to do it from a separate drive—meaning don't run the cloning software on the source or target drives. One solution for this is to run cloning software as a live ISO on a flash drive.</p>
+<p>My choice for doing this is the <a href="https://clonezilla.org/clonezilla-live.php">Clonezilla</a> live ISO image. I haven't perfected it yet, but I'm testing with a couple of internal and external USB drives. I am leaning toward an external drive (as long as it performs well). In so doing, I am somewhat limited by the USB hub. The motherboard does have four 10 Gbps USB ports on the back of the system. It's not too bad in moving the 500 GBs or so that currently exist on the OS drive. Took about 5 minutes. And I'm sure I could tweak that. But as the data grows, an internal drive solution might be more necessary.</p>
+<div class="admonition tip">
+<p>When cloning, one thing to remember is to make sure that your target drive is at least as big as the source drive.</p>
+</div>
+<p>So, the Clonezilla live ISO runs on one flash drive, and a separate drive acts as the target for the clone. This allows me to boot the system without disturbing the M.2 drives, and take control of them from an external source—freeing them to work at full speed without having to use resources running the OS.</p>
+<div class="admonition note">
+<p>You could also use <code>dd</code> or <code>rsync</code> to clone your drive with varying levels of success. <br />
+dd example:<br />
+<code>sudo dd if=/dev/source_drive of=/dev/target_drive</code><br />
+rsync example:<br />
+<code>sudo rsync -av – progress /source_drive/* /destination_drive/</code><br />
+Note that with rsync you might need to align the partitions.<br />
+<strong>Use these with caution!</strong></p>
+</div>
+<h3 id="protect-against-power-issues">Protect against Power Issues<a class="headerlink" href="#protect-against-power-issues" title="Permanent link">&para;</a></h3>
+<p>You've got to have power protection of some sort—line conditioner, UPS, etc... I chose to use an APC BackUPS Pro 1500. Plenty of power and ports. Decent battery time. The system can run about 40 minutes during regular usage, 25 or so with Reaper running, and about 10 minutes if in a heavy-duty gaming session. Line conditioning is okay too. I have four of these at my lab at work and I keep two extra batteries available in case one fails. The average shelf life for these UPS batteries (for me) is about 3 to 4 years.</p>
+<p>With the <code>apcupsd</code> program you can monitor the UPS and initiate shutdowns if necessary. (I'm actually not running the program right now so as to keep the system more <em>lean and mean</em>.)</p>
+<p>I always shut the computer down when I am done working. However, I do have the suspend option in Ubuntu working just fine. (It can be flaky in some distros.)</p>
+<p>So now we have a backup plan in place for our data and the power.</p>
+<p>I love it when a plan comes together.</p>
+<div class="admonition info">
+<p>💟 As I have mentioned before, Linux is not for everyone. It requires a bit of patience and some know-how, but it is <strong>way</strong> easier than it was just 5 years ago. And building your own system to run Linux? Also, much more painless today. And there is great satisfaction in building your own system, installing the OS yourself, and knowing that you have become part of the open source revolution. (And it's not the only path, there's also BSD and others!)<br />
+That said, I don't hold any animosity for people that run Windows or macOS. If the tool works - use it!</p>
+</div>
+<hr />
+<div class="admonition abstract">
+<p>🙏 Well, that's it! A super-long article. If you have come this far, then bravo!   </p>
+<p>I hope that this journey was beneficial to you! Live long and prosper! 🖖</p>
+</div>
+<hr />
+<p><em>Check out my training courses which include Linux, Terraform, Prometheus and more!</em></p>
+<blockquote>
+<p><strong><a href="../../Pages/recorded_training/">📹 Recorded Training</a></strong><br />
+Boost your knowledge and your resume with these video courses! Linux Security - Basics and BeyondUse Linux as a server and learn how to secure it against attacks. Overview: Learn how to harden, patch, update and lock down your Linux system. Understand how to secure … - Selection from Linux Security</p>
+<p><strong><a href="../../Pages/live-training/">💻 Live Training!</a></strong><br />
+Join me at one of my upcoming events. Learn, have fun, and increase your power. Prometheus Learn how to use Prometheus to monitor your Linux servers and K8s clusters.
+Click here to join me! You will want to have some type of Linux system and Kubernetes setup for this webinar.</p>
+</blockquote>
+<hr />
+
+
+
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      If you like my work, support me on <a href="https://oreillymedia.pxf.io/oreilly-search" target="_blank" rel="noopener">O&#39;Reilly</a> and <a href="https://www.youtube.com/@prowsetech" target="_blank" rel="noopener">YouTube</a>!
+    </div>
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["announce.dismiss","content.code.annotate","content.code.copy","content.footnote.tooltips","content.tabs.link","content.tooltips","navigation.indexes","navigation.instant","navigation.instant.prefetch","navigation.path","navigation.top","navigation.tracking","search.highlight"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.9e76c64c.min.js"></script>
+      
+      
+        <script src="../../assets/javascripts/pip-video.js"></script>
+      
+        <script src="../../assets/javascripts/nav-collapse.js"></script>
+      
+        <script src="../../assets/javascripts/hero-terminal.js"></script>
+      
+        <script src="../../assets/javascripts/footer-center.js"></script>
+      
+        <script src="../../assets/javascripts/pip-code-fit.js"></script>
+      
+        <script src="../../assets/javascripts/reading-mode.js"></script>
+      
+        <script src="../../assets/javascripts/reading-progress.js"></script>
+      
+        <script src="../../assets/javascripts/tux.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,192 @@
+/* ==========================================================================
+   Home Page Terminal (next to the "Welcome!" title)
+   --------------------------------------------------------------------------
+   Markup: <div class="pt-terminal"></div> right under the title in
+   docs/index.md. Filled and animated by javascripts/hero-terminal.js.
+   ========================================================================== */
+:root {
+  --pt-term-bg: rgba(255, 255, 255, 0.82);
+  --pt-term-bar: rgba(226, 226, 226, 0.9);
+  --pt-term-fg: #2B2B2B;
+  --pt-term-dim: #7A8590;
+  --pt-term-border: rgba(0, 0, 0, 0.14);
+  --pt-laptop-shell: rgba(205, 205, 205, 0.75);
+  --pt-laptop-edge: rgba(0, 0, 0, 0.16);
+  --pt-c-green: #0B8A35;
+  --pt-c-magenta: #A3127A;
+}
+
+[data-md-color-scheme="slate"] {
+  --pt-term-bg: rgba(14, 16, 20, 0.82);
+  --pt-term-bar: rgba(40, 44, 52, 0.9);
+  --pt-term-fg: #E6E6E6;
+  --pt-term-dim: #8A96A3;
+  --pt-term-border: rgba(255, 255, 255, 0.1);
+  --pt-laptop-shell: rgba(64, 69, 79, 0.75);
+  --pt-laptop-edge: rgba(255, 255, 255, 0.12);
+  --pt-c-green: var(--brand-green);
+  --pt-c-magenta: #E35FBF;
+}
+
+/* Floats to the right of the title; the intro text wraps beside it */
+.md-typeset .pt-terminal {
+  float: right;
+  width: min(50%, 410px);
+  margin: -3.4em 0 1.2em 1.4em;
+  opacity: 0.94;
+  user-select: none;
+}
+
+/* ---------- terminal window ---------- */
+.pt-term {
+  overflow: hidden;
+  background: var(--pt-term-bg);
+  border: 1px solid var(--pt-term-border);
+  border-radius: 8px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.14);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+
+.pt-term__bar {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 9px;
+  background: var(--pt-term-bar);
+}
+
+.pt-term__bar span {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--pt-term-border);
+}
+
+.pt-term__bar span:first-child {
+  background: var(--brand-orange);
+}
+
+.pt-term__bar em {
+  flex: 1;
+  margin-right: 40px;
+  font-family: var(--md-code-font-family);
+  font-size: 10px;
+  font-style: normal;
+  line-height: 1.4;
+  text-align: center;
+  color: var(--pt-term-dim);
+}
+
+.md-typeset .pt-term__screen {
+  height: calc(11 * 1.5em + 20px);
+  margin: 0;
+  padding: 10px 12px;
+  overflow: hidden;
+  font-family: var(--md-code-font-family);
+  font-size: 10.5px;
+  line-height: 1.5;
+  white-space: pre;
+  color: var(--pt-term-fg);
+  background: transparent;
+}
+
+.pt-term__screen b {
+  font-weight: 600;
+  color: var(--brand-orange);
+}
+
+.pt-term__screen u {
+  display: inline-block;
+  width: 0.6em;
+  text-decoration: none;
+  background: var(--brand-blue);
+  animation: pt-blink 1.1s steps(1) infinite;
+}
+
+.pt-c-g { color: var(--pt-c-green); }
+.pt-c-b { color: var(--brand-blue); }
+.pt-c-m { color: var(--pt-c-magenta); }
+.pt-c-o { color: var(--brand-orange); }
+.pt-c-d { color: var(--pt-term-dim); }
+
+@keyframes pt-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pt-term__screen u {
+    animation: none;
+  }
+}
+
+/* ---------- laptop ---------- */
+.pt-laptop__lid {
+  position: relative;
+  padding: 15px 13px 13px;
+  background: var(--pt-laptop-shell);
+  border: 1px solid var(--pt-laptop-edge);
+  border-radius: 12px 12px 4px 4px;
+}
+
+.pt-laptop__lid .pt-term {
+  border-radius: 3px;
+  box-shadow: none;
+}
+
+.pt-laptop__cam {
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  margin-left: -2px;
+  border-radius: 50%;
+  background: var(--pt-laptop-edge);
+}
+
+.pt-laptop__base {
+  position: relative;
+  width: 114%;
+  height: 13px;
+  margin-left: -7%;
+  background: var(--pt-laptop-shell);
+  border: 1px solid var(--pt-laptop-edge);
+  border-radius: 2px 2px 12px 12px;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+}
+
+/* Thumb notch for opening the lid */
+.pt-laptop__base::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 18%;
+  height: 5px;
+  transform: translateX(-50%);
+  background: var(--pt-laptop-edge);
+  border-radius: 0 0 7px 7px;
+}
+
+/* ---------- narrow screens: stack under the title ---------- */
+@media screen and (max-width: 47.9375em) {
+  .md-typeset .pt-terminal {
+    float: none;
+    width: 100%;
+    max-width: 410px;
+    margin: 0 auto 1.4em;
+  }
+
+  .pt-terminal--laptop {
+    padding: 0 7%;
+  }
+}
+
+@media print {
+  .md-typeset .pt-terminal {
+    display: none;
+  }
+}

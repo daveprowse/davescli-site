@@ -3,3 +3,4 @@
 site/
 .cache/
 extensions/__pychache__
+.git-push.sh

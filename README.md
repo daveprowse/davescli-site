@@ -1,10 +1,12 @@
 # Prowse.Tech Zensical Setup    
 
-Hi there, this repository contains my prowse.tech website content. I'm sharing it publicly for anyone who might want to utilize some of tools and functionality I embedded in the site. 
+Hi there, this repository contains my prowse.tech website content. I'm sharing it publicly for anyone who might want to utilize any of the tools and functionality I embedded in the site. 
 
-The website is developed with [Zensical](https://zensical.org/docs/get-started/). While Zensical is normally used purely for product/software documentation, I liked the look and feel of it compared to other static site generators like Hugo and Astra. Plus, I've used Material for Mkdocs (also by Squidfunk and team) for a long time and it was an easy crossover. 
+The website is developed with [Zensical](https://zensical.org/docs/get-started/). While Zensical is normally used purely for product/software documentation, I liked the look and feel of it compared to other static site generators like Hugo and Astra. Plus, I've used Material for Mkdocs (also by Squidfunk and team) for a long time and it was an easy crossover. I've added a good amount of javascript functionality. In a bit of a breach of edicate I moved the `javascripts` directory into `assets`. 
 
-Currently. I build the site locally and host it with gh-pages on GitHub. If you would like to emulate what I do, clone this repo and then follow the steps below!
+Currently. I build the site locally and host it with gh-pages on GitHub. If you would like to emulate what I do, follow the steps below!
+
+> Note: I gitignore the following: site, .cache, .venv, and .vscode directories and my `.git-push.sh` script which automatically adds, commits, and pushes the repo as well as builds the Zensical site and pushes it to gh-pages. You'll need to create your own environment to make it all work!
 
 ---
 

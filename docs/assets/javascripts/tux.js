@@ -109,7 +109,7 @@
   function check() {
     if (document.hidden || busy) return;
     var elapsed = Date.now() - Number(store.getItem("pt-tux-start"));
-    var breaks = Math.floor(elapsed / BREAK_EVERY);
+    var breaks = elapsed < BREAK_EVERY ? 0 : Math.floor((elapsed - BREAK_EVERY) / (30 * 60 * 1000)) + 1;
     if (breaks > Number(store.getItem("pt-tux-breaks") || 0)) {
       if (lane()) { store.setItem("pt-tux-breaks", String(breaks)); walk(BREAK_LINE); }
     } else if (elapsed >= FISH_AT && !store.getItem("pt-tux-fish")) {

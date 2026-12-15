@@ -29,7 +29,8 @@ Watch the following video covering an introduction to subnetting.
 
 ## Online Subnetting Calculator
 
-- [IP Subnet Calculator](https://www.calculator.net/ip-subnet-calculator.html) (my go to tool)
+- [IP Subnet Calculator](https://www.calculator.net/ip-subnet-calculator.html){target="_blank"}
+- [Subnet Calculator](https://aarrange.com/subnet-calculator){target="_blank"}
 
 ## Subnetting Tables
 
@@ -101,3 +102,7 @@ Watch the following video covering an introduction to subnetting.
 | 6 | 255.255.255.252 | /30 | 64 | 2 |
 | 7 | 255.255.255.254 | /31 | N/A | N/A |
 | 8 | 255.255.255.255 | /32 | N/A | N/A |
+
+!!! note
+
+    Since RFC 3021, a /31 on a point-to-point link has two usable addresses and no network or broadcast address, and most routers accept it now.

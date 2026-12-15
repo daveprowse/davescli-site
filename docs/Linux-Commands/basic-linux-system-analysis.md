@@ -10,15 +10,8 @@ When I sit down to a Linux system that I have not worked at yet I like to run a 
 
 This post shows each of those commands and provides a Bash script that will run all of them (minus `top`) and save a summary markdown file. ❣️
 
-> Note: The Bash scripts can be found at [this repository](https://github.com/daveprowse/daves-linux-labs/tree/main/20-linux-analysis-commands) on GitHub.
-
 Here's the companion video:
 
-<div class="video-lab-wrapper">
-  <div class="video-lab-toolbar">
-    <button type="button" class="video-popout-btn">Pop out video</button>
-  </div>
-  <div class="video-frame-slot">
 <iframe
   src="https://www.youtube-nocookie.com/embed/1KEkceIvgh8"
   title="20 Linux Analysis Commands (of Perpetual Power)"
@@ -26,15 +19,18 @@ Here's the companion video:
   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
   allowfullscreen
 ></iframe>
-</div>
-</div>
 
 ---
-
 <br>
 [card](https://oreillymedia.pxf.io/linux-networking-and-security "https://www.oreilly.com/videos/linux-networking-and/9780135378489/")
 
 ---
+
+## Hands-On Lab { #lab}
+
+Ready to try the lab yourself? Awesome! Let's get to work!
+
+> **Lab Files & Scripts:** Need the accompanying scripts or config files? Grab them from the [GitHub lab folder](https://github.com/daveprowse/daves-linux-labs/tree/main/linux-commands/20-linux-analysis-commands){target="_blank"}.
 
 ## Commands
 
@@ -232,7 +228,7 @@ If you want to do this on an Arch-based system then switch out the following com
 
 !!! warning ""
 
-    💻 Scripts can be found at [this repository](https://github.com/daveprowse/hands-on-linux/tree/main/z-more-stuff) on GitHub.
+    💻 Scripts can be found at [this repository](https://github.com/daveprowse/daves-linux-labs/tree/main/linux-commands/20-linux-analysis-commands){target="_blank"} on GitHub.
 
 ## Bash script (for CentOS)
 
@@ -258,4 +254,12 @@ If you want to do this on an Arch-based system then switch out the following com
 
 ---
 
-<!-- Ghost signup card removed: add a Kit form here if wanted -->
+[card](https://oreillymedia.pxf.io/linux-networking-and-security "https://www.oreilly.com/videos/linux-networking-and/9780135378489/")
+
+---
+
+**Next up**: [Deep Dive: The ip Command](../Linux-Commands/deep-dive-the-ip-command-in-linux.md)
+
+---
+
+--8<-- "snippets/signup.md"

@@ -6,7 +6,9 @@ icon: lucide/rocket
 # Welcome!
 <div class="pt-terminal"></div>
 
-I'm Dave - and here you will find all of my Linux Labs... and beyond. Want to up your skills? Do it here!
+I'm Dave - and here you will find all of my Linux Labs... and beyond. 
+
+Want to up your skills? This is the place!
 
 **New here?** Consider starting with one of these:
 

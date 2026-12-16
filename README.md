@@ -1,4 +1,4 @@
-# Prowse.Tech Zensical Setup    
+# Dave's CLI Zensical Setup    
 
 Hi there, this repository contains my prowse.tech website content. I'm sharing it publicly for anyone who might want to utilize any of the tools and functionality I embedded in the site. 
 

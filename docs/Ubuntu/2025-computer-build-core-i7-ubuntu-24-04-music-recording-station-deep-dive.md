@@ -178,14 +178,6 @@ I plan on using the system primarily for recording music, but also playing games
 
 So... I downloaded Ubuntu 24.04.1 to flash drive. (I always wait for the first big patch release before using any OS seriously.) Booted to the flash drive and started the install.
 
----
-
-> **[💻 Live Training!](../Pages/live-training.md)**  
-> Join me at one of my upcoming events. Learn, have fun, and increase your power. Prometheus Learn how to use Prometheus to monitor your Linux servers and K8s clusters.
-Click here to join me! You will want to have some type of Linux system and Kubernetes setup for this webinar.
-
----
-
 ### Partitioning
 
 During the partitioning stage of the installation I had to choose how I would divvy up the 2 TB Samsung 990 Pro drive. This drive is located in the primary M.2 slot of the motherboard, the one that connects directly to the PCI Express x16 bus. This drive was recognized by Ubuntu 24.04 and was named `nvme1n1` as shown in the figure below.
@@ -873,15 +865,3 @@ I love it when a plan comes together.
 
     I hope that this journey was beneficial to you! Live long and prosper! 🖖
 
----
-
-*Check out my training courses which include Linux, Terraform, Prometheus and more!*
-
-> **[📹 Recorded Training](../Pages/recorded_training.md)**  
-> Boost your knowledge and your resume with these video courses! Linux Security - Basics and BeyondUse Linux as a server and learn how to secure it against attacks. Overview: Learn how to harden, patch, update and lock down your Linux system. Understand how to secure … - Selection from Linux Security
-
-> **[💻 Live Training!](../Pages/live-training.md)**  
-> Join me at one of my upcoming events. Learn, have fun, and increase your power. Prometheus Learn how to use Prometheus to monitor your Linux servers and K8s clusters.
-Click here to join me! You will want to have some type of Linux system and Kubernetes setup for this webinar.
-
----

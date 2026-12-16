@@ -14,7 +14,7 @@ Here we go:
 
 I just wrote up a free ***Terraform Cram Sheet*** for you all. Sign up for free to get it:
 
-[https://prowse.tech/terraform-cramsheet/](../../Pages/terraform-cramsheet.md)
+[https://prowse.tech/terraform-cramsheet/](../../terraform-cramsheet.md)
 
 !!! success ""
 

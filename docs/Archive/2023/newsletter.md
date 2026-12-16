@@ -53,8 +53,6 @@ Benjamin Franklin was definitely energetic—he had an especially puissant mind.
 > **[Managing Secrets & Protecting Sensitive Data with Vault](https://www.oreilly.com/live-events/managing-secrets-protecting-sensitive-data-with-vault/0636920094080)**  
 > * Effectively prepare for the HashiCorp Vault Associate Exam* Acquire the skills needed to use Vault with AWS, Terraform Cloud, and other cloud platforms* Participate in hands-on labs to gain experience using Vault within the CLI and UI* Review…
 
-For some tips on how to prepare for these webinars, see [this link](../../Pages/webinars.md).
-
 ---
 
 ## Articles and Videos

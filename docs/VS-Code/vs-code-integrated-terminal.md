@@ -141,13 +141,6 @@ This feature also works in Zen mode (`Ctrl + K Z`) where it will effectively run
 
     ⚙️ There is so much more you can configure for the terminal. Click on the drop down arrow above the terminal list and select ****Configure Terminal Settings****. Now, in the Editor panel you can change from integrated to external, customize what terminal to run in Linux, allow/disallow keyboard chords, and much more.
 
----
-
-> **[📹 Recorded Training](../Pages/recorded_training.md)**  
-> Boost your knowledge and your resume with these video courses! Linux Security - Basics and BeyondUse Linux as a server and learn how to secure it against attacks. Overview: Learn how to harden, patch, update and lock down your Linux system. Understand how to secure … - Selection from Linux Security
-
----
-
 ## Working with Profiles
 
 If you don't have access to the shell that is required, you might need to install the shell to the operating system and create a profile to it. For example, on a Windows system you will have PowerShell by default.
@@ -417,8 +410,3 @@ In this deep-dive post, we showed the basics of the VS Code integrated terminal:
 
     🙏 So now you know a little bit more about the integrated terminal in VS Code—I hope! Use it and enjoy it. As I often say: "Where do admins live? In the command line!" The VS Code integrated terminal provides for a very good command line experience.
 
----
-
-> **[💻 Live Training!](../Pages/live-training.md)**  
-> Join me at one of my upcoming events. Learn, have fun, and increase your power. Prometheus Learn how to use Prometheus to monitor your Linux servers and K8s clusters.
-Click here to join me! You will want to have some type of Linux system and Kubernetes setup for this webinar.

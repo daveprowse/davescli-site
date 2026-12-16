@@ -37,8 +37,6 @@ This one especially rings true for me today. I have several tasks that seem insu
 > **[HashiCorp Terraform Associate Exam Cram](https://www.oreilly.com/live-events/hashicorp-terraform-associate-exam-cram/0636920082746)**  
 > * Learn what is needed to effectively prepare for the HashiCorp Terraform Associate Exam* Acquire the skills needed to use Terraform with AWS, the Terraform Cloud, and other providers* Participate in labs so you can start gaining expertise using…
 
-For some tips on how to prepare for these webinars, see [this link](../../Pages/webinars.md).
-
 ## Analysis with top in Linux
 
 Here's an article and video that show how to analyze system performance and work with processes using the **top**program. top is a well-known analysis program in Linux and it has served me well over the years. Enjoy!

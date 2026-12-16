@@ -1,6 +1,6 @@
 * [Home](index.md)
-* Assistants
-    * [AI test](Assistants/test.md)
+* Assistants    
+    * [Local Linux Assistant Stack (GTX 970)](Assistants/local-linux-assistant-stack-GTX970.md)
 * Debian
     * [Debian Sid — GNOME 49 Upgrade Failure](Debian/debian-sid-gnome-49-upgrade-failure.md)
     * [Debian 12 Server Installation to an HP Proliant](Debian/debian-12-server-installation-to-an-hp-proliant.md)
@@ -15,8 +15,7 @@
     * [FreeIPA Server Install and Client/User Connection](FreeIPA/freeipa-server-install-and-client-user-connection.md)
 * Kea DHCP
     * [Kea DHCP4 Installation & Configuration](Kea/kea-dhcp4-installation.md)
-* KVM
-    * [KVM - TEST! DATE!!!](KVM/test.md)
+* KVM    
     * [KVM - Installation and Fundamentals](KVM/kvm.md)    
 * Linux Commands
     * [Basic Linux System Analysis](Linux-Commands/basic-linux-system-analysis.md)        

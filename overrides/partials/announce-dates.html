@@ -1,0 +1,18 @@
+<script>
+  /* Show the announcement bar only between data-start and data-end.
+     Plain dates (2027-01-14) mean the visitor's local day, end day included.
+     For an exact time use e.g. 2027-01-14T11:00-05:00 (11am ET). */
+  (function () {
+    var box = document.querySelector(".pt-announce");
+    if (!box) return;
+    function when(value, endOfDay) {
+      if (!value) return endOfDay ? Infinity : -Infinity;
+      if (value.length === 10) value += endOfDay ? "T23:59:59" : "T00:00:00";
+      return new Date(value).getTime();
+    }
+    var now = Date.now();
+    if (now < when(box.dataset.start) || now > when(box.dataset.end, true)) {
+      box.closest("[data-md-component=announce]").hidden = true;
+    }
+  })();
+</script>

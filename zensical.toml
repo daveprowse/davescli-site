@@ -1,14 +1,15 @@
 [project]
-site_url = "https://daveprowse.github.io/prowse-tech-zensical/"
-site_name = "PROWSE TECH: LINUX... and BEYOND!"
+site_url = "https://daveprowse.github.io/davescli-site/"
+site_name = "DAVE'S CLI: Hands-on Labs at the Command Line!"
 repo_url = "https://github.com/daveprowse/daves-linux-labs"
 repo_name = "daveprowse/daves-linux-labs"
 copyright = 'If you like my work, support me on <a href="https://oreillymedia.pxf.io/oreilly-search" target="_blank" rel="noopener">O&#39;Reilly</a> and <a href="https://www.youtube.com/@prowsetech" target="_blank" rel="noopener">YouTube</a>!'
 
 extra_css = [
   "assets/stylesheets/extra.css",
-  "assets/stylesheets/header-bg.css",
+  "assets/stylesheets/header-bg.css",  
   "assets/stylesheets/hero-terminal.css",
+  "assets/stylesheets/home-sidebar.css",
   "assets/stylesheets/link-cards.css",
   "assets/stylesheets/reading-mode.css",
   "assets/stylesheets/reading-progress.css",
@@ -53,7 +54,8 @@ features = [
   "search.highlight",
 ]
 
-logo = "assets/logo.png"
+logo = "assets/images/logo-light.png"
+favicon = "assets/images/favicon/favicon.ico"
 
 [[project.theme.palette]]
 media = "(prefers-color-scheme: light)"

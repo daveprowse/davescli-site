@@ -131,6 +131,6 @@
   setInterval(check, 10000);
   document.addEventListener("visibilitychange", check);
 
-  var test = new URLSearchParams(location.search).get("tux");
-  if (test) setTimeout(function () { walk(test === "break" ? BREAK_LINE : FISH_LINES[0]); }, 800);
+      /* Test from the browser console: tux("fish") or tux("break") */
+  window.tux = function (what) { walk(what === "break" ? BREAK_LINE : FISH_LINES[0]); };
 })();

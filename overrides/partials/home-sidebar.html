@@ -1,0 +1,33 @@
+{#- Home page right column: the three newest posts (by front-matter date)
+    in one box with the Linux Goblin on its top-right corner. Shown when the page's front matter has
+    home_sidebar: true. Skips Pages/, Archive/, pages left out of the nav
+    (vanity pages, signup) and any post with latest: false. -#}
+{% set ns = namespace(posts=[], flat=[]) %}
+{% for top in nav.items %}
+  {% set ns.flat = [top] %}
+  {% for child in top.children or [] %}
+    {% set ns.flat = ns.flat + [child] + (child.children or []) %}
+  {% endfor %}
+  {% for p in ns.flat %}
+    {% if p.url and p.meta and p.meta.date and p.meta.latest != false
+          and p.url[:6] != "Pages/" and p.url[:8] != "Archive/" %}
+      {% set ns.posts = ns.posts + [{"title": p.title, "url": p.url, "date": p.meta.date ~ "",
+                                     "description": p.meta.description, "section": top.title}] %}
+    {% endif %}
+  {% endfor %}
+{% endfor %}
+{% set months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"] %}
+<aside class="pt-home-side" aria-label="Latest labs">
+  <div class="pt-latest">
+    <img class="pt-latest__goblin" src="{{ 'assets/images/linux-goblin.webp' | url }}" alt="" width="64" height="81" loading="lazy">
+    <p class="pt-latest__heading">Latest labs</p>
+    {% for post in (ns.posts | sort(attribute="date", reverse=true))[:3] %}
+      {% set d = post.date | split("-") | list %}
+      <a class="pt-latest__item" href="{{ post.url | url }}">
+        <span class="pt-latest__section">{{ post.section }}</span>
+        <span class="pt-latest__title">{{ post.title }}</span>
+        <time class="pt-latest__date" datetime="{{ post.date[:10] }}">{{ months[(d[1] | int) - 1] }} {{ d[2][:2] | int }}, {{ d[0] }}</time>        
+      </a>
+    {% endfor %}
+  </div>
+</aside>

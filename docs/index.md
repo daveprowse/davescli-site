@@ -1,12 +1,13 @@
 ---
 title: Home
 icon: lucide/rocket
+home_sidebar: true
 ---
 
 # Welcome!
 <div class="pt-terminal"></div>
 
-I'm Dave - and here you will find all of my Linux Labs... and beyond. 
+I'm Dave - and here you will find all of my Labs.
 
 Want to up your skills? This is the place!
 

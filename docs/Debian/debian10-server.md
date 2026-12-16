@@ -172,7 +172,7 @@ PING example.com (93.184.216.34) 56(84) bytes of data.
 
 - **Setup SSH capability**
 
-  This is shown in the previous video and the step-by-step procedure [here](https://prowse-tech.ghost.io/virtualbox/#how-to-setup-ssh-capability-into-a-virtualbox-guest-on-a-nat-network).
+  This is shown in the previous video and the step-by-step procedure [here](../VirtualBox/virtualbox.md#how-to-setup-ssh-capability-into-a-virtualbox-guest-on-a-nat-network)#how-to-setup-ssh-capability-into-a-virtualbox-guest-on-a-nat-network).
 
 > Note: You might also be interested in changing the resolution and font type. If so, see [this article](changing-the-resolution-and-font-type-in-debian-server.md)
 

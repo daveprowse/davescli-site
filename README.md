@@ -1,6 +1,6 @@
 # Dave's CLI Zensical Setup    
 
-Hi there, this repository contains my prowse.tech website content. I'm sharing it publicly for anyone who might want to utilize any of the tools and functionality I embedded in the site. 
+Hi there, this repository contains my Dave's CLI website content. I'm sharing it publicly for anyone who might want to utilize any of the tools and functionality I embedded in the site. 
 
 The website is developed with [Zensical](https://zensical.org/docs/get-started/). While Zensical is normally used purely for product/software documentation, I liked the look and feel of it compared to other static site generators like Hugo and Astra. Plus, I've used Material for Mkdocs (also by Squidfunk and team) for a long time and it was an easy crossover. I've added a good amount of javascript functionality. In a bit of a breach of edicate I moved the `javascripts` directory into `assets`. 
 
@@ -26,8 +26,8 @@ sudo dnf install git python3                  # Fedora
 ### 2. Clone this repo and the labs repo side by side
 
 ```
-git clone https://github.com/daveprowse/prowse-tech-zensical.git
-cd prowse-tech-zensical
+git clone https://github.com/daveprowse/davescli-site.git
+cd davescli-site
 ```
 
 > Note: The lab pages pull content from a separate local repo: `daves-linux-labs` through snippet includes, and the config looks for it at `../daves-linux-labs`. Remove the snippet includes on your system!

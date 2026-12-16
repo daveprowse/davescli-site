@@ -1,0 +1,43 @@
+/* ==========================================================================
+   Challenge admonition:  !!! challenge "Title"  or collapsed  ??? challenge "Title"
+   Custom type in brand purple (#611280) with a trophy icon.
+   ========================================================================== */
+:root {
+  --md-admonition-icon--challenge: url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>');
+}
+
+:root,
+[data-md-color-scheme="default"] {
+  --pt-challenge-color: #611280;
+  --pt-challenge-tint: rgba(97, 18, 128, 0.06);
+  --pt-challenge-border: rgba(97, 18, 128, 0.30);
+}
+[data-md-color-scheme="slate"] {
+  --pt-challenge-color: #B57BD1;
+  --pt-challenge-tint: rgba(181, 123, 209, 0.12);
+  --pt-challenge-border: rgba(181, 123, 209, 0.40);
+}
+
+.md-typeset .admonition.challenge,
+.md-typeset details.challenge {
+  background-color: var(--pt-challenge-tint);
+  border: 1px solid var(--pt-challenge-border);
+  border-left: 0.2rem solid var(--pt-challenge-color);
+}
+
+.md-typeset .challenge > .admonition-title::before,
+.md-typeset .challenge > summary::before {
+  background-color: var(--pt-challenge-color);
+  -webkit-mask-image: var(--md-admonition-icon--challenge);
+          mask-image: var(--md-admonition-icon--challenge);
+}
+
+.md-typeset .challenge > .admonition-title::after,
+.md-typeset .challenge > summary::after {
+  color: var(--pt-challenge-color);
+}
+
+.md-typeset .challenge:focus-within,
+.md-typeset details.challenge[open] {
+  box-shadow: none;
+}

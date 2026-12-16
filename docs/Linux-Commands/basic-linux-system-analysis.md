@@ -32,6 +32,8 @@ Ready to try the lab yourself? Awesome! Let's get to work!
 
 > **Lab Files & Scripts:** Need the accompanying scripts or config files? Grab them from the [GitHub lab folder](https://github.com/daveprowse/daves-linux-labs/tree/main/linux-commands/20-linux-analysis-commands){target="_blank"}.
 
+--8<-- "snippets/sandbox.md"
+
 ## Commands
 
 Here's the list of commands for a Debian system check:

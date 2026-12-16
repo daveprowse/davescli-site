@@ -37,7 +37,7 @@
     * [Classful versus Classless IP Networks](Networking/classful-versus-classless-ip-networks.md)
 * Proxmox
     * [RAID 10 in Linux with Proxmox and ZFS](Proxmox/raid-10-in-linux-with-proxmox-and-zfs.md)
-    * [Prometheus/K8s/Terraform - in Proxmox](Proxmox/proxmox-prometheus-k8s.md)
+    * [Prometheus-Terraform - in Proxmox](Proxmox/proxmox-prometheus-k8s.md)
 * Security
     * [Installing Security Updates ONLY in Linux](Security/installing-security-updates-only-in-linux.md)
 * SSH

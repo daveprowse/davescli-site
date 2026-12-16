@@ -19,7 +19,7 @@
 {% set months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"] %}
 <aside class="pt-home-side" aria-label="Latest labs">
   <div class="pt-latest">
-    <img class="pt-latest__goblin" src="{{ 'assets/images/linux-goblin.webp' | url }}" alt="" width="64" height="81" loading="lazy">
+    <img class="pt-latest__goblin" src="{{ 'assets/images/dc-mark.svg' | url }}" alt="" width="64" height="81" loading="lazy">
     <p class="pt-latest__heading">Latest labs</p>
     {% for post in (ns.posts | sort(attribute="date", reverse=true))[:3] %}
       {% set d = post.date | split("-") | list %}

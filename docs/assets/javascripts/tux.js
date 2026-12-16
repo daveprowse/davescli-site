@@ -2,7 +2,7 @@
    says something, then waddles back home and the door closes.
    5 minutes on the site: "More fish?"   Every 25 minutes: pomodoro break reminder.
    Timing survives page changes within the tab (sessionStorage).
-   Test it right away by adding ?tux=fish or ?tux=break to any page URL. */
+   Test it right away in the browser console: tux("fish") or tux("break") */
 (function () {
   var FISH_AT = 5 * 60 * 1000;
   var BREAK_EVERY = 25 * 60 * 1000;
@@ -14,13 +14,13 @@
   var store;
   try {
     store = window.sessionStorage;
-    store.getItem("pt-tux-start");
+    store.getItem("pt-tux-active");
   } catch {
     return; // storage blocked: no Tux
   }
   var busy = false;
 
-  if (!store.getItem("pt-tux-start")) store.setItem("pt-tux-start", String(Date.now()));
+  
 
   function lane() {
     var header = document.querySelector(".md-header");
@@ -106,17 +106,29 @@
     return true;
   }
 
-  function check() {
-    if (document.hidden || busy) return;
-    var elapsed = Date.now() - Number(store.getItem("pt-tux-start"));
-    var breaks = elapsed < BREAK_EVERY ? 0 : Math.floor((elapsed - BREAK_EVERY) / (30 * 60 * 1000)) + 1;
-    if (breaks > Number(store.getItem("pt-tux-breaks") || 0)) {
-      if (lane()) { store.setItem("pt-tux-breaks", String(breaks)); walk(BREAK_LINE); }
-    } else if (elapsed >= FISH_AT && !store.getItem("pt-tux-fish")) {
-      if (lane()) { store.setItem("pt-tux-fish", "1"); walk(FISH_LINES[Math.floor(Math.random() * FISH_LINES.length)]); }
+    /* Count only time the page is actually on screen, so a tab left in the
+     background (or restored later) doesn't fire both walks back to back. */
+    var TICK = 10000;
+    var GAP = 2 * 60 * 1000; // at least 2 minutes between walks
+    function check() {
+      var now = Date.now();
+      var last = Number(store.getItem("pt-tux-seen") || now);
+      store.setItem("pt-tux-seen", String(now));
+      if (document.hidden) return;
+      var active = Number(store.getItem("pt-tux-active") || 0) + Math.min(Math.max(now - last, 0), TICK + 5000);
+      store.setItem("pt-tux-active", String(active));
+      if (busy || now - Number(store.getItem("pt-tux-last") || 0) < GAP) return;
+      var breaks = active < BREAK_EVERY ? 0 : Math.floor((active - BREAK_EVERY) / (30 * 60 * 1000)) + 1;
+      var say = null;
+      if (breaks > Number(store.getItem("pt-tux-breaks") || 0)) {
+        if (lane()) { store.setItem("pt-tux-breaks", String(breaks)); say = BREAK_LINE; }
+      } else if (active >= FISH_AT && !store.getItem("pt-tux-fish")) {
+        if (active > BREAK_EVERY - GAP) store.setItem("pt-tux-fish", "1"); // too close to a break: skip
+        else if (lane()) { store.setItem("pt-tux-fish", "1"); say = FISH_LINES[Math.floor(Math.random() * FISH_LINES.length)]; }
+      }
+      if (say) { store.setItem("pt-tux-last", String(now)); walk(say); }
     }
-  }
-
+    
   /* Follow the post column when the nav collapses or the window resizes */
   function relane() {
     if (document.querySelector(".pt-tux-lane")) lane();

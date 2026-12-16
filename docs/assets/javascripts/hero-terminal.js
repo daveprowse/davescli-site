@@ -1,14 +1,14 @@
 // Animated terminal shown next to the home page title.
 // Put <div class="pt-terminal"></div> in a page and this fills it with a
 // terminal (or a laptop with the terminal on its screen) that slowly types
-// Linux commands. It pauses while the tab is hidden, and shows a finished
+// cli commands. It pauses while the tab is hidden, and shows a finished
 // session without typing if the visitor prefers reduced motion.
 //
 // STYLE picks the look: "laptop" or "terminal" (just the window).
 (function () {
   const STYLE = "laptop";
 
-  const PROMPT = "dave@linux-labs:~$ ";
+  const PROMPT = "dave@cli-labs:~$ ";
   const MAX_LINES = 11;
 
   // Output text can be colored with {g}green{/}, {b}blue{/}, {m}magenta{/},
@@ -17,7 +17,7 @@
 
   // Always typed first, once.
   const FIRST = { cmd: "zensical serve", out: [
-    "Serving /home/Projects/git/prowse-tech-zensical/site on http://localhost:8000",
+    "Serving /home/Projects/git/davescli-site/site on http://localhost:8000",
     { text: "Build started", pause: 900 },
     { text: "No issues found", pause: 700 },
   ] };
@@ -58,7 +58,7 @@
       "-rw-r--r--  1 dave dave 2188 Dec  1 08:31 zensical.toml",
     ] },
     { cmd: "watch ss -tun", out: [
-      "Every 2.0s: ss -tun      linux-labs: Tue Dec  1 09:20:41 2026",
+      "Every 2.0s: ss -tun      cli-labs: Tue Dec  1 09:20:41 2026",
       " ",
       "Netid State  Local Address:Port  Peer Address:Port",
       "tcp   ESTAB  10.0.0.42:22        10.0.0.15:51544",
@@ -76,7 +76,7 @@
     { cmd: "tofu plan -out lab.plan", out: [
       "Plan: {g}3 to add{/}, 0 to change, 0 to destroy.",
     ] },
-    // ---- 20-linux-analysis-commands (Dave's Linux Labs) ----
+    // ---- 20-linux-analysis-commands (Dave's CLI Labs) ----
     { cmd: "cat /etc/os-release", out: [
       "PRETTY_NAME=\"Debian GNU/Linux 13 (trixie)\"",
       "NAME=\"Debian GNU/Linux\"",
@@ -87,7 +87,7 @@
       "HOME_URL=\"https://www.debian.org/\"",
     ] },
     { cmd: "hostnamectl", out: [
-      "     Static hostname: linux-labs",
+      "     Static hostname: cli-labs",
       "           Icon name: computer-desktop",
       "             Chassis: desktop",
       "    Operating System: Debian GNU/Linux 13 (trixie)",
@@ -95,7 +95,7 @@
       "        Architecture: x86-64",
     ] },
     { cmd: "uname -a", out: [
-      "Linux linux-labs 6.12.48-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.12.48-1 x86_64 GNU/Linux",
+      "Linux cli-labs 6.12.48-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.12.48-1 x86_64 GNU/Linux",
     ] },
     { cmd: "uptime", out: [
       " 09:21:07 up 41 days,  6:12,  2 users,  load average: 0.18, 0.22, 0.19",
@@ -181,7 +181,7 @@
     ] },
     { cmd: "sudo dpkg --audit", out: [] },
     { cmd: "systemctl status", out: [
-      "● linux-labs",
+      "● cli-labs",
       "    State: {g}running{/}",
       "    Units: 312 loaded (incl. loaded aliases)",
       "     Jobs: 0 queued",
@@ -205,8 +205,8 @@
       { text: "q", pause: 2600 },
     ] },
     { cmd: "journalctl -p 3 -xb", out: [
-      "{d}Dec 01 08:02:11 linux-labs kernel:{/} {o}ACPI BIOS Error (bug): Could not resolve symbol{/}",
-      "{d}Dec 01 08:02:14 linux-labs bluetoothd[901]:{/} {o}Failed to set mode: Failed (0x03){/}",
+      "{d}Dec 01 08:02:11 cli-labs kernel:{/} {o}ACPI BIOS Error (bug): Could not resolve symbol{/}",
+      "{d}Dec 01 08:02:14 cli-labs bluetoothd[901]:{/} {o}Failed to set mode: Failed (0x03){/}",
     ] },
     { cmd: "whoami", out: [
       "dave",
@@ -224,10 +224,10 @@
       "dave     pts/0        Sun Oct 19 21:44 - 23:02  (01:18)     10.0.0.15",
     ] },
     { cmd: "sudo -l", out: [
-      "Matching Defaults entries for dave on linux-labs:",
+      "Matching Defaults entries for dave on cli-labs:",
       "    env_reset, mail_badpass, use_pty",
       " ",
-      "User dave may run the following commands on linux-labs:",
+      "User dave may run the following commands on cli-labs:",
       "    (ALL : ALL) ALL",
     ] },
     { cmd: "((1-1)); echo $?", out: [
@@ -269,7 +269,7 @@
   function buildTerminal() {
     const term = el("div", "pt-term");
     const bar = el("div", "pt-term__bar");
-    bar.append(el("span"), el("span"), el("span"), el("em", "", "dave@linux-labs: ~"));
+    bar.append(el("span"), el("span"), el("span"), el("em", "", "dave@cli-labs: ~"));
     const screen = el("pre", "pt-term__screen");
     term.append(bar, screen);
     return { term, screen };

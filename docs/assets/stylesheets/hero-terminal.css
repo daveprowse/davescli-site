@@ -51,32 +51,25 @@
 .pt-term__bar {
   display: flex;
   align-items: center;
-  gap: 5px;
-  padding: 6px 9px;
-  background: var(--pt-term-bar);
-}
-
-.pt-term__bar span {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: var(--pt-term-border);
-}
-
-.pt-term__bar span:first-child {
-  background: var(--brand-orange);
+  padding: 5px 7px 5px 30px;
+  background: #33373E;
 }
 
 .pt-term__bar em {
   flex: 1;
-  margin-right: 40px;
+  font-weight: 600;
   font-family: var(--md-code-font-family);
   font-size: 10px;
   font-style: normal;
   line-height: 1.4;
   text-align: center;
-  color: var(--pt-term-dim);
+  color: #D7DADF;
 }
+
+.pt-term__close { position: relative; flex: none; width: 14px; height: 14px; border-radius: 50%; background: #454A52; }
+.pt-term__close::before,
+.pt-term__close::after { content: ""; position: absolute; top: 6.25px; left: 3.5px; width: 7px; height: 1.5px; border-radius: 1px; background: #D7DADF; transform: rotate(45deg); }
+.pt-term__close::after { transform: rotate(-45deg); }
 
 .md-typeset .pt-term__screen {
   height: calc(11 * 1.5em + 20px);
@@ -120,6 +113,15 @@
   .pt-term__screen u {
     animation: none;
   }
+}
+
+.pt-term { position: relative; }
+.pt-term::after {
+  content: ""; position: absolute; right: 0; bottom: 0;
+  width: 27%; aspect-ratio: 400 / 364;
+  background: url("../images/dave-cutout.webp") no-repeat right bottom / contain;
+  pointer-events: none;
+  filter: drop-shadow(-2px 1px 4px rgba(0, 0, 0, 0.22));
 }
 
 /* ---------- laptop ---------- */

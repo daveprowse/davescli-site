@@ -82,7 +82,7 @@ Check out this video of how I use Markdown in VS Code, Joplin, and JupyterLab! R
     <tr><td>Unordered List</td><td><pre>- First item<br>- Second item<br>- Third item<br></pre></td></tr>
     <tr><td>Code</td><td><pre>`enter_code_here`</pre></td></tr>
     <tr><td>Horizontal Rule</td><td><pre>---</pre></td></tr>
-    <tr><td>Link</td><td><pre>[title](https://prowse.tech)</pre></td></tr>
+    <tr><td>Link</td><td><pre>[title](https://davescli.com)</pre></td></tr>
     <tr><td>Image</td><td><pre>![image_text](path_to_image)</pre></td></tr>
 </tbody>
 </table>
@@ -170,7 +170,7 @@ Enter CommonMark. This is a strongly defined, highly compatible specification fo
 - Hidden text (on Discord)
   - `||hidden text||`
 - Prevent link embeds on Discord < >:
-  - `[link_name](<https://prowse.tech>)`
+  - `[link_name](<https://davescli.com>)`
 - Collapsible Code:
   - Use the `<details>` and `<summary>` tags.
   - For example:

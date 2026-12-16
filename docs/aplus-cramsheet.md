@@ -16,6 +16,8 @@ date: 2026-05-28
 ### STUDY!!!
 ---
 
+--8<-- "snippets/signup.md"
+
 
 
 

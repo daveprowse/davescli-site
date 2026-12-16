@@ -8,13 +8,19 @@
   .pt-home-side {
     display: flex;
     flex-grow: 1;
-    align-items: center;
+    align-items: flex-start;
     justify-content: center;
-    padding: 1.8rem 1.4rem 1rem;
+    padding: 0.4rem 1.4rem 1rem;
   }
   /* The theme keeps the TOC narrow with a right padding on wide screens;
      drop it here so the box centers in the whole column. */
-  .md-sidebar__inner:has(> .pt-home-side) {
+  
+       /* Let the DC mark stick up above the box without being clipped */
+  .md-sidebar__scrollwrap:has(.pt-home-side) {
+    overflow: visible;
+  }
+  
+     .md-sidebar__inner:has(> .pt-home-side) {
     padding-right: 0;
   }
   /* Center the box vertically in the visible column */
@@ -44,11 +50,11 @@
   /* Goblin peeking over the top-right corner */
   .pt-latest__goblin {
     position: absolute;
-    top: -1.6rem;
-    right: -0.9rem;
-    width: 2.6rem;
+    top: -0.9rem;
+    right: -0.7rem;
+    width: 2.4rem;
     height: auto;
-    transform: rotate(8deg);
+    transform: none;
     filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.25));
     pointer-events: none;
   }

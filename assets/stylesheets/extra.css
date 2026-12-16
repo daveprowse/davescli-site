@@ -384,7 +384,7 @@ html {
 /* ==========================================================================
    4. Header Logo Replaces Book Icon + Site Title
    --------------------------------------------------------------------------
-   The logo image is set in zensical.toml (theme logo = assets/logo.png) and
+   The logo image is set in zensical.toml (theme logo = assets/images/logo-light.png; dark swap below) and
    stays the home link. The site-name text is hidden but its space is kept,
    so the search and other header buttons stay where they were.
    ========================================================================== */
@@ -439,7 +439,7 @@ html {
 /* ==========================================================================
    5. Hide the Home Page Entry at the Top of the Left Navigation
    --------------------------------------------------------------------------
-   The logo in the header already links home, so the "prowse.tech" entry
+   The logo in the header already links home, so the "Home" entry
    (docs/index.md) is not needed in the nav list.
    ========================================================================== */
 .md-nav--primary > .md-nav__list > .md-nav__item:first-child:not(.md-nav__item--nested) {

@@ -1,0 +1,43 @@
+/* ==========================================================================
+   Pro tip admonition:  !!! protip "Title"   or collapsed  ??? protip "Title"
+   Custom type in brand terminal green (#0DD951) with a lightbulb icon.
+   ========================================================================== */
+:root {
+  --md-admonition-icon--protip: url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>');
+}
+
+:root,
+[data-md-color-scheme="default"] {
+  --pt-protip-color: #0A9E3B;
+  --pt-protip-tint: rgba(13, 217, 81, 0.08);
+  --pt-protip-border: rgba(10, 158, 59, 0.35);
+}
+[data-md-color-scheme="slate"] {
+  --pt-protip-color: #0DD951;
+  --pt-protip-tint: rgba(13, 217, 81, 0.10);
+  --pt-protip-border: rgba(13, 217, 81, 0.35);
+}
+
+.md-typeset .admonition.protip,
+.md-typeset details.protip {
+  background-color: var(--pt-protip-tint);
+  border: 1px solid var(--pt-protip-border);
+  border-left: 0.2rem solid var(--pt-protip-color);
+}
+
+.md-typeset .protip > .admonition-title::before,
+.md-typeset .protip > summary::before {
+  background-color: var(--pt-protip-color);
+  -webkit-mask-image: var(--md-admonition-icon--protip);
+          mask-image: var(--md-admonition-icon--protip);
+}
+
+.md-typeset .protip > .admonition-title::after,
+.md-typeset .protip > summary::after {
+  color: var(--pt-protip-color);
+}
+
+.md-typeset .protip:focus-within,
+.md-typeset details.protip[open] {
+  box-shadow: none;
+}

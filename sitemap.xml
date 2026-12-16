@@ -253,60 +253,6 @@
         <loc>https://daveprowse.github.io/davescli-site/Networking/tcpip-linux/</loc>
       </url>
       <url>
-        <loc>https://daveprowse.github.io/davescli-site/Pages/about/</loc>
-      </url>
-      <url>
-        <loc>https://daveprowse.github.io/davescli-site/Pages/almost-there/</loc>
-      </url>
-      <url>
-        <loc>https://daveprowse.github.io/davescli-site/Pages/contact/</loc>
-      </url>
-      <url>
-        <loc>https://daveprowse.github.io/davescli-site/Pages/contact2/</loc>
-      </url>
-      <url>
-        <loc>https://daveprowse.github.io/davescli-site/Pages/discord/</loc>
-      </url>
-      <url>
-        <loc>https://daveprowse.github.io/davescli-site/Pages/downloads/</loc>
-      </url>
-      <url>
-        <loc>https://daveprowse.github.io/davescli-site/Pages/draw-on-gnome/</loc>
-      </url>
-      <url>
-        <loc>https://daveprowse.github.io/davescli-site/Pages/free-linux-troubleshooting-quick-reference/</loc>
-      </url>
-      <url>
-        <loc>https://daveprowse.github.io/davescli-site/Pages/linux-installs/</loc>
-      </url>
-      <url>
-        <loc>https://daveprowse.github.io/davescli-site/Pages/live-training/</loc>
-      </url>
-      <url>
-        <loc>https://daveprowse.github.io/davescli-site/Pages/prism-js/</loc>
-      </url>
-      <url>
-        <loc>https://daveprowse.github.io/davescli-site/Pages/privacy-policy/</loc>
-      </url>
-      <url>
-        <loc>https://daveprowse.github.io/davescli-site/Pages/prometheus-confirmation/</loc>
-      </url>
-      <url>
-        <loc>https://daveprowse.github.io/davescli-site/Pages/prometheus-cram-sheet/</loc>
-      </url>
-      <url>
-        <loc>https://daveprowse.github.io/davescli-site/Pages/recorded_training/</loc>
-      </url>
-      <url>
-        <loc>https://daveprowse.github.io/davescli-site/Pages/terraform-cramsheet/</loc>
-      </url>
-      <url>
-        <loc>https://daveprowse.github.io/davescli-site/Pages/webinars/</loc>
-      </url>
-      <url>
-        <loc>https://daveprowse.github.io/davescli-site/Pages/your-linux-troubleshooting-quick-reference/</loc>
-      </url>
-      <url>
         <loc>https://daveprowse.github.io/davescli-site/Proxmox/proxmox-prometheus-k8s/</loc>
       </url>
       <url>
@@ -355,10 +301,19 @@
         <loc>https://daveprowse.github.io/davescli-site/exam-taking-techniques/</loc>
       </url>
       <url>
+        <loc>https://daveprowse.github.io/davescli-site/free-linux-troubleshooting-quick-reference/</loc>
+      </url>
+      <url>
+        <loc>https://daveprowse.github.io/davescli-site/prometheus-cram-sheet/</loc>
+      </url>
+      <url>
         <loc>https://daveprowse.github.io/davescli-site/signup/</loc>
       </url>
       <url>
         <loc>https://daveprowse.github.io/davescli-site/subscribed/</loc>
+      </url>
+      <url>
+        <loc>https://daveprowse.github.io/davescli-site/terraform-cramsheet/</loc>
       </url>
       <url>
         <loc>https://daveprowse.github.io/davescli-site/tmux/tmux-pure-terminal-power-video/</loc>

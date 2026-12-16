@@ -31,7 +31,7 @@
     
     
       
-        <title>VS Code Integrated Terminal - DAVE'S CLI: Hands-on Labs at the Command Line!</title>
+        <title>VS Code Integrated Terminal - DAVE'S CLI</title>
       
     
     
@@ -63,6 +63,8 @@
       
     
     
+      <link rel="stylesheet" href="../../assets/stylesheets/challenge.css">
+    
       <link rel="stylesheet" href="../../assets/stylesheets/extra.css">
     
       <link rel="stylesheet" href="../../assets/stylesheets/header-bg.css">
@@ -73,9 +75,13 @@
     
       <link rel="stylesheet" href="../../assets/stylesheets/link-cards.css">
     
+      <link rel="stylesheet" href="../../assets/stylesheets/protip.css">
+    
       <link rel="stylesheet" href="../../assets/stylesheets/reading-mode.css">
     
       <link rel="stylesheet" href="../../assets/stylesheets/reading-progress.css">
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/sandbox.css">
     
       <link rel="stylesheet" href="../../assets/stylesheets/signup-button.css">
     
@@ -160,9 +166,9 @@
 
 <header class="md-header md-header--shadow" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
-    <a href="../.." title="DAVE&#x27;S CLI: Hands-on Labs at the Command Line!" class="md-header__button md-logo" aria-label="DAVE'S CLI: Hands-on Labs at the Command Line!" data-md-component="logo">
+    <a href="../.." title="DAVE&#x27;S CLI" class="md-header__button md-logo" aria-label="DAVE'S CLI" data-md-component="logo">
       
-  <img src="../../assets/images/logo-light.png" alt="DAVE'S CLI: Hands-on Labs at the Command Line!">
+  <img src="../../assets/images/logo-light.png" alt="DAVE'S CLI">
 
     </a>
     <label class="md-header__button md-icon" for="__drawer">
@@ -174,7 +180,7 @@
       <div class="md-header__ellipsis">
         <div class="md-header__topic">
           <span class="md-ellipsis">
-            DAVE'S CLI: Hands-on Labs at the Command Line!
+            DAVE'S CLI
           </span>
         </div>
         <div class="md-header__topic" data-md-component="header-topic">
@@ -240,13 +246,13 @@
     
     <div class="md-header__source">
       
-        <a href="https://github.com/daveprowse/daves-linux-labs" target="_blank" rel="noopener" title="All of my Labs on GitHub!" class="md-source" data-md-component="source">
+        <a href="https://github.com/daveprowse/daves-cli-labs" target="_blank" rel="noopener" title="All of my Labs on GitHub!" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
-    daveprowse/daves-linux-labs
+    daveprowse/daves-cli-labs
   </div>
 </a>
       
@@ -276,22 +282,22 @@
 
 <nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href="../.." title="DAVE&#x27;S CLI: Hands-on Labs at the Command Line!" class="md-nav__button md-logo" aria-label="DAVE'S CLI: Hands-on Labs at the Command Line!" data-md-component="logo">
+    <a href="../.." title="DAVE&#x27;S CLI" class="md-nav__button md-logo" aria-label="DAVE'S CLI" data-md-component="logo">
       
-  <img src="../../assets/images/logo-light.png" alt="DAVE'S CLI: Hands-on Labs at the Command Line!">
+  <img src="../../assets/images/logo-light.png" alt="DAVE'S CLI">
 
     </a>
-    DAVE'S CLI: Hands-on Labs at the Command Line!
+    DAVE'S CLI
   </label>
   
     <div class="md-nav__source">
-      <a href="https://github.com/daveprowse/daves-linux-labs" target="_blank" rel="noopener" title="All of my Labs on GitHub!" class="md-source" data-md-component="source">
+      <a href="https://github.com/daveprowse/daves-cli-labs" target="_blank" rel="noopener" title="All of my Labs on GitHub!" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
-    daveprowse/daves-linux-labs
+    daveprowse/daves-cli-labs
   </div>
 </a>
     </div>
@@ -1733,7 +1739,7 @@
   <span class="md-ellipsis">
     
   
-  Prometheus/K8s/Terraform - in Proxmox
+  Prometheus-Terraform - in Proxmox
 
     
   </span>
@@ -4977,12 +4983,6 @@ For more about Zen mode see my <a href="../vs-code-basics/"><strong>VS Code Basi
 <div class="admonition success">
 <p>⚙️ There is so much more you can configure for the terminal. Click on the drop down arrow above the terminal list and select <strong><strong>Configure Terminal Settings</strong></strong>. Now, in the Editor panel you can change from integrated to external, customize what terminal to run in Linux, allow/disallow keyboard chords, and much more.</p>
 </div>
-<hr />
-<blockquote>
-<p><strong><a href="../../Pages/recorded_training/">📹 Recorded Training</a></strong><br />
-Boost your knowledge and your resume with these video courses! Linux Security - Basics and BeyondUse Linux as a server and learn how to secure it against attacks. Overview: Learn how to harden, patch, update and lock down your Linux system. Understand how to secure … - Selection from Linux Security</p>
-</blockquote>
-<hr />
 <h2 id="working-with-profiles">Working with Profiles<a class="headerlink" href="#working-with-profiles" title="Permanent link">&para;</a></h2>
 <p>If you don't have access to the shell that is required, you might need to install the shell to the operating system and create a profile to it. For example, on a Windows system you will have PowerShell by default.</p>
 <p>However, I highly recommend running a Bash shell also—a full WSL instance or GitBash for example. (Everyone should be running Bash in one form or another!)</p>
@@ -5212,12 +5212,6 @@ Some other options include custom extensions, setting persistent sessions to "tr
 <div class="admonition abstract">
 <p>🙏 So now you know a little bit more about the integrated terminal in VS Code—I hope! Use it and enjoy it. As I often say: "Where do admins live? In the command line!" The VS Code integrated terminal provides for a very good command line experience.</p>
 </div>
-<hr />
-<blockquote>
-<p><strong><a href="../../Pages/live-training/">💻 Live Training!</a></strong><br />
-Join me at one of my upcoming events. Learn, have fun, and increase your power. Prometheus Learn how to use Prometheus to monitor your Linux servers and K8s clusters.
-Click here to join me! You will want to have some type of Linux system and Kubernetes setup for this webinar.</p>
-</blockquote>
 
 
 

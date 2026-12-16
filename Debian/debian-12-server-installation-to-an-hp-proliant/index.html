@@ -10,7 +10,7 @@
       
       
       
-        <link rel="canonical" href="https://daveprowse.github.io/prowse-tech-zensical/Debian/debian-12-server-installation-to-an-hp-proliant/">
+        <link rel="canonical" href="https://daveprowse.github.io/davescli-site/Debian/debian-12-server-installation-to-an-hp-proliant/">
       
       
       
@@ -24,19 +24,19 @@
         
       
       
-      <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="zensical-0.1.3">
+      <link rel="icon" href="../../assets/images/favicon/favicon.ico">
+      <meta name="generator" content="zensical-0.1.6">
     
     
       
-        <title>Debian 12 Server Installation to an HP Proliant - PROWSE TECH: LINUX... and BEYOND!</title>
+        <title>Debian 12 Server Installation to an HP Proliant - DAVE'S CLI: Hands-on Labs at the Command Line!</title>
       
     
     
       
         
       
-      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.e2cf241e.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.66234c7e.min.css">
       
         
           
@@ -67,6 +67,8 @@
     
       <link rel="stylesheet" href="../../assets/stylesheets/hero-terminal.css">
     
+      <link rel="stylesheet" href="../../assets/stylesheets/home-sidebar.css">
+    
       <link rel="stylesheet" href="../../assets/stylesheets/link-cards.css">
     
       <link rel="stylesheet" href="../../assets/stylesheets/reading-mode.css">
@@ -77,12 +79,16 @@
     
       <link rel="stylesheet" href="../../assets/stylesheets/tux.css">
     
-    <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
     
       
 
     
     
+  <link rel="icon" href="../../assets/images/favicon/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../assets/images/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="../../assets/images/favicon/site.webmanifest">
+
   </head>
   
   
@@ -115,8 +121,27 @@
               </button>
             
             
+<div class="pt-announce" data-start="2026-12-15" data-end="2027-01-13"></div>
   <strong>Live webinar:</strong> Hands-On Linux Networking & Security, Jan 13/14 at 10am ET.
   <a href="https://oreillymedia.pxf.io/hands-on-linux"target="_blank">Save your seat!</a>
+<script>
+  /* Show the announcement bar only between data-start and data-end.
+     Plain dates (2027-01-14) mean the visitor's local day, end day included.
+     For an exact time use e.g. 2027-01-14T11:00-05:00 (11am ET). */
+  (function () {
+    var box = document.querySelector(".pt-announce");
+    if (!box) return;
+    function when(value, endOfDay) {
+      if (!value) return endOfDay ? Infinity : -Infinity;
+      if (value.length === 10) value += endOfDay ? "T23:59:59" : "T00:00:00";
+      return new Date(value).getTime();
+    }
+    var now = Date.now();
+    if (now < when(box.dataset.start) || now > when(box.dataset.end, true)) {
+      box.closest("[data-md-component=announce]").hidden = true;
+    }
+  })();
+</script>
 
           </div>
           
@@ -133,9 +158,9 @@
 
 <header class="md-header md-header--shadow" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
-    <a href="../.." title="PROWSE TECH: LINUX... and BEYOND!" class="md-header__button md-logo" aria-label="PROWSE TECH: LINUX... and BEYOND!" data-md-component="logo">
+    <a href="../.." title="DAVE&#x27;S CLI: Hands-on Labs at the Command Line!" class="md-header__button md-logo" aria-label="DAVE'S CLI: Hands-on Labs at the Command Line!" data-md-component="logo">
       
-  <img src="../../assets/logo.png" alt="PROWSE TECH: LINUX... and BEYOND!">
+  <img src="../../assets/images/logo-light.png" alt="DAVE'S CLI: Hands-on Labs at the Command Line!">
 
     </a>
     <label class="md-header__button md-icon" for="__drawer">
@@ -147,7 +172,7 @@
       <div class="md-header__ellipsis">
         <div class="md-header__topic">
           <span class="md-ellipsis">
-            PROWSE TECH: LINUX... and BEYOND!
+            DAVE'S CLI: Hands-on Labs at the Command Line!
           </span>
         </div>
         <div class="md-header__topic" data-md-component="header-topic">
@@ -249,12 +274,12 @@
 
 <nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href="../.." title="PROWSE TECH: LINUX... and BEYOND!" class="md-nav__button md-logo" aria-label="PROWSE TECH: LINUX... and BEYOND!" data-md-component="logo">
+    <a href="../.." title="DAVE&#x27;S CLI: Hands-on Labs at the Command Line!" class="md-nav__button md-logo" aria-label="DAVE'S CLI: Hands-on Labs at the Command Line!" data-md-component="logo">
       
-  <img src="../../assets/logo.png" alt="PROWSE TECH: LINUX... and BEYOND!">
+  <img src="../../assets/images/logo-light.png" alt="DAVE'S CLI: Hands-on Labs at the Command Line!">
 
     </a>
-    PROWSE TECH: LINUX... and BEYOND!
+    DAVE'S CLI: Hands-on Labs at the Command Line!
   </label>
   
     <div class="md-nav__source">
@@ -328,7 +353,7 @@
   <span class="md-ellipsis">
     
   
-  Assistants
+  Assistants    
 
     
   </span>
@@ -344,7 +369,7 @@
               <span class="md-nav__icon md-icon"></span>
               
   
-  Assistants
+  Assistants    
 
             </label>
             <ul class="md-nav__list" data-md-scrollfix>
@@ -356,14 +381,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../Assistants/test/" class="md-nav__link">
+      <a href="../../Assistants/local-linux-assistant-stack-GTX970/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-  AI test
+  Local Linux Assistant Stack (GTX 970)
 
     
   </span>
@@ -624,6 +649,8 @@
     </ul>
   
 </nav>
+
+
       
     </li>
   
@@ -1041,8 +1068,6 @@
       
         
       
-        
-      
     
     
     
@@ -1061,7 +1086,7 @@
   <span class="md-ellipsis">
     
   
-  KVM
+  KVM    
 
     
   </span>
@@ -1077,37 +1102,10 @@
               <span class="md-nav__icon md-icon"></span>
               
   
-  KVM
+  KVM    
 
             </label>
             <ul class="md-nav__list" data-md-scrollfix>
-              
-                
-                  
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../KVM/test/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  KVM - TEST! DATE!!!
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-                
               
                 
                   
@@ -4782,6 +4780,8 @@
     </ul>
   
 </nav>
+
+
                   </div>
                 </div>
               </div>
@@ -5064,7 +5064,7 @@
       <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["announce.dismiss","content.code.annotate","content.code.copy","content.footnote.tooltips","content.tabs.link","content.tooltips","navigation.indexes","navigation.instant","navigation.instant.prefetch","navigation.path","navigation.top","navigation.tracking","search.highlight"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.9e76c64c.min.js"></script>
+      <script src="../../assets/javascripts/bundle.6e080b7b.min.js"></script>
       
       
         <script src="../../assets/javascripts/pip-video.js"></script>

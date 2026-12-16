@@ -46,12 +46,59 @@
         const collapsed = !root.classList.contains("pt-nav-collapsed");
         root.classList.toggle("pt-nav-collapsed", collapsed);
         saveState(collapsed);
-        render(btn);
+        render(btn);        
       });
       document.body.appendChild(btn);
     }
     render(btn);
+    placeToggle();
   }
+
+    // Push the toggle down by however much of the announcement bar is on
+  // screen (shrinks as the bar scrolls away, 0 once it is dismissed).
+  function placeToggle() {
+    const banner = document.querySelector("[data-md-component=announce]");
+    const offset = banner ? Math.max(0, banner.getBoundingClientRect().bottom) : 0;
+    root.style.setProperty("--pt-banner-offset", offset + "px");
+  }
+
+  window.addEventListener("scroll", placeToggle, { passive: true });
+  window.addEventListener("resize", placeToggle);
+  document.addEventListener("click", (e) => {
+    if (e.target.closest(".md-banner__button")) requestAnimationFrame(placeToggle);
+  });
+
+    // The theme scrolls the left nav so the current page sits in the middle.
+  // Instead, put the current page's category at the top of the nav, while
+  // still keeping the current page itself in view.
+  function scrollNavToCategory() {
+    const link = document.querySelector(
+      ".md-sidebar--primary .md-nav__link--active[href]");
+    if (!link || !link.clientHeight) return;
+    const wrap = link.closest(".md-sidebar__scrollwrap");
+    const category = link.closest(
+      ".md-nav--primary > .md-nav__list > .md-nav__item");
+    if (!wrap || !category) return;
+    const wrapTop = wrap.getBoundingClientRect().top - wrap.scrollTop;
+    const catTop = category.getBoundingClientRect().top - wrapTop;
+    const linkBottom = link.getBoundingClientRect().bottom - wrapTop;
+    const room = wrap.clientHeight - 48;
+    wrap.scrollTop = linkBottom - catTop > room ? linkBottom - room : catTop;
+  }
+
+  // Run after the theme's own scroll, which waits for the next frame
+  function placeNav() {
+    requestAnimationFrame(() => requestAnimationFrame(scrollNavToCategory));
+    setTimeout(scrollNavToCategory, 150);
+  }
+
+  if (typeof document$ !== "undefined") {
+    document$.subscribe(placeNav);
+  } else {
+    window.addEventListener("load", placeNav);
+  }
+
+
 
   if (typeof document$ !== "undefined") {
     document$.subscribe(initNavToggle);

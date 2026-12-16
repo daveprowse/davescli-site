@@ -309,7 +309,7 @@ html {
      It sits above the breadcrumb row so it never covers content. */
   .pt-nav-toggle {
     position: fixed;
-    top: 2.9rem;
+    top: calc(2.9rem + var(--pt-banner-offset, 0px));
     left: calc(var(--pt-nav-width) - 0.8rem);
     z-index: 4;
     display: flex;
@@ -394,14 +394,20 @@ html {
 
 .md-header__button.md-logo img {
   height: auto;
-  max-height: 1.08rem;
-  max-width: 10.5rem;
+  max-height: 1.2rem;
+  max-width: 11rem;
   width: auto;  
+  transform: translateY(0.1rem);  /* the _ hangs low; this centers the letters */
   object-fit: contain;
 }
 
 .md-header__title {
   visibility: hidden;
+}
+
+/* Dark scheme: swap in the white >_ wordmark */
+[data-md-color-scheme="slate"] .md-logo img {
+  content: url("../images/logo-dark.png");
 }
 
 /* No blue hover box behind the logo */

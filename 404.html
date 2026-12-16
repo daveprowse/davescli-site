@@ -18,24 +18,24 @@
         
       
       
-      <link rel="icon" href="/prowse-tech-zensical/assets/images/favicon.png">
-      <meta name="generator" content="zensical-0.1.3">
+      <link rel="icon" href="/davescli-site/assets/images/favicon/favicon.ico">
+      <meta name="generator" content="zensical-0.1.6">
     
     
       
-        <title>PROWSE TECH: LINUX... and BEYOND!</title>
+        <title>DAVE'S CLI: Hands-on Labs at the Command Line!</title>
       
     
     
       
         
       
-      <link rel="stylesheet" href="/prowse-tech-zensical/assets/stylesheets/modern/main.e2cf241e.min.css">
+      <link rel="stylesheet" href="/davescli-site/assets/stylesheets/modern/main.66234c7e.min.css">
       
         
           
         
-        <link rel="stylesheet" href="/prowse-tech-zensical/assets/stylesheets/modern/palette.b60ce83d.min.css">
+        <link rel="stylesheet" href="/davescli-site/assets/stylesheets/modern/palette.b60ce83d.min.css">
       
       
       
@@ -55,28 +55,34 @@
       
     
     
-      <link rel="stylesheet" href="/prowse-tech-zensical/assets/stylesheets/extra.css">
+      <link rel="stylesheet" href="/davescli-site/assets/stylesheets/extra.css">
     
-      <link rel="stylesheet" href="/prowse-tech-zensical/assets/stylesheets/header-bg.css">
+      <link rel="stylesheet" href="/davescli-site/assets/stylesheets/header-bg.css">
     
-      <link rel="stylesheet" href="/prowse-tech-zensical/assets/stylesheets/hero-terminal.css">
+      <link rel="stylesheet" href="/davescli-site/assets/stylesheets/hero-terminal.css">
     
-      <link rel="stylesheet" href="/prowse-tech-zensical/assets/stylesheets/link-cards.css">
+      <link rel="stylesheet" href="/davescli-site/assets/stylesheets/home-sidebar.css">
     
-      <link rel="stylesheet" href="/prowse-tech-zensical/assets/stylesheets/reading-mode.css">
+      <link rel="stylesheet" href="/davescli-site/assets/stylesheets/link-cards.css">
     
-      <link rel="stylesheet" href="/prowse-tech-zensical/assets/stylesheets/reading-progress.css">
+      <link rel="stylesheet" href="/davescli-site/assets/stylesheets/reading-mode.css">
     
-      <link rel="stylesheet" href="/prowse-tech-zensical/assets/stylesheets/signup-button.css">
+      <link rel="stylesheet" href="/davescli-site/assets/stylesheets/reading-progress.css">
     
-      <link rel="stylesheet" href="/prowse-tech-zensical/assets/stylesheets/tux.css">
+      <link rel="stylesheet" href="/davescli-site/assets/stylesheets/signup-button.css">
     
-    <script>__md_scope=new URL("/prowse-tech-zensical",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+      <link rel="stylesheet" href="/davescli-site/assets/stylesheets/tux.css">
+    
+    <script>__md_scope=new URL("/davescli-site",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
     
       
 
     
     
+  <link rel="icon" href="/davescli-site/assets/images/favicon/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/davescli-site/assets/images/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="/davescli-site/assets/images/favicon/site.webmanifest">
+
   </head>
   
   
@@ -109,8 +115,27 @@
               </button>
             
             
+<div class="pt-announce" data-start="2026-12-15" data-end="2027-01-13"></div>
   <strong>Live webinar:</strong> Hands-On Linux Networking & Security, Jan 13/14 at 10am ET.
   <a href="https://oreillymedia.pxf.io/hands-on-linux"target="_blank">Save your seat!</a>
+<script>
+  /* Show the announcement bar only between data-start and data-end.
+     Plain dates (2027-01-14) mean the visitor's local day, end day included.
+     For an exact time use e.g. 2027-01-14T11:00-05:00 (11am ET). */
+  (function () {
+    var box = document.querySelector(".pt-announce");
+    if (!box) return;
+    function when(value, endOfDay) {
+      if (!value) return endOfDay ? Infinity : -Infinity;
+      if (value.length === 10) value += endOfDay ? "T23:59:59" : "T00:00:00";
+      return new Date(value).getTime();
+    }
+    var now = Date.now();
+    if (now < when(box.dataset.start) || now > when(box.dataset.end, true)) {
+      box.closest("[data-md-component=announce]").hidden = true;
+    }
+  })();
+</script>
 
           </div>
           
@@ -127,9 +152,9 @@
 
 <header class="md-header md-header--shadow" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
-    <a href="/prowse-tech-zensical/" title="PROWSE TECH: LINUX... and BEYOND!" class="md-header__button md-logo" aria-label="PROWSE TECH: LINUX... and BEYOND!" data-md-component="logo">
+    <a href="/davescli-site/" title="DAVE&#x27;S CLI: Hands-on Labs at the Command Line!" class="md-header__button md-logo" aria-label="DAVE'S CLI: Hands-on Labs at the Command Line!" data-md-component="logo">
       
-  <img src="/prowse-tech-zensical/assets/logo.png" alt="PROWSE TECH: LINUX... and BEYOND!">
+  <img src="/davescli-site/assets/images/logo-light.png" alt="DAVE'S CLI: Hands-on Labs at the Command Line!">
 
     </a>
     <label class="md-header__button md-icon" for="__drawer">
@@ -141,7 +166,7 @@
       <div class="md-header__ellipsis">
         <div class="md-header__topic">
           <span class="md-ellipsis">
-            PROWSE TECH: LINUX... and BEYOND!
+            DAVE'S CLI: Hands-on Labs at the Command Line!
           </span>
         </div>
         <div class="md-header__topic" data-md-component="header-topic">
@@ -179,7 +204,7 @@
   
 </form>
 
-  <a href="/prowse-tech-zensical/signup/" class="md-header__button pt-signup" title="Sign up to find out about the latest lab and video!">
+  <a href="/davescli-site/signup/" class="md-header__button pt-signup" title="Sign up to find out about the latest lab and video!">
     <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-mail" viewBox="0 0 24 24"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect width="20" height="16" x="2" y="4" rx="2"/></svg>
     <span class="pt-signup__label">Sign up</span>
   </a>
@@ -243,12 +268,12 @@
 
 <nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href="/prowse-tech-zensical/" title="PROWSE TECH: LINUX... and BEYOND!" class="md-nav__button md-logo" aria-label="PROWSE TECH: LINUX... and BEYOND!" data-md-component="logo">
+    <a href="/davescli-site/" title="DAVE&#x27;S CLI: Hands-on Labs at the Command Line!" class="md-nav__button md-logo" aria-label="DAVE'S CLI: Hands-on Labs at the Command Line!" data-md-component="logo">
       
-  <img src="/prowse-tech-zensical/assets/logo.png" alt="PROWSE TECH: LINUX... and BEYOND!">
+  <img src="/davescli-site/assets/images/logo-light.png" alt="DAVE'S CLI: Hands-on Labs at the Command Line!">
 
     </a>
-    PROWSE TECH: LINUX... and BEYOND!
+    DAVE'S CLI: Hands-on Labs at the Command Line!
   </label>
   
     <div class="md-nav__source">
@@ -272,7 +297,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/prowse-tech-zensical/" class="md-nav__link">
+      <a href="/davescli-site/" class="md-nav__link">
         
   
   
@@ -322,7 +347,7 @@
   <span class="md-ellipsis">
     
   
-  Assistants
+  Assistants    
 
     
   </span>
@@ -338,7 +363,7 @@
               <span class="md-nav__icon md-icon"></span>
               
   
-  Assistants
+  Assistants    
 
             </label>
             <ul class="md-nav__list" data-md-scrollfix>
@@ -350,14 +375,14 @@
   
   
     <li class="md-nav__item">
-      <a href="/prowse-tech-zensical/Assistants/test/" class="md-nav__link">
+      <a href="/davescli-site/Assistants/local-linux-assistant-stack-GTX970/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-  AI test
+  Local Linux Assistant Stack (GTX 970)
 
     
   </span>
@@ -445,7 +470,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/prowse-tech-zensical/Debian/debian-sid-gnome-49-upgrade-failure/" class="md-nav__link">
+      <a href="/davescli-site/Debian/debian-sid-gnome-49-upgrade-failure/" class="md-nav__link">
         
   
   
@@ -472,7 +497,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/prowse-tech-zensical/Debian/debian-12-server-installation-to-an-hp-proliant/" class="md-nav__link">
+      <a href="/davescli-site/Debian/debian-12-server-installation-to-an-hp-proliant/" class="md-nav__link">
         
   
   
@@ -499,7 +524,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/prowse-tech-zensical/Debian/changing-the-resolution-and-font-type-in-debian-server/" class="md-nav__link">
+      <a href="/davescli-site/Debian/changing-the-resolution-and-font-type-in-debian-server/" class="md-nav__link">
         
   
   
@@ -526,7 +551,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/prowse-tech-zensical/Debian/debian-12-install-to-9-year-old-laptop/" class="md-nav__link">
+      <a href="/davescli-site/Debian/debian-12-install-to-9-year-old-laptop/" class="md-nav__link">
         
   
   
@@ -553,7 +578,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/prowse-tech-zensical/Debian/debian-11-linux-install/" class="md-nav__link">
+      <a href="/davescli-site/Debian/debian-11-linux-install/" class="md-nav__link">
         
   
   
@@ -580,7 +605,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/prowse-tech-zensical/Debian/debian10-server/" class="md-nav__link">
+      <a href="/davescli-site/Debian/debian10-server/" class="md-nav__link">
         
   
   
@@ -667,7 +692,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/prowse-tech-zensical/Fedora/fedora-44-upgrade-kvm-install/" class="md-nav__link">
+      <a href="/davescli-site/Fedora/fedora-44-upgrade-kvm-install/" class="md-nav__link">
         
   
   
@@ -694,7 +719,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/prowse-tech-zensical/Fedora/fedora-38-ws-install-to-kvm/" class="md-nav__link">
+      <a href="/davescli-site/Fedora/fedora-38-ws-install-to-kvm/" class="md-nav__link">
         
   
   
@@ -779,7 +804,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/prowse-tech-zensical/FreeIPA/freeipa-server-install-and-client-user-connection/" class="md-nav__link">
+      <a href="/davescli-site/FreeIPA/freeipa-server-install-and-client-user-connection/" class="md-nav__link">
         
   
   
@@ -864,7 +889,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/prowse-tech-zensical/Kea/kea-dhcp4-installation/" class="md-nav__link">
+      <a href="/davescli-site/Kea/kea-dhcp4-installation/" class="md-nav__link">
         
   
   
@@ -903,8 +928,6 @@
       
         
       
-        
-      
     
     
     
@@ -923,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  KVM
+  KVM    
 
     
   </span>
@@ -939,7 +962,7 @@
               <span class="md-nav__icon md-icon"></span>
               
   
-  KVM
+  KVM    
 
             </label>
             <ul class="md-nav__list" data-md-scrollfix>
@@ -951,34 +974,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/prowse-tech-zensical/KVM/test/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  KVM - TEST! DATE!!!
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-                
-              
-                
-                  
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="/prowse-tech-zensical/KVM/kvm/" class="md-nav__link">
+      <a href="/davescli-site/KVM/kvm/" class="md-nav__link">
         
   
   
@@ -1069,7 +1065,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/prowse-tech-zensical/Linux-Commands/basic-linux-system-analysis/" class="md-nav__link">
+      <a href="/davescli-site/Linux-Commands/basic-linux-system-analysis/" class="md-nav__link">
         
   
   
@@ -1096,7 +1092,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/prowse-tech-zensical/Linux-Commands/modifying-static-ip-addresses-and-network-connections-with-nmcli/" class="md-nav__link">
+      <a href="/davescli-site/Linux-Commands/modifying-static-ip-addresses-and-network-connections-with-nmcli/" class="md-nav__link">
         
   
   
@@ -1123,7 +1119,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/prowse-tech-zensical/Linux-Commands/identify-ip-hosts/" class="md-nav__link">
+      <a href="/davescli-site/Linux-Commands/identify-ip-hosts/" class="md-nav__link">
         
   
   
@@ -1150,7 +1146,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/prowse-tech-zensical/Linux-Commands/deep-dive-the-ip-command-in-linux/" class="md-nav__link">
+      <a href="/davescli-site/Linux-Commands/deep-dive-the-ip-command-in-linux/" class="md-nav__link">
         
   
   
@@ -1239,7 +1235,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/prowse-tech-zensical/Linux-Tools/top/" class="md-nav__link">
+      <a href="/davescli-site/Linux-Tools/top/" class="md-nav__link">
         
   
   
@@ -1266,7 +1262,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/prowse-tech-zensical/Linux-Tools/setting-up-an-rsyslog-server-in-linux/" class="md-nav__link">
+      <a href="/davescli-site/Linux-Tools/setting-up-an-rsyslog-server-in-linux/" class="md-nav__link">
         
   
   
@@ -1293,7 +1289,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/prowse-tech-zensical/Linux-Tools/working-with-rsync/" class="md-nav__link">
+      <a href="/davescli-site/Linux-Tools/working-with-rsync/" class="md-nav__link">
         
   
   
@@ -1378,7 +1374,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/prowse-tech-zensical/Markdown/markdown/" class="md-nav__link">
+      <a href="/davescli-site/Markdown/markdown/" class="md-nav__link">
         
   
   
@@ -1473,7 +1469,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/prowse-tech-zensical/Networking/dhcp-intro/" class="md-nav__link">
+      <a href="/davescli-site/Networking/dhcp-intro/" class="md-nav__link">
         
   
   
@@ -1500,7 +1496,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/prowse-tech-zensical/Networking/fqdns/" class="md-nav__link">
+      <a href="/davescli-site/Networking/fqdns/" class="md-nav__link">
         
   
   
@@ -1527,7 +1523,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/prowse-tech-zensical/Networking/networkmanager-tools-in-linux/" class="md-nav__link">
+      <a href="/davescli-site/Networking/networkmanager-tools-in-linux/" class="md-nav__link">
         
   
   
@@ -1554,7 +1550,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/prowse-tech-zensical/Networking/tcpip-linux/" class="md-nav__link">
+      <a href="/davescli-site/Networking/tcpip-linux/" class="md-nav__link">
         
   
   
@@ -1581,7 +1577,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/prowse-tech-zensical/Networking/introduction-to-subnetting/" class="md-nav__link">
+      <a href="/davescli-site/Networking/introduction-to-subnetting/" class="md-nav__link">
         
   
   
@@ -1608,7 +1604,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/prowse-tech-zensical/Networking/classful-versus-classless-ip-networks/" class="md-nav__link">
+      <a href="/davescli-site/Networking/classful-versus-classless-ip-networks/" class="md-nav__link">
         
   
   
@@ -1695,7 +1691,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/prowse-tech-zensical/Proxmox/raid-10-in-linux-with-proxmox-and-zfs/" class="md-nav__link">
+      <a href="/davescli-site/Proxmox/raid-10-in-linux-with-proxmox-and-zfs/" class="md-nav__link">
         
   
   
@@ -1722,7 +1718,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/prowse-tech-zensical/Proxmox/proxmox-prometheus-k8s/" class="md-nav__link">
+      <a href="/davescli-site/Proxmox/proxmox-prometheus-k8s/" class="md-nav__link">
         
   
   
@@ -1807,7 +1803,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/prowse-tech-zensical/Security/installing-security-updates-only-in-linux/" class="md-nav__link">
+      <a href="/davescli-site/Security/installing-security-updates-only-in-linux/" class="md-nav__link">
         
   
   
@@ -1894,7 +1890,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/prowse-tech-zensical/SSH/disable-ssh-root-login-in-linux-openssh/" class="md-nav__link">
+      <a href="/davescli-site/SSH/disable-ssh-root-login-in-linux-openssh/" class="md-nav__link">
         
   
   
@@ -1921,7 +1917,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/prowse-tech-zensical/SSH/ssh/" class="md-nav__link">
+      <a href="/davescli-site/SSH/ssh/" class="md-nav__link">
         
   
   
@@ -2006,7 +2002,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/prowse-tech-zensical/Tilix/how-i-use-tilix/" class="md-nav__link">
+      <a href="/davescli-site/Tilix/how-i-use-tilix/" class="md-nav__link">
         
   
   
@@ -2091,7 +2087,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/prowse-tech-zensical/tmux/tmux-pure-terminal-power-video/" class="md-nav__link">
+      <a href="/davescli-site/tmux/tmux-pure-terminal-power-video/" class="md-nav__link">
         
   
   
@@ -2176,7 +2172,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/prowse-tech-zensical/Ubuntu/2025-computer-build-core-i7-ubuntu-24-04-music-recording-station-deep-dive/" class="md-nav__link">
+      <a href="/davescli-site/Ubuntu/2025-computer-build-core-i7-ubuntu-24-04-music-recording-station-deep-dive/" class="md-nav__link">
         
   
   
@@ -2261,7 +2257,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/prowse-tech-zensical/Vim/vim/" class="md-nav__link">
+      <a href="/davescli-site/Vim/vim/" class="md-nav__link">
         
   
   
@@ -2346,7 +2342,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/prowse-tech-zensical/VirtualBox/virtualbox/" class="md-nav__link">
+      <a href="/davescli-site/VirtualBox/virtualbox/" class="md-nav__link">
         
   
   
@@ -2431,7 +2427,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/prowse-tech-zensical/Vocalinux/voice-dictation-in-linux-with-vocalinux/" class="md-nav__link">
+      <a href="/davescli-site/Vocalinux/voice-dictation-in-linux-with-vocalinux/" class="md-nav__link">
         
   
   
@@ -2518,7 +2514,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/prowse-tech-zensical/VS-Code/vs-code-integrated-terminal/" class="md-nav__link">
+      <a href="/davescli-site/VS-Code/vs-code-integrated-terminal/" class="md-nav__link">
         
   
   
@@ -2545,7 +2541,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/prowse-tech-zensical/VS-Code/vs-code-basics/" class="md-nav__link">
+      <a href="/davescli-site/VS-Code/vs-code-basics/" class="md-nav__link">
         
   
   
@@ -2708,7 +2704,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/prowse-tech-zensical/Archive/2026/august-2026-updates/" class="md-nav__link">
+      <a href="/davescli-site/Archive/2026/august-2026-updates/" class="md-nav__link">
         
   
   
@@ -2735,7 +2731,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/prowse-tech-zensical/Archive/2026/july-2026-updates/" class="md-nav__link">
+      <a href="/davescli-site/Archive/2026/july-2026-updates/" class="md-nav__link">
         
   
   
@@ -2762,7 +2758,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/prowse-tech-zensical/Archive/2026/lost-linux-data-debacle/" class="md-nav__link">
+      <a href="/davescli-site/Archive/2026/lost-linux-data-debacle/" class="md-nav__link">
         
   
   
@@ -2789,7 +2785,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/prowse-tech-zensical/Archive/2026/june-2026-updates-rev-b/" class="md-nav__link">
+      <a href="/davescli-site/Archive/2026/june-2026-updates-rev-b/" class="md-nav__link">
         
   
   
@@ -2816,7 +2812,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/prowse-tech-zensical/Archive/2026/may-2026-updates/" class="md-nav__link">
+      <a href="/davescli-site/Archive/2026/may-2026-updates/" class="md-nav__link">
         
   
   
@@ -2843,7 +2839,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/prowse-tech-zensical/Archive/2026/new-gateway-device-netgate-4200/" class="md-nav__link">
+      <a href="/davescli-site/Archive/2026/new-gateway-device-netgate-4200/" class="md-nav__link">
         
   
   
@@ -2870,7 +2866,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/prowse-tech-zensical/Archive/2026/april-2026-updates/" class="md-nav__link">
+      <a href="/davescli-site/Archive/2026/april-2026-updates/" class="md-nav__link">
         
   
   
@@ -2897,7 +2893,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/prowse-tech-zensical/Archive/2026/monthly-ts-configs-april-2026/" class="md-nav__link">
+      <a href="/davescli-site/Archive/2026/monthly-ts-configs-april-2026/" class="md-nav__link">
         
   
   
@@ -2924,7 +2920,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/prowse-tech-zensical/Archive/2026/supermicro-mb-bios-flash-the-bane-of-mankind/" class="md-nav__link">
+      <a href="/davescli-site/Archive/2026/supermicro-mb-bios-flash-the-bane-of-mankind/" class="md-nav__link">
         
   
   
@@ -2951,7 +2947,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/prowse-tech-zensical/Archive/2026/march-2026-updates/" class="md-nav__link">
+      <a href="/davescli-site/Archive/2026/march-2026-updates/" class="md-nav__link">
         
   
   
@@ -2978,7 +2974,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/prowse-tech-zensical/Archive/2026/february-2026-updates/" class="md-nav__link">
+      <a href="/davescli-site/Archive/2026/february-2026-updates/" class="md-nav__link">
         
   
   
@@ -3005,7 +3001,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/prowse-tech-zensical/Archive/2026/january-2026-updates/" class="md-nav__link">
+      <a href="/davescli-site/Archive/2026/january-2026-updates/" class="md-nav__link">
         
   
   
@@ -3103,7 +3099,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/prowse-tech-zensical/Archive/2025/october-2025-updates/" class="md-nav__link">
+      <a href="/davescli-site/Archive/2025/october-2025-updates/" class="md-nav__link">
         
   
   
@@ -3130,7 +3126,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/prowse-tech-zensical/Archive/2025/august-2025-updates/" class="md-nav__link">
+      <a href="/davescli-site/Archive/2025/august-2025-updates/" class="md-nav__link">
         
   
   
@@ -3157,7 +3153,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/prowse-tech-zensical/Archive/2025/differences-between-the-a-core-1-220-1101-and-220-1201/" class="md-nav__link">
+      <a href="/davescli-site/Archive/2025/differences-between-the-a-core-1-220-1101-and-220-1201/" class="md-nav__link">
         
   
   
@@ -3184,7 +3180,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/prowse-tech-zensical/Archive/2025/differences-between-the-a-core-2-220-1102-and-220-1202/" class="md-nav__link">
+      <a href="/davescli-site/Archive/2025/differences-between-the-a-core-2-220-1102-and-220-1202/" class="md-nav__link">
         
   
   
@@ -3211,7 +3207,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/prowse-tech-zensical/Archive/2025/june-2025-updates/" class="md-nav__link">
+      <a href="/davescli-site/Archive/2025/june-2025-updates/" class="md-nav__link">
         
   
   
@@ -3238,7 +3234,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/prowse-tech-zensical/Archive/2025/april-2025-updates/" class="md-nav__link">
+      <a href="/davescli-site/Archive/2025/april-2025-updates/" class="md-nav__link">
         
   
   
@@ -3265,7 +3261,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/prowse-tech-zensical/Archive/2025/exam-taking-techniques-7-use-the-process-of-elimination/" class="md-nav__link">
+      <a href="/davescli-site/Archive/2025/exam-taking-techniques-7-use-the-process-of-elimination/" class="md-nav__link">
         
   
   
@@ -3387,7 +3383,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/prowse-tech-zensical/Archive/2024/15/" class="md-nav__link">
+      <a href="/davescli-site/Archive/2024/15/" class="md-nav__link">
         
   
   
@@ -3414,7 +3410,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/prowse-tech-zensical/Archive/2024/14/" class="md-nav__link">
+      <a href="/davescli-site/Archive/2024/14/" class="md-nav__link">
         
   
   
@@ -3441,7 +3437,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/prowse-tech-zensical/Archive/2024/introduction-to-terraform-variables/" class="md-nav__link">
+      <a href="/davescli-site/Archive/2024/introduction-to-terraform-variables/" class="md-nav__link">
         
   
   
@@ -3468,7 +3464,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/prowse-tech-zensical/Archive/2024/using-tf_log-in-terraform/" class="md-nav__link">
+      <a href="/davescli-site/Archive/2024/using-tf_log-in-terraform/" class="md-nav__link">
         
   
   
@@ -3495,7 +3491,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/prowse-tech-zensical/Archive/2024/13/" class="md-nav__link">
+      <a href="/davescli-site/Archive/2024/13/" class="md-nav__link">
         
   
   
@@ -3522,7 +3518,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/prowse-tech-zensical/Archive/2024/terraform-coding-an-aws-configuration/" class="md-nav__link">
+      <a href="/davescli-site/Archive/2024/terraform-coding-an-aws-configuration/" class="md-nav__link">
         
   
   
@@ -3549,7 +3545,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/prowse-tech-zensical/Archive/2024/12/" class="md-nav__link">
+      <a href="/davescli-site/Archive/2024/12/" class="md-nav__link">
         
   
   
@@ -3576,7 +3572,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/prowse-tech-zensical/Archive/2024/what-is-terraform/" class="md-nav__link">
+      <a href="/davescli-site/Archive/2024/what-is-terraform/" class="md-nav__link">
         
   
   
@@ -3603,7 +3599,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/prowse-tech-zensical/Archive/2024/exam-taking-techniques-6-take-small-zen-breaks/" class="md-nav__link">
+      <a href="/davescli-site/Archive/2024/exam-taking-techniques-6-take-small-zen-breaks/" class="md-nav__link">
         
   
   
@@ -3630,7 +3626,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/prowse-tech-zensical/Archive/2024/prowse-tech-11/" class="md-nav__link">
+      <a href="/davescli-site/Archive/2024/prowse-tech-11/" class="md-nav__link">
         
   
   
@@ -3657,7 +3653,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/prowse-tech-zensical/Archive/2024/exam-taking-techniques-5-be-confident/" class="md-nav__link">
+      <a href="/davescli-site/Archive/2024/exam-taking-techniques-5-be-confident/" class="md-nav__link">
         
   
   
@@ -3684,7 +3680,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/prowse-tech-zensical/Archive/2024/prowse-tech-10/" class="md-nav__link">
+      <a href="/davescli-site/Archive/2024/prowse-tech-10/" class="md-nav__link">
         
   
   
@@ -3711,7 +3707,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/prowse-tech-zensical/Archive/2024/using-netplan-to-set-up-a-static-ip-configuration/" class="md-nav__link">
+      <a href="/davescli-site/Archive/2024/using-netplan-to-set-up-a-static-ip-configuration/" class="md-nav__link">
         
   
   
@@ -3738,7 +3734,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/prowse-tech-zensical/Archive/2024/exam-taking-techniques-4-show-up-early/" class="md-nav__link">
+      <a href="/davescli-site/Archive/2024/exam-taking-techniques-4-show-up-early/" class="md-nav__link">
         
   
   
@@ -3765,7 +3761,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/prowse-tech-zensical/Archive/2024/prowse-tech-9/" class="md-nav__link">
+      <a href="/davescli-site/Archive/2024/prowse-tech-9/" class="md-nav__link">
         
   
   
@@ -3792,7 +3788,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/prowse-tech-zensical/Archive/2024/terraform-aws-with-ssh-and-outputs/" class="md-nav__link">
+      <a href="/davescli-site/Archive/2024/terraform-aws-with-ssh-and-outputs/" class="md-nav__link">
         
   
   
@@ -3819,7 +3815,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/prowse-tech-zensical/Archive/2024/vault-secrets-engines/" class="md-nav__link">
+      <a href="/davescli-site/Archive/2024/vault-secrets-engines/" class="md-nav__link">
         
   
   
@@ -3846,7 +3842,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/prowse-tech-zensical/Archive/2024/prowse-tech-8/" class="md-nav__link">
+      <a href="/davescli-site/Archive/2024/prowse-tech-8/" class="md-nav__link">
         
   
   
@@ -3873,7 +3869,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/prowse-tech-zensical/Archive/2024/exam-taking-techniques-3-prepare-your-testing-area/" class="md-nav__link">
+      <a href="/davescli-site/Archive/2024/exam-taking-techniques-3-prepare-your-testing-area/" class="md-nav__link">
         
   
   
@@ -3995,7 +3991,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/prowse-tech-zensical/Archive/2023/exam-taking-techniques-2-take-care-of-yourself/" class="md-nav__link">
+      <a href="/davescli-site/Archive/2023/exam-taking-techniques-2-take-care-of-yourself/" class="md-nav__link">
         
   
   
@@ -4022,7 +4018,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/prowse-tech-zensical/Archive/2023/exam-taking-techniques-1/" class="md-nav__link">
+      <a href="/davescli-site/Archive/2023/exam-taking-techniques-1/" class="md-nav__link">
         
   
   
@@ -4049,7 +4045,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/prowse-tech-zensical/Archive/2023/newsletter-7/" class="md-nav__link">
+      <a href="/davescli-site/Archive/2023/newsletter-7/" class="md-nav__link">
         
   
   
@@ -4076,7 +4072,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/prowse-tech-zensical/Archive/2023/succeed/" class="md-nav__link">
+      <a href="/davescli-site/Archive/2023/succeed/" class="md-nav__link">
         
   
   
@@ -4103,7 +4099,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/prowse-tech-zensical/Archive/2023/6-oct-2023/" class="md-nav__link">
+      <a href="/davescli-site/Archive/2023/6-oct-2023/" class="md-nav__link">
         
   
   
@@ -4130,7 +4126,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/prowse-tech-zensical/Archive/2023/5-september-2023/" class="md-nav__link">
+      <a href="/davescli-site/Archive/2023/5-september-2023/" class="md-nav__link">
         
   
   
@@ -4157,7 +4153,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/prowse-tech-zensical/Archive/2023/hashicorp-changes-from-mpl-to-bsl/" class="md-nav__link">
+      <a href="/davescli-site/Archive/2023/hashicorp-changes-from-mpl-to-bsl/" class="md-nav__link">
         
   
   
@@ -4184,7 +4180,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/prowse-tech-zensical/Archive/2023/newsletter-4-august-xx-2023/" class="md-nav__link">
+      <a href="/davescli-site/Archive/2023/newsletter-4-august-xx-2023/" class="md-nav__link">
         
   
   
@@ -4211,7 +4207,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/prowse-tech-zensical/Archive/2023/the-age-of-the-nerd/" class="md-nav__link">
+      <a href="/davescli-site/Archive/2023/the-age-of-the-nerd/" class="md-nav__link">
         
   
   
@@ -4238,7 +4234,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/prowse-tech-zensical/Archive/2023/16-hashicorp-vault-exam-practice-questions/" class="md-nav__link">
+      <a href="/davescli-site/Archive/2023/16-hashicorp-vault-exam-practice-questions/" class="md-nav__link">
         
   
   
@@ -4265,7 +4261,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/prowse-tech-zensical/Archive/2023/terraform-how-to-output-a-value-to-the-cli-from-a-child-module/" class="md-nav__link">
+      <a href="/davescli-site/Archive/2023/terraform-how-to-output-a-value-to-the-cli-from-a-child-module/" class="md-nav__link">
         
   
   
@@ -4292,7 +4288,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/prowse-tech-zensical/Archive/2023/linux-fun-part-1/" class="md-nav__link">
+      <a href="/davescli-site/Archive/2023/linux-fun-part-1/" class="md-nav__link">
         
   
   
@@ -4319,7 +4315,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/prowse-tech-zensical/Archive/2023/newsletter-3-june-30-2023/" class="md-nav__link">
+      <a href="/davescli-site/Archive/2023/newsletter-3-june-30-2023/" class="md-nav__link">
         
   
   
@@ -4346,7 +4342,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/prowse-tech-zensical/Archive/2023/newsletter/" class="md-nav__link">
+      <a href="/davescli-site/Archive/2023/newsletter/" class="md-nav__link">
         
   
   
@@ -4373,7 +4369,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/prowse-tech-zensical/Archive/2023/terraform-binary-install-linux/" class="md-nav__link">
+      <a href="/davescli-site/Archive/2023/terraform-binary-install-linux/" class="md-nav__link">
         
   
   
@@ -4400,7 +4396,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/prowse-tech-zensical/Archive/2023/how-to-install-terraform-on-debian-linux/" class="md-nav__link">
+      <a href="/davescli-site/Archive/2023/how-to-install-terraform-on-debian-linux/" class="md-nav__link">
         
   
   
@@ -4427,7 +4423,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/prowse-tech-zensical/Archive/2023/newsletter-april-21-2023/" class="md-nav__link">
+      <a href="/davescli-site/Archive/2023/newsletter-april-21-2023/" class="md-nav__link">
         
   
   
@@ -4454,7 +4450,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/prowse-tech-zensical/Archive/2023/pfsense-setup/" class="md-nav__link">
+      <a href="/davescli-site/Archive/2023/pfsense-setup/" class="md-nav__link">
         
   
   
@@ -4481,7 +4477,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/prowse-tech-zensical/Archive/2023/the-beginning/" class="md-nav__link">
+      <a href="/davescli-site/Archive/2023/the-beginning/" class="md-nav__link">
         
   
   
@@ -4544,6 +4540,8 @@
   
   
 </nav>
+
+
                   </div>
                 </div>
               </div>
@@ -4612,27 +4610,27 @@
       
         
         
-      <script id="__config" type="application/json">{"annotate":null,"base":"/prowse-tech-zensical","features":["announce.dismiss","content.code.annotate","content.code.copy","content.footnote.tooltips","content.tabs.link","content.tooltips","navigation.indexes","navigation.instant","navigation.instant.prefetch","navigation.path","navigation.top","navigation.tracking","search.highlight"],"redirect":null,"search":"/prowse-tech-zensical/assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+      <script id="__config" type="application/json">{"annotate":null,"base":"/davescli-site","features":["announce.dismiss","content.code.annotate","content.code.copy","content.footnote.tooltips","content.tabs.link","content.tooltips","navigation.indexes","navigation.instant","navigation.instant.prefetch","navigation.path","navigation.top","navigation.tracking","search.highlight"],"redirect":null,"search":"/davescli-site/assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
     
     
-      <script src="/prowse-tech-zensical/assets/javascripts/bundle.9e76c64c.min.js"></script>
+      <script src="/davescli-site/assets/javascripts/bundle.6e080b7b.min.js"></script>
       
       
-        <script src="/prowse-tech-zensical/assets/javascripts/pip-video.js"></script>
+        <script src="/davescli-site/assets/javascripts/pip-video.js"></script>
       
-        <script src="/prowse-tech-zensical/assets/javascripts/nav-collapse.js"></script>
+        <script src="/davescli-site/assets/javascripts/nav-collapse.js"></script>
       
-        <script src="/prowse-tech-zensical/assets/javascripts/hero-terminal.js"></script>
+        <script src="/davescli-site/assets/javascripts/hero-terminal.js"></script>
       
-        <script src="/prowse-tech-zensical/assets/javascripts/footer-center.js"></script>
+        <script src="/davescli-site/assets/javascripts/footer-center.js"></script>
       
-        <script src="/prowse-tech-zensical/assets/javascripts/pip-code-fit.js"></script>
+        <script src="/davescli-site/assets/javascripts/pip-code-fit.js"></script>
       
-        <script src="/prowse-tech-zensical/assets/javascripts/reading-mode.js"></script>
+        <script src="/davescli-site/assets/javascripts/reading-mode.js"></script>
       
-        <script src="/prowse-tech-zensical/assets/javascripts/reading-progress.js"></script>
+        <script src="/davescli-site/assets/javascripts/reading-progress.js"></script>
       
-        <script src="/prowse-tech-zensical/assets/javascripts/tux.js"></script>
+        <script src="/davescli-site/assets/javascripts/tux.js"></script>
       
     
   </body>

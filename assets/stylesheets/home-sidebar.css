@@ -1,0 +1,100 @@
+/* Home page right column: one box with the three latest labs
+   (front matter home_sidebar: true, see overrides/partials/home-sidebar.html) */
+.pt-home-side {
+  display: none;
+}
+
+@media screen and (min-width: 60em) {
+  .pt-home-side {
+    display: flex;
+    flex-grow: 1;
+    align-items: center;
+    justify-content: center;
+    padding: 1.8rem 1.4rem 1rem;
+  }
+  /* The theme keeps the TOC narrow with a right padding on wide screens;
+     drop it here so the box centers in the whole column. */
+  .md-sidebar__inner:has(> .pt-home-side) {
+    padding-right: 0;
+  }
+  /* Center the box vertically in the visible column */
+  .md-sidebar__scrollwrap:has(.pt-home-side),
+  .md-sidebar__inner:has(> .pt-home-side) {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+  }
+  .md-sidebar__inner:has(> .pt-home-side) > .md-nav {
+    display: none;
+  }
+
+  .pt-latest {
+    position: relative;
+    width: 100%;
+    max-width: 15rem;
+    box-sizing: border-box;
+    padding: 0.6rem 0.9rem 0.3rem;
+    color: var(--pt-card-text, #2B2B2B);
+    background: var(--pt-card-bg, #FCFCFA);
+    border: 1px solid #CB4B16;
+    border-radius: 0.8rem;
+    box-shadow: var(--pt-card-shadow, 0 2px 6px rgba(0, 0, 0, 0.08));
+  }
+
+  /* Goblin peeking over the top-right corner */
+  .pt-latest__goblin {
+    position: absolute;
+    top: -1.6rem;
+    right: -0.9rem;
+    width: 2.6rem;
+    height: auto;
+    transform: rotate(8deg);
+    filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.25));
+    pointer-events: none;
+  }
+
+  .pt-latest__heading {
+    margin: 0 0 0.2rem;
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--md-default-fg-color--light);
+  }
+
+  .pt-latest__item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    padding: 0.6rem 0;
+    color: var(--pt-card-text, #2B2B2B);
+  }
+  .pt-latest__item + .pt-latest__item {
+    border-top: 1px solid #CB4B16;
+  }
+  .pt-latest__item:hover,
+  .pt-latest__item:focus-visible {
+    color: var(--pt-card-text, #2B2B2B);
+  }
+
+  .pt-latest__section {
+    font-family: var(--md-code-font-family);
+    font-size: 0.5rem;
+    font-style: italic;
+    color: #CB4B16;
+  }
+  .pt-latest__title {
+    font-size: 0.66rem;
+    font-weight: 700;
+    line-height: 1.35;
+    transition: color 0.2s;
+  }
+  .pt-latest__item:hover .pt-latest__title,
+  .pt-latest__item:focus-visible .pt-latest__title {
+    color: #2992CF;
+  }
+  .pt-latest__date {
+    font-size: 0.55rem;
+    color: var(--pt-card-muted, #5F6368);
+  }
+}

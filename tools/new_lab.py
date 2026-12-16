@@ -14,8 +14,8 @@ It asks for:
   * video title (default: the lab title)
   * course card: picked from the cards already used in docs/ and link-cards.json,
     or a new affiliate + course URL, or none
-  * daves-linux-labs folder and the snippet file + start line
-    (looked up in ../daves-linux-labs when that repo is next to this one)
+  * daves-cli-labs folder and the snippet file + start line
+    (looked up in ../daves-cli-labs when that repo is next to this one)
   * "Next up" page: search the nav by a word in its title (Enter = none)
 
 Then it writes docs/<Category>/<name>.md and adds the nav line to
@@ -42,8 +42,8 @@ except ImportError:
 
 DOCS = "docs"
 NAV = "SUMMARY.md"
-LABS_REPO = os.path.join("..", "daves-linux-labs")
-LABS_URL = "https://github.com/daveprowse/daves-linux-labs/tree/main/"
+LABS_REPO = os.path.join("..", "daves-cli-labs")
+LABS_URL = "https://github.com/daveprowse/daves-cli-labs/tree/main/"
 SKIP_FOLDERS = {"assets", "Pages", "Archive"}
 DEFAULT_LEAD_IN = "Ready to try the lab yourself? Awesome! Let's get to work!"
 
@@ -327,9 +327,9 @@ def youtube_lines(page_rel, aff):
     print(f"  Lab: {url}")
     if aff:
         print(f"  Course: {aff}")
-    if site and "prowse.tech" not in site:
+    if site and "davescli.com" not in site:
         print(f"  (uses site_url from zensical.toml: {site}. Once the domain moves and site_url changes,")
-        print("   the same page is at https://prowse.tech/" + path + "#lab)")
+        print("   the same page is at https://davescli.com/" + path + "#lab)")
 
 
 # ---------------------------------------------------------------- main
@@ -337,7 +337,7 @@ def youtube_lines(page_rel, aff):
 def main():
     ap = argparse.ArgumentParser(description="Create a new lab page from the lab template.")
     ap.add_argument("-n", "--dry-run", action="store_true", help="show the page and nav change, write nothing")
-    ap.add_argument("--labs", default=None, help="path to the daves-linux-labs repo (default: ../daves-linux-labs)")
+    ap.add_argument("--labs", default=None, help="path to the daves-cli-labs repo (default: ../daves-cli-labs)")
     args = ap.parse_args()
 
     docs = DOCS
@@ -348,7 +348,7 @@ def main():
         args.labs = LABS_REPO
         try:
             with open("zensical.toml", encoding="utf-8") as f:
-                for cand in re.findall(r'"([^"]*daves-linux-labs[^"]*)"', f.read()):
+                for cand in re.findall(r'"([^"]*daves-cli-labs[^"]*)"', f.read()):
                     if os.path.isdir(cand):
                         args.labs = cand
                         break
@@ -444,13 +444,13 @@ def main():
 
     def clean(s):
         s = s.strip().strip('"\'').replace("\\", "/")
-        s = re.sub(r"^https?://github\.com/[^/]+/daves-linux-labs/(?:tree|blob)/[^/]+/", "", s)
+        s = re.sub(r"^https?://github\.com/[^/]+/daves-cli-labs/(?:tree|blob)/[^/]+/", "", s)
         if labs:
             absl = os.path.abspath(labs).replace("\\", "/") + "/"
             if os.path.abspath(s).replace("\\", "/").startswith(absl):
                 s = os.path.abspath(s).replace("\\", "/")[len(absl):]
         s = re.sub(r"^(?:\./)+", "", s)
-        s = re.sub(r"^(?:\.\./)?daves-linux-labs/", "", s)
+        s = re.sub(r"^(?:\.\./)?daves-cli-labs/", "", s)
         return s.strip("/")
 
     def lab_dirs():
@@ -506,7 +506,7 @@ def main():
             print(f"  pick a number from 1 to {count}")
 
     if top_dirs:
-        print("\ndaves-linux-labs folders:")
+        print("\ndaves-cli-labs folders:")
         show_columns(top_dirs)
     while True:
         raw = ask("Lab folder: pick a number or type a name (Enter = none)", default="")
@@ -594,7 +594,7 @@ def main():
                     snip = f"{lab_folder}/{mds[int(pick) - 1]}"
             else:
                 print(f"  There are no .md files in {lab_folder}/.")
-                snip = clean(ask("Type the lab file's path inside daves-linux-labs (- = no lab file)",
+                snip = clean(ask("Type the lab file's path inside daves-cli-labs (- = no lab file)",
                                  required=True,
                                  check=lambda x: None if x == "-" or os.path.isfile(os.path.join(labs, clean(x)))
                                  else "not found, try again")).rstrip("!")

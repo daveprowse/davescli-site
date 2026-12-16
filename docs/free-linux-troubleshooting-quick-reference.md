@@ -11,7 +11,7 @@ date: 2026-05-28
 - Every command tested on Ubuntu Server 26.04 and CentOS Stream 10, with what each one tells you
 - Ready to use the moment a server misbehaves
 
-[:material-file-pdf-box: CLICK HERE FOR THE FREE PDF](../assets/pdfs/linux-troubleshooting-quick-reference.pdf){ .md-button .md-button--primary target="_blank" }
+[:material-file-pdf-box: CLICK HERE FOR THE FREE PDF](assets/pdfs/linux-troubleshooting-quick-reference.pdf){ .md-button .md-button--primary target="_blank" }
 
 ### STUDY!!!
 ---

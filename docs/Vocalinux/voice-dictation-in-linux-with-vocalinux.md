@@ -13,7 +13,7 @@ It's free and open source and rivals the best paid programs out there.
 
 📺 [Watch on YouTube](https://www.youtube.com/watch?v=sJ1HS-XsbBY)
 
-📄 [Lab Document on GitHub](https://github.com/daveprowse/daves-linux-labs/tree/main/Voice-Dictation-in-Linux-with-Vocalinux)
+📄 [Lab Document on GitHub](https://github.com/daveprowse/daves-cli-labs/tree/main/assistants/Voice-Dictation-in-Linux-with-Vocalinux)
 
 ---
 

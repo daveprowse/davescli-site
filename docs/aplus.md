@@ -74,8 +74,8 @@ And here are the first 7 lessons in written format:
 
 ### Exam Objective Comparisons (additions and removals from 1100 to 1200 series)
 
-- Core 1 - [Link](../Archive/2025/differences-between-the-a-core-1-220-1101-and-220-1201.md)
-- Core 2 - [Link](../Archive/2025/differences-between-the-a-core-2-220-1102-and-220-1202.md)
+- Core 1 - [Link](Archive/2025/differences-between-the-a-core-1-220-1101-and-220-1201.md)
+- Core 2 - [Link](Archive/2025/differences-between-the-a-core-2-220-1102-and-220-1202.md)
 
 ### Keyboard Shortcuts
 
@@ -121,7 +121,7 @@ Ubuntu CLI - [Link](https://assets.ubuntu.com/v1/3bd0daaf-Ubuntu%20Server%20CLI%
 - Track prices at: PCPartPicker (PCPP): [Link](https://pcpartpicker.com/)
 - Buy from NewEgg, MicroCenter, wherever it is cheapest!
 - Calculate your power needs: [Link](https://www.msi.com/power-supply-calculator)
-- Check out my 2025 build [here](../Ubuntu/2025-computer-build-core-i7-ubuntu-24-04-music-recording-station-deep-dive.md).
+- Check out my 2025 build [here](Ubuntu/2025-computer-build-core-i7-ubuntu-24-04-music-recording-station-deep-dive.md).
 
 ### Standards & Organizations Links
 

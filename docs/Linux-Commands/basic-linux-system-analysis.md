@@ -30,7 +30,7 @@ Here's the companion video:
 
 Ready to try the lab yourself? Awesome! Let's get to work!
 
-> **Lab Files & Scripts:** Need the accompanying scripts or config files? Grab them from the [GitHub lab folder](https://github.com/daveprowse/daves-linux-labs/tree/main/linux-commands/20-linux-analysis-commands){target="_blank"}.
+> **Lab Files & Scripts:** Need the accompanying scripts or config files? Grab them from the [GitHub lab folder](https://github.com/daveprowse/daves-cli-labs/tree/main/linux-commands/20-linux-analysis-commands){target="_blank"}.
 
 --8<-- "snippets/sandbox.md"
 

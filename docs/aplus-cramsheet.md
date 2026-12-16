@@ -11,7 +11,7 @@ date: 2026-05-28
 - Networking, Hardware, Troubleshooting, Cloud, and more
 - Perfect for the night before your exam
 
-[:material-file-pdf-box: CLICK HERE FOR THE FREE PDF](../assets/pdfs/aplus-cram-sheet-2026.pdf){ .md-button .md-button--primary target="_blank" }
+[:material-file-pdf-box: CLICK HERE FOR THE FREE PDF](assets/pdfs/aplus-cram-sheet-2026.pdf){ .md-button .md-button--primary target="_blank" }
 
 ### STUDY!!!
 ---

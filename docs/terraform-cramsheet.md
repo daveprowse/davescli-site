@@ -12,7 +12,7 @@ date: 2026-05-28
 - Plus 5 sample questions and explanations
 - Perfect for the night before your exam (or any time!)
 
-[:material-file-pdf-box: CLICK HERE FOR THE FREE PDF](../assets/pdfs/terraform-cram-sheet.pdf){ .md-button .md-button--primary target="_blank" }
+[:material-file-pdf-box: CLICK HERE FOR THE FREE PDF](assets/pdfs/terraform-cram-sheet.pdf){ .md-button .md-button--primary target="_blank" }
 
 ### STUDY!!!
 ---

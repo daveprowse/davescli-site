@@ -9,7 +9,7 @@ If you spend any time in Linux terminals, `tmux` will change how you work. This 
 
 📺 [Watch on YouTube](https://youtu.be/7KEaC9c18fY)
 
-📄 [Lab Document on GitHub](https://github.com/daveprowse/daves-linux-labs/tree/main/How-I-use-tmux-in-Linux)
+📄 [Lab Document on GitHub](https://github.com/daveprowse/daves-cli-labs/tree/main/tmux/How-I-use-tmux-in-Linux)
 
 ---
 

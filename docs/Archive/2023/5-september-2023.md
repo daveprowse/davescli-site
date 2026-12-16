@@ -76,10 +76,7 @@ If you missed it last month, check out this **ip** command deep dive.
 
 #### Terraform License Change
 
-In August of 2023, HashiCorp changed its licensing model from MPL v2.0 (Mozilla Public License) to BSL v1.1 (Business Source License). For many, it's business as usual. For others, not so much. Read more [here](HashiCorp Changes from MPL to BSL In August of 2023, HashiCorp changed its licensing model from MPL v2.0 (Mozilla Public License) to BSL v1.1 (Business Source License). What does this mean? It means that HashiCorp products (Terraform, Vault, Consul, etc...) are no longer open source. How does it affect us? Essentially, for typi… https://prowse.tech/hashicorp-changes-from-mpl-to-bsl/):
-
-> **[HashiCorp Changes from MPL to BSL](hashicorp-changes-from-mpl-to-bsl.md)**  
-> In August of 2023, HashiCorp changed its licensing model from MPL v2.0 (Mozilla Public License) to BSL v1.1 (Business Source License). What does this mean? It means that HashiCorp products (Terraform, Vault, Consul, etc...) are no longer open source. How does it affect us? Essentially, for typi…
+In August of 2023, HashiCorp changed its licensing model from MPL v2.0 (Mozilla Public License) to BSL v1.1 (Business Source License). What does this mean? It means that HashiCorp products (Terraform, Vault, Consul, etc...) are no longer open source. How does it affect us? Read on.
 
 #### CIQ, Oracle, and SUSE form the OpenELA
 

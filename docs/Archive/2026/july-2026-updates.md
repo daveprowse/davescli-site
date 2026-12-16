@@ -17,7 +17,7 @@ date: 2026-07-27
 
 I just wrote up a free ***Prometheus Cram Sheet*** for you all. Sign up for free to get it:
 
-> **[Free Prometheus (PCA) Cram Sheet](../../prometheus-cramsheet.md)**  
+> **[Free Prometheus (PCA) Cram Sheet](../../prometheus-cram-sheet.md)**  
 > From the author of the the HashiCorp Certified Terraform Associate (004) Video Course
 (in the top 10 videos on O’Reilly) * Important Details for the Prometheus PCA exam — condensed * Plus 5 sample questions and explanations * Perfect for the night before your exam (or any time!) Enter your email below and
 

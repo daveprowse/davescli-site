@@ -613,3 +613,4 @@ html {
 html:has(.md-typeset pre:hover, .md-code__button:focus-visible) .md-tooltip2__inner {
   left: max(0.8rem, calc(var(--md-tooltip-host-x) + 2 * var(--md-tooltip-x) - var(--md-tooltip-width)));
 }
+

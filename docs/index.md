@@ -2,27 +2,31 @@
 title: Home
 icon: lucide/rocket
 home_sidebar: true
+no_title: true
 ---
 
-# Welcome!
-<div class="pt-terminal"></div>
+<div class="pt-hero" markdown>
+<div class="pt-hero__text" markdown>
 
-I'm Dave Prowse - here you will find all my Labs!
+Hello! I'm Dave, welcome to my site!
 
-Want to up your skills? This is the place!
+Here you will find all of my CLI Labs.
 
 **New here?** Consider starting with one of these:
 
 - [Basic Linux System Analysis](./Linux-Commands/basic-linux-system-analysis.md)
 - or the virtualbox video
 
+</div>
+<div class="pt-terminal"></div>
+</div>
 
 ---
 
-??? protip "Navigational Tips   (click me!)"
+??? protip "Website Tips   (click me!)"
 
-    > To maximize your work area, you can collapse the sidebar, click the fullscreen button (next to the title), and undock/resize my videos so that you can watch the videos and see the lab's commands at the same time on the same screen. The code/command blocks automatically resize so that they don't get hidden under the video.
-
-??? challenge "CHALLENGE TIME!!!"
-
-    You RULE I RULE WE ALL RULE!
+    > **Maximize your work area** &mdash; You can collapse the left sidebar, click the fullscreen button (next to the title), and undock/resize my videos so that you can watch the videos and see the lab's commands at the same time on the same screen. The code/command blocks automatically resize so that they don't get hidden under the video.
+    >
+    > **Utilize a sandbox** &mdash; If you don't have a Linux system (physical or virtual machine) then you can use our free Killercoda sandbox [here](https://killercoda.com/daves-cli/scenario/daves-cli-ubuntu){target="_blank"} to emulate some of the labs. (Free sign-up required - 1 hour maximum sessions.)
+    >
+    > **Website functionality** &mdash; Toggle between light to dark mode with the button next to the Sign up link in the top bar. Use the search function in the top bar by clicking on it or pressing ++ctrl+k++. 

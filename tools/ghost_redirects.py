@@ -83,6 +83,10 @@ GONE = {
     "prometheus-confirmation": "prometheus-cram-sheet",
     "your-linux-troubleshooting-quick-reference": "free-linux-troubleshooting-quick-reference",
     "recommendations": "",          # "" = home page
+    "about": "", "contact": "", "contact2": "", "discord": "",
+    "downloads": "", "draw-on-gnome": "", "linux-installs": "",
+    "live-training": "", "prism-js": "", "privacy-policy": "",
+    "recorded_training": "", "webinars": "",
 }
 
 # Ghost system paths (and everything under them) -> page on the new site.

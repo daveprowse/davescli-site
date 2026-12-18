@@ -252,6 +252,8 @@ If you want to do this on an Arch-based system then switch out the following com
 >   
 > `sudo pacman -S lshw pciutils --noconfirm`
 
+<!-- lab-scripts: linux-commands/20-linux-analysis-commands -->
+
 ## That's it! Enjoy! 👍
 
 ---

@@ -10,6 +10,11 @@ It asks for:
   * title, short description, date (default: today)
   * nav category (an existing docs/ folder, or a new one) and file name
   * two intro paragraphs and the lab lead-in line (Enter = TODO placeholder)
+  * whether to add the sandbox box (snippets/sandbox.md) under the Lab Files box
+    (default No; --sandbox / --no-sandbox skip the question)
+  * whether to show the lab folder's scripts as code boxes at the end of the page
+    (writes a <!-- lab-scripts: folder --> marker for extensions/lab_scripts.py;
+    default Yes when the folder has scripts; --scripts / --no-scripts skip the question)
   * YouTube link (any form: watch?v=, youtu.be/, /embed/, /live/, /shorts/, or the bare ID)
   * video title (default: the lab title)
   * course card: picked from the cards already used in docs/ and link-cards.json,
@@ -44,6 +49,7 @@ DOCS = "docs"
 NAV = "SUMMARY.md"
 LABS_REPO = os.path.join("..", "daves-cli-labs")
 LABS_URL = "https://github.com/daveprowse/daves-cli-labs/tree/main/"
+SANDBOX_SNIPPET = "snippets/sandbox.md"
 SKIP_FOLDERS = {"assets", "Pages", "Archive"}
 DEFAULT_LEAD_IN = "Ready to try the lab yourself? Awesome! Let's get to work!"
 
@@ -300,8 +306,12 @@ def build_page(v):
             f"Grab them from the [GitHub lab folder]({LABS_URL}{v['lab_folder']}){{ target=\"_blank\" rel=\"noopener\" }}.",
             "",
         ]
+    if v.get("sandbox"):
+        out += [f'--8<-- "{SANDBOX_SNIPPET}"', ""]
     if v["snippet"]:
         out += [f'--8<-- "{v["snippet"]}"', ""]
+    if v.get("scripts"):
+        out += [f"<!-- lab-scripts: {v['lab_folder']} -->", ""]
     out += ["## That's it! Enjoy! 👍", "", "---", ""]
     if card:
         out += [card, "", "---", ""]
@@ -332,11 +342,41 @@ def youtube_lines(page_rel, aff):
         print("   the same page is at https://davescli.com/" + path + "#lab)")
 
 
+SCRIPT_EXTS = (".sh", ".bash", ".zsh", ".py", ".pl", ".rb", ".ps1", ".js")
+
+
+def find_scripts(folder):
+    """Scripts in the top level of a lab folder (same rule as extensions/lab_scripts.py)."""
+    found = []
+    try:
+        names = sorted(os.listdir(folder), key=str.lower)
+    except OSError:
+        return found
+    for name in names:
+        path = os.path.join(folder, name)
+        if not os.path.isfile(path):
+            continue
+        if name.lower().endswith(SCRIPT_EXTS):
+            found.append(name)
+        elif "." not in name:
+            try:
+                with open(path, encoding="utf-8") as f:
+                    if f.readline().startswith("#!"):
+                        found.append(name)
+            except (OSError, UnicodeDecodeError):
+                pass
+    return found
+
+
 # ---------------------------------------------------------------- main
 
 def main():
     ap = argparse.ArgumentParser(description="Create a new lab page from the lab template.")
     ap.add_argument("-n", "--dry-run", action="store_true", help="show the page and nav change, write nothing")
+    ap.add_argument("--sandbox", action=argparse.BooleanOptionalAction, default=None,
+                    help="add (or with --no-sandbox, leave out) the sandbox box without asking")
+    ap.add_argument("--scripts", action=argparse.BooleanOptionalAction, default=None,
+                    help="show (or with --no-scripts, leave out) the lab scripts as code boxes without asking")
     ap.add_argument("--labs", default=None, help="path to the daves-cli-labs repo (default: ../daves-cli-labs)")
     args = ap.parse_args()
 
@@ -435,6 +475,13 @@ def main():
     # -- lab
     print()
     v["lead_in"] = ask("Lab lead-in line", default=DEFAULT_LEAD_IN)
+    if args.sandbox is None:
+        v["sandbox"] = yes("Add the sandbox box?", default=False)
+    else:
+        v["sandbox"] = args.sandbox
+        print(f"Sandbox box: {'yes' if args.sandbox else 'no'} (from the command line)")
+    if v["sandbox"] and not os.path.exists(SANDBOX_SNIPPET):
+        print(f"  Note: {SANDBOX_SNIPPET} not found; the build will fail until it exists.")
 
     if labs:
         print(f"Looking for labs in {os.path.abspath(labs)}")
@@ -564,6 +611,15 @@ def main():
         else:
             print("  That folder has no scripts or config files (only .md).")
         v["files_link"] = yes('Add the "Lab Files & Scripts" link?', default=bool(extras) or not labs)
+        scripts = find_scripts(os.path.join(labs, lab_folder)) if labs else []
+        if args.scripts is not None:
+            v["scripts"] = args.scripts
+            print(f"Lab scripts as code boxes: {'yes' if args.scripts else 'no'} (from the command line)")
+        elif scripts:
+            print(f"  Scripts in the top of that folder: {', '.join(scripts)}")
+            v["scripts"] = yes("Show them as code boxes at the end of the page?", default=True)
+        elif not labs:
+            v["scripts"] = yes("Show the lab folder's scripts as code boxes at the end of the page?", default=False)
 
     v["snippet"] = ""
     if lab_folder:

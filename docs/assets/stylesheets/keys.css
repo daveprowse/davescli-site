@@ -1,0 +1,64 @@
+/* Keyboard keys (pymdownx.keys + extensions/key_spans.py): GNOME-style caps.
+   Flat rounded caps, JetBrains Mono, solid bottom edge, plain key names
+   (no Mac symbols in front of Ctrl/Shift/Alt/Esc...). Light + dark. */
+
+:root {
+  --pt-key-bg: #F6F5F4;
+  --pt-key-fg: #3D3846;
+  --pt-key-border: #C0BFBC;
+  --pt-key-edge: #9A9996;
+  --pt-key-sep: #77767B;
+}
+
+[data-md-color-scheme="slate"] {
+  --pt-key-bg: #3E424A;
+  --pt-key-fg: #EDEDED;
+  --pt-key-border: #5A5F69;
+  --pt-key-edge: #2A2D33;
+  --pt-key-sep: #9A9996;
+}
+
+.md-typeset kbd {
+  font-family: var(--md-code-font-family);
+  font-size: 0.78em;
+  font-weight: 500;
+  line-height: 1.5;
+  min-width: 1.9em;
+  padding: 0 0.5em;
+  text-align: center;
+  vertical-align: 0.08em;
+  color: var(--pt-key-fg);
+  background: var(--pt-key-bg);
+  border: 1px solid var(--pt-key-border);
+  border-bottom: 3px solid var(--pt-key-edge);
+  border-radius: 0.3em;
+  box-shadow: none;
+}
+
+/* the "+" between keys */
+.md-typeset .keys > span {
+  padding: 0 0.2em;
+  color: var(--pt-key-sep);
+  font-size: 0.85em;
+}
+
+/* keep a combo on one line */
+.md-typeset .keys {
+  white-space: nowrap;
+}
+
+/* drop the Mac-style glyphs the theme puts before/after key names;
+   keep arrows (← ↑) and Super (❖) */
+.md-typeset .keys :is(
+  .key-control, .key-left-control, .key-right-control,
+  .key-shift, .key-left-shift, .key-right-shift,
+  .key-alt, .key-left-alt, .key-right-alt,
+  .key-option, .key-left-option, .key-right-option,
+  .key-meta, .key-left-meta, .key-right-meta,
+  .key-escape, .key-backspace, .key-delete, .key-insert,
+  .key-home, .key-end, .key-page-up, .key-page-down,
+  .key-caps-lock, .key-print-screen, .key-clear, .key-backtab
+)::before,
+.md-typeset .keys :is(.key-enter, .key-tab)::after {
+  content: none;
+}

@@ -5,7 +5,9 @@
   {% set months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"] %}
   {% set post_date = '<p class="pt-post-date"><time datetime="' ~ page.meta.date ~ '">' ~ months[(d[1] | int) - 1] ~ " " ~ (d[2][:2] | int) ~ ", " ~ d[0] ~ "</time></p>" %}
 {% endif %}
-{% if "\u003ch1" not in page.content %}
+{% if page.meta and page.meta.no_title %}
+  {{ page.content }}
+{% elif "\u003ch1" not in page.content %}
   <h1>{{ page.title | d(config.site_name, true)}}</h1>
   {{ post_date | safe }}
   {{ page.content }}

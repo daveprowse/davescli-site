@@ -176,8 +176,8 @@ prowse.tech/vim/,https://davescli.com/Vim/vim/,301,TRUE,TRUE,FALSE,FALSE
 prowse.tech/vim,https://davescli.com/Vim/vim/,301,TRUE,TRUE,FALSE,FALSE
 prowse.tech/virtualbox/,https://davescli.com/VirtualBox/virtualbox/,301,TRUE,TRUE,FALSE,FALSE
 prowse.tech/virtualbox,https://davescli.com/VirtualBox/virtualbox/,301,TRUE,TRUE,FALSE,FALSE
-prowse.tech/voice-dictation-in-linux-with-vocalinux/,https://davescli.com/Vocalinux/voice-dictation-in-linux-with-vocalinux/,301,TRUE,TRUE,FALSE,FALSE
-prowse.tech/voice-dictation-in-linux-with-vocalinux,https://davescli.com/Vocalinux/voice-dictation-in-linux-with-vocalinux/,301,TRUE,TRUE,FALSE,FALSE
+prowse.tech/voice-dictation-in-linux-with-vocalinux/,https://davescli.com/Assistants/voice-dictation-in-linux-with-vocalinux/,301,TRUE,TRUE,FALSE,FALSE
+prowse.tech/voice-dictation-in-linux-with-vocalinux,https://davescli.com/Assistants/voice-dictation-in-linux-with-vocalinux/,301,TRUE,TRUE,FALSE,FALSE
 prowse.tech/vs-code-basics/,https://davescli.com/VS-Code/vs-code-basics/,301,TRUE,TRUE,FALSE,FALSE
 prowse.tech/vs-code-basics,https://davescli.com/VS-Code/vs-code-basics/,301,TRUE,TRUE,FALSE,FALSE
 prowse.tech/vs-code-integrated-terminal/,https://davescli.com/VS-Code/vs-code-integrated-terminal/,301,TRUE,TRUE,FALSE,FALSE
@@ -188,6 +188,8 @@ prowse.tech/working-with-rsync/,https://davescli.com/Linux-Tools/working-with-rs
 prowse.tech/working-with-rsync,https://davescli.com/Linux-Tools/working-with-rsync/,301,TRUE,TRUE,FALSE,FALSE
 prowse.tech/almost-there/,https://davescli.com/free-linux-troubleshooting-quick-reference/,301,TRUE,TRUE,FALSE,FALSE
 prowse.tech/almost-there,https://davescli.com/free-linux-troubleshooting-quick-reference/,301,TRUE,TRUE,FALSE,FALSE
+prowse.tech/prometheus-confirmation/,https://davescli.com/prometheus-cram-sheet/,301,TRUE,TRUE,FALSE,FALSE
+prowse.tech/prometheus-confirmation,https://davescli.com/prometheus-cram-sheet/,301,TRUE,TRUE,FALSE,FALSE
 prowse.tech/your-linux-troubleshooting-quick-reference/,https://davescli.com/free-linux-troubleshooting-quick-reference/,301,TRUE,TRUE,FALSE,FALSE
 prowse.tech/your-linux-troubleshooting-quick-reference,https://davescli.com/free-linux-troubleshooting-quick-reference/,301,TRUE,TRUE,FALSE,FALSE
 prowse.tech/recommendations/,https://davescli.com/,301,TRUE,TRUE,FALSE,FALSE

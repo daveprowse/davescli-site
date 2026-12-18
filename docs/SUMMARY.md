@@ -1,5 +1,6 @@
 * [Home](index.md)
 * Assistants    
+    * [Voice Dictation in Linux with Vocalinux](Assistants/voice-dictation-in-linux-with-vocalinux.md)
     * [Local Linux Assistant Stack (GTX 970)](Assistants/local-linux-assistant-stack-GTX970.md)
 * Debian
     * [Debian Sid — GNOME 49 Upgrade Failure](Debian/debian-sid-gnome-49-upgrade-failure.md)
@@ -53,8 +54,6 @@
     * [Introduction to Vim](Vim/vim.md)
 * VirtualBox
     * [How to Install VirtualBox with a NAT Network and SSH](VirtualBox/virtualbox.md)
-* Vocalinux
-    * [Voice Dictation in Linux with Vocalinux](Vocalinux/voice-dictation-in-linux-with-vocalinux.md)
 * VS Code
     * [VS Code Integrated Terminal](VS-Code/vs-code-integrated-terminal.md)
     * [VS Code - Basics... and Beyond](VS-Code/vs-code-basics.md)

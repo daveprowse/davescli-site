@@ -12,6 +12,7 @@ extra_css = [
   "assets/stylesheets/header-bg.css",  
   "assets/stylesheets/hero-terminal.css",
   "assets/stylesheets/home-sidebar.css",
+  "assets/stylesheets/keys.css",
   "assets/stylesheets/link-cards.css",
   "assets/stylesheets/protip.css",
   "assets/stylesheets/reading-mode.css",
@@ -84,8 +85,12 @@ abbr = {}
 admonition = {}
 attr_list = {}
 def_list = {}
+distro_tabs = {}
 footnotes = {}
+key_spans = {}
+lab_scripts = {}
 link_cards = {}
+abbr_glossary.glossary = "snippets/glossary.md"
 md_in_html = {}
 toc.permalink = true
 pymdownx.arithmatex.generic = true

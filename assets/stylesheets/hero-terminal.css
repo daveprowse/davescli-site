@@ -32,7 +32,7 @@
 .md-typeset .pt-terminal {
   float: right;
   width: min(50%, 410px);
-  margin: -3.4em 0 1.2em 1.4em;
+  margin: 0 0 1.2em 1.4em;
   opacity: 0.94;
   user-select: none;
 }
@@ -190,5 +190,30 @@
 @media print {
   .md-typeset .pt-terminal {
     display: none;
+  }
+}
+
+/* ---------- home hero: text left, laptop right; stacked text-then-laptop on mobile ---------- */
+.md-typeset .pt-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) min(50%, 410px);  /* laptop column has a fixed width */
+  align-items: center;
+  column-gap: 1.4em;
+  margin-bottom: 2em;   /* space under the laptop/text, before the --- line */
+}
+.md-typeset .pt-hero .pt-terminal {
+  float: none;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+}
+@media screen and (max-width: 47.9375em) {
+  .md-typeset .pt-hero {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 1em;
+  }
+  .md-typeset .pt-hero .pt-terminal {
+    max-width: 410px;
+    justify-self: center;
   }
 }

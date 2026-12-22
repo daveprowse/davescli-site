@@ -200,7 +200,7 @@ class LabScriptsExtension(Extension):
             "heading": ["Lab Scripts", "H2 heading above the scripts"],
             "linenums": [False, "Show line numbers in the code boxes"],
             "collapse": [True, "Put each code box in a collapsed box (??? details)"],
-            "box_type": ["abstract", "Admonition type of the collapsed box"],
+            "box_type": ["labscript", "Admonition type of the collapsed box"],
             "label": ["Show {name}", "Text on the collapsed box; {name} = file name"],
             "before": ["Appendix", "Move the section above the first H2 starting with this ('' = stay at marker)"],
             "rules": [True, "Put a --- line above and below the section"],

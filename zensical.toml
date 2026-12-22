@@ -13,13 +13,14 @@ extra_css = [
   "assets/stylesheets/hero-terminal.css",
   "assets/stylesheets/home-sidebar.css",
   "assets/stylesheets/keys.css",
+  "assets/stylesheets/labscript.css",
   "assets/stylesheets/link-cards.css",
   "assets/stylesheets/protip.css",
   "assets/stylesheets/reading-mode.css",
   "assets/stylesheets/reading-progress.css",
   "assets/stylesheets/sandbox.css",
   "assets/stylesheets/signup-button.css",
-  "assets/stylesheets/top-collapse.css",
+  "assets/stylesheets/toc-collapse.css",
   "assets/stylesheets/tux.css",
 ]
 

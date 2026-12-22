@@ -2,7 +2,7 @@
     in one box with the Linux Goblin on its top-right corner. Shown when the page's front matter has
     home_sidebar: true. Skips Pages/, Archive/, pages left out of the nav
     (vanity pages, signup) and any post with latest: false. -#}
-{% set ns = namespace(posts=[], flat=[]) %}
+{% set ns = namespace(posts=[], flat=[], seen=[]) %}
 {% for top in nav.items %}
   {% set ns.flat = [top] %}
   {% for child in top.children or [] %}
@@ -10,7 +10,9 @@
   {% endfor %}
   {% for p in ns.flat %}
     {% if p.url and p.meta and p.meta.date and p.meta.latest != false
-          and p.url[:6] != "Pages/" and p.url[:8] != "Archive/" %}
+          and p.url[:6] != "Pages/" and p.url[:8] != "Archive/"
+          and p.url not in ns.seen %}
+      {% set ns.seen = ns.seen + [p.url] %}
       {% set ns.posts = ns.posts + [{"title": p.title, "url": p.url, "date": p.meta.date ~ "",
                                      "description": p.meta.description, "section": top.title}] %}
     {% endif %}

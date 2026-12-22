@@ -75,6 +75,8 @@
     
       <link rel="stylesheet" href="../../assets/stylesheets/keys.css">
     
+      <link rel="stylesheet" href="../../assets/stylesheets/labscript.css">
+    
       <link rel="stylesheet" href="../../assets/stylesheets/link-cards.css">
     
       <link rel="stylesheet" href="../../assets/stylesheets/protip.css">
@@ -87,7 +89,7 @@
     
       <link rel="stylesheet" href="../../assets/stylesheets/signup-button.css">
     
-      <link rel="stylesheet" href="../../assets/stylesheets/top-collapse.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/toc-collapse.css">
     
       <link rel="stylesheet" href="../../assets/stylesheets/tux.css">
     
@@ -926,6 +928,17 @@
         
       </ul>
     </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#appendix-d-windows-11-and-hyper-v" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Appendix D — Windows 11 and Hyper-V
+      </span>
+    </span>
+  </a>
   
 </li>
       
@@ -5408,6 +5421,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#appendix-d-windows-11-and-hyper-v" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Appendix D — Windows 11 and Hyper-V
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#appendix-e-install-debian-with-the-scripts-terminal" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -5637,7 +5661,7 @@
 <p>Run the installer as an administrator and accept the defaults. The installer adds a VirtualBox group to the Start menu.</p>
 <blockquote>
 <p>Note: The VirtualBox Extension Pack is not needed for this lab and is not installed.</p>
-<p>Note: If the VM runs slowly later (a green turtle icon appears in the lower-right corner of the VM window), see <a href="#appendix-d--windows-11-and-hyper-v">Appendix D — Windows 11 and Hyper-V</a>.</p>
+<p>Note: If the VM runs slowly later (a green turtle icon appears in the lower-right corner of the VM window), see <a href="#appendix-d-windows-11-and-hyper-v">Appendix D — Windows 11 and Hyper-V</a>.</p>
 </blockquote>
 <hr />
 <h2 id="step-2-download-the-debian-13-iso">Step 2 — Download the Debian 13 ISO<a class="headerlink" href="#step-2-download-the-debian-13-iso" title="Permanent link">&para;</a></h2>
@@ -5894,7 +5918,7 @@
 <hr />
 <h2 id="lab-scripts">Lab Scripts<a class="headerlink" href="#lab-scripts" title="Permanent link">&para;</a></h2>
 <h3 id="automated-debian-desktop-install-virtualbox-on-windows">Automated Debian desktop install (VirtualBox on Windows)<a class="headerlink" href="#automated-debian-desktop-install-virtualbox-on-windows" title="Permanent link">&para;</a></h3>
-<details class="abstract">
+<details class="labscript">
 <summary>Show debian-vbox-desktop.ps1</summary>
 <div class="language-powershell highlight"><span class="filename">debian-vbox-desktop.ps1</span><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="c"># Copyright (c) 2026 Dave Prowse | MIT License</span>
 </span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="c"># Companion script for Dave's CLI Labs</span>
@@ -6171,7 +6195,7 @@
 </span></code></pre></div>
 </details>
 <h3 id="automated-debian-desktop-install-virtualbox-on-macos">Automated Debian desktop install (VirtualBox on macOS)<a class="headerlink" href="#automated-debian-desktop-install-virtualbox-on-macos" title="Permanent link">&para;</a></h3>
-<details class="abstract">
+<details class="labscript">
 <summary>Show debian-vbox-desktop.sh</summary>
 <div class="language-bash highlight"><span class="filename">debian-vbox-desktop.sh</span><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="ch">#!/bin/bash</span>
 </span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="c1"># Copyright (c) 2026 Dave Prowse | MIT License</span>
@@ -6418,7 +6442,7 @@
 </span></code></pre></div>
 </details>
 <h3 id="automated-debian-server-install-virtualbox-on-windows-no-gui">Automated Debian server install (VirtualBox on Windows, no GUI)<a class="headerlink" href="#automated-debian-server-install-virtualbox-on-windows-no-gui" title="Permanent link">&para;</a></h3>
-<details class="abstract">
+<details class="labscript">
 <summary>Show debian-vbox-server.ps1</summary>
 <div class="language-powershell highlight"><span class="filename">debian-vbox-server.ps1</span><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="c"># Copyright (c) 2026 Dave Prowse | MIT License</span>
 </span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="c"># Companion script for Dave's CLI Labs</span>
@@ -6727,7 +6751,7 @@
 </span></code></pre></div>
 </details>
 <h3 id="automated-debian-server-install-virtualbox-on-macos-no-gui">Automated Debian server install (VirtualBox on macOS, no GUI)<a class="headerlink" href="#automated-debian-server-install-virtualbox-on-macos-no-gui" title="Permanent link">&para;</a></h3>
-<details class="abstract">
+<details class="labscript">
 <summary>Show debian-vbox-server.sh</summary>
 <div class="language-bash highlight"><span class="filename">debian-vbox-server.sh</span><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="ch">#!/bin/bash</span>
 </span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a><span class="c1"># Copyright (c) 2026 Dave Prowse | MIT License</span>
@@ -7077,6 +7101,21 @@
 <ol>
 <li>Press <strong>Win + R</strong>, type <code>optionalfeatures</code>, press <strong>Enter</strong>.</li>
 <li>Select the features you cleared (<strong>Hyper-V</strong>, <strong>Virtual Machine Platform</strong>, <strong>Windows Hypervisor Platform</strong>).</li>
+<li>Click <strong>OK</strong> and restart Windows.</li>
+</ol>
+</details>
+<hr />
+<h2 id="appendix-d-windows-11-and-hyper-v">Appendix D — Windows 11 and Hyper-V<a class="headerlink" href="#appendix-d-windows-11-and-hyper-v" title="Permanent link">&para;</a></h2>
+<details class="abstract pt-appendix">
+<summary>Show Appendix D</summary>
+<p>If Hyper-V, Virtual Machine Platform, or Windows Hypervisor Platform are enabled on the host, VirtualBox may run VMs in a slower mode. A green turtle icon in the lower-right corner of a running VM window indicates this.</p>
+<blockquote>
+<p>⚠️ <strong>WARNING</strong> ⚠️ WSL2 and some Windows security features depend on these components. Only disable them if you are certain you do not need them.</p>
+</blockquote>
+<p>To disable these features:</p>
+<ol>
+<li>Press <strong>Win + R</strong>, type <code>optionalfeatures</code>, press <strong>Enter</strong>.</li>
+<li>Clear <strong>Hyper-V</strong>, <strong>Virtual Machine Platform</strong>, and <strong>Windows Hypervisor Platform</strong>.</li>
 <li>Click <strong>OK</strong> and restart Windows.</li>
 </ol>
 </details>

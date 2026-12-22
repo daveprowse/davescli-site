@@ -1,0 +1,22 @@
+
+/* Right-hand TOC: show only the main headings, and open the section being
+   read. The arrow marks headings that have more inside. */
+.md-sidebar--secondary .md-nav__item:not(:has(.md-nav__link--active)) > .md-nav {
+  display: none;
+}
+.md-sidebar--secondary .md-nav__item:has(> .md-nav) > .md-nav__link::after {
+  content: "";
+  flex-shrink: 0;
+  align-self: center;
+  width: 0.3rem;
+  height: 0.3rem;
+  margin: 0 0.15rem 0 auto;
+  border: solid currentcolor;
+  border-width: 0 1.5px 1.5px 0;
+  opacity: 0.6;
+  transform: rotate(-45deg);
+  transition: transform 125ms;
+}
+.md-sidebar--secondary .md-nav__item:has(> .md-nav):has(.md-nav__link--active) > .md-nav__link::after {
+  transform: rotate(45deg);
+}

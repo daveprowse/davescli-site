@@ -9,6 +9,9 @@ Usage (run from the repo root):
 It asks for:
   * title, short description, date (default: today)
   * nav category (an existing docs/ folder, or a new one) and file name
+  * optionally a second nav category to list the page under too, by its number
+    in the same category list (e.g. a Debian lab also shown under VirtualBox;
+    the file stays put)
   * two intro paragraphs and the lab lead-in line (Enter = TODO placeholder)
   * whether to add the sandbox box (snippets/sandbox.md) under the Lab Files box
     (default No; --sandbox / --no-sandbox skip the question)
@@ -23,9 +26,20 @@ It asks for:
     (looked up in ../daves-cli-labs when that repo is next to this one)
   * "Next up" page: search the nav by a word in its title (Enter = none)
 
+It also updates the lab file in daves-cli-labs (shown as a diff, written
+with the page): everything after "Watch the video:" becomes
+[Video title](https://youtu.be/ID), and everything after "Website:" becomes
+the page's final davescli.com address with #lab. The "Last tested:" line
+gets hidden snippet markers (<!-- --8<-- [start:tested] --> / [end:tested])
+so the page includes it live under the lab heading; a retest only needs the
+lab file edited. The snippet start line is moved down to match.
+The lab heading is "## Lab: <lab file's H1> { #lab }" (page title if there
+is no lab file).
+
 Then it writes docs/<Category>/<name>.md and adds the nav line to
 docs/SUMMARY.md in that category, newest first (by front-matter date).
 A new category gets a new nav section, placed alphabetically above Archive.
+The second nav category (if picked) gets the same line, newest first.
 
 Python standard library only.
 """
@@ -57,6 +71,13 @@ NAV_LINE_RE = re.compile(r'^(\s*)([*+-])\s+(.*?)\s*$')
 NAV_LINK_RE = re.compile(r'^\[(.*)\]\((.*)\)$')
 CARD_RE = re.compile(r'\[card\]\(\s*(\S+)(?:\s+"([^"]*)")?\s*\)')
 YT_ID_RE = re.compile(r'^[A-Za-z0-9_-]{11}$')
+FINAL_SITE = "https://davescli.com/"
+# the lab README's link lines: everything after the label is replaced
+VIDEO_LINE_RE = re.compile(r'^(.*?watch the video:[ \t]*).*$', re.I)
+SITE_LINE_RE = re.compile(r'^(.*?website:[ \t]*).*$', re.I)
+TESTED_RE = re.compile(r'^\s*>?\s*\**\s*last tested\s*:', re.I)
+TESTED_START = "--8<-- [start:tested]"
+TESTED_END = "--8<-- [end:tested]"
 
 
 # ---------------------------------------------------------------- prompts
@@ -208,35 +229,66 @@ def find_cards(root):
 
 # ---------------------------------------------------------------- nav
 
-def add_to_nav(nav_text, folder, label, link_line_body, date, date_of):
-    """Return (new_text, message). link_line_body is '[Title](Folder/file.md)'."""
+def _insert_in_section(lines, items, k, link_line_body, date, date_of):
+    """Insert the link under section items[k], newest first. Returns the 0-based line index."""
+    links = [c for c in children_of(items, k) if c["link"]]
+    insert_at = None
+    for c in links:
+        c_date = date_of(c["link"])
+        if c_date and date >= c_date:
+            insert_at = c["i"]
+            break
+    if insert_at is None:
+        last = links[-1]
+        insert_at = last["i"] + 1
+        while insert_at < len(lines):
+            m = NAV_LINE_RE.match(lines[insert_at])
+            if not m or len(m.group(1).expandtabs(4)) <= last["indent"]:
+                break
+            insert_at += 1
+    lines.insert(insert_at, links[0]["lead"] + "* " + link_line_body + "\n")
+    return insert_at
+
+
+def _nav_lines(nav_text):
     lines = nav_text.splitlines(keepends=True)
     if lines and not lines[-1].endswith("\n"):
         lines[-1] += "\n"
-    items = parse_nav(lines)
+    return lines, parse_nav(lines)
 
-    # 1) a section whose posts all live in this folder
+
+def add_to_section(nav_text, section, link_line_body, date, date_of):
+    """Also list the page under an existing nav section (by its title). Returns (new_text, message)."""
+    lines, items = _nav_lines(nav_text)
+    for k, it in enumerate(items):
+        if it["link"] is None and it["title"] == section and any(c["link"] for c in children_of(items, k)):
+            at = _insert_in_section(lines, items, k, link_line_body, date, date_of)
+            return "".join(lines), f"also listed under '{section}' (line {at + 1})"
+    return nav_text, f"section '{section}' not found, second listing skipped"
+
+
+def add_to_nav(nav_text, folder, label, link_line_body, date, date_of):
+    """Return (new_text, message). link_line_body is '[Title](Folder/file.md)'."""
+    lines, items = _nav_lines(nav_text)
+
+    # 1) the section with this folder's label, else one whose posts all live in this folder
+    #    (a section can also list pages borrowed from other folders)
+    match = None
     for k, it in enumerate(items):
         if it["link"]:
             continue
         links = [c for c in children_of(items, k) if c["link"]]
-        if links and all(posixpath.dirname(c["link"]) == folder for c in links):
-            insert_at = None
-            for c in links:
-                c_date = date_of(c["link"])
-                if c_date and date >= c_date:
-                    insert_at = c["i"]
-                    break
-            if insert_at is None:
-                last = links[-1]
-                insert_at = last["i"] + 1
-                while insert_at < len(lines):
-                    m = NAV_LINE_RE.match(lines[insert_at])
-                    if not m or len(m.group(1).expandtabs(4)) <= last["indent"]:
-                        break
-                    insert_at += 1
-            lines.insert(insert_at, links[0]["lead"] + "* " + link_line_body + "\n")
-            return "".join(lines), f"added under '{it['title']}' (line {insert_at + 1})"
+        if not links:
+            continue
+        in_folder = [c for c in links if posixpath.dirname(c["link"]) == folder]
+        if it["title"] == label and in_folder:
+            match = k
+            break
+        if match is None and len(in_folder) == len(links):
+            match = k
+    if match is not None:
+        at = _insert_in_section(lines, items, match, link_line_body, date, date_of)
+        return "".join(lines), f"added under '{items[match]['title']}' (line {at + 1})"
 
     # 2) new top-level section, alphabetical, after Home/Assistants, above Archive
     top = [it for it in items if it["indent"] == 0]
@@ -295,8 +347,12 @@ def build_page(v):
     out += [
         "---",
         "",
-        "## Hands-On Lab { #lab }",
+        f"## Lab: {v.get('lab_title') or v['title']} {{ #lab }}",
         "",
+    ]
+    if v.get("tested"):
+        out += [f'--8<-- "{v["tested"]}"', ""]
+    out += [
         v["lead_in"],
         "",
     ]
@@ -321,25 +377,82 @@ def build_page(v):
     return "\n".join(out)
 
 
-def youtube_lines(page_rel, aff):
-    """The lines to paste into the YouTube description."""
-    site = ""
+def page_address(page_rel):
+    """One line with the page's final davescli.com address, to check it."""
+    print(f"\nPage address: {FINAL_SITE}{site_path(page_rel)}#lab")
+
+
+def site_path(page_rel):
+    path = re.sub(r"(^|/)index\.md$", r"\1", page_rel)
+    return re.sub(r"\.md$", "/", path)
+
+
+def prepare_lab_file(path, video_md, site_url, start):
+    """Plan the lab file changes: fill the video + website lines, and wrap the
+    "Last tested" line in snippet section markers so the page can include it live.
+    start = the page's snippet start line (int) or None for the whole file.
+    Returns (old, new, shift, tested): shift = lines added above start,
+    tested = True when the page should include the "tested" section."""
     try:
-        with open("zensical.toml", encoding="utf-8") as f:
-            m = re.search(r'^\s*site_url\s*=\s*"([^"]+)"', f.read(), re.M)
-            site = m.group(1) if m else ""
+        with open(path, encoding="utf-8") as f:
+            old = f.read()
+    except OSError:
+        print(f"\n(Lab file: couldn't read {path}, its links were not filled in.)")
+        return None, None, 0, False
+    lines = old.splitlines(keepends=True)
+    done = {"video": False, "website": False}
+    has_markers = any(TESTED_START in ln for ln in lines)
+    tested_at = None
+    in_code = False
+    for i, line in enumerate(lines):
+        if line.lstrip().startswith(("```", "~~~")):
+            in_code = not in_code
+        if in_code:
+            continue
+        text = line.rstrip("\r\n")
+        end = line[len(text):] or "\n"
+        if tested_at is None and TESTED_RE.match(text):
+            tested_at = i
+            continue
+        for key, label_re, value in (("video", VIDEO_LINE_RE, video_md), ("website", SITE_LINE_RE, site_url)):
+            m = label_re.match(text)
+            if m and not done[key]:
+                lines[i] = m.group(1).rstrip() + " " + value + end
+                done[key] = True
+                break
+    for k, ok in done.items():
+        if not ok:
+            print(f"\n(Lab file: no {'Watch the video' if k == 'video' else 'Website'}: line found in {path}.)")
+    shift, tested = 0, False
+    if tested_at is None:
+        print(f"(Lab file: no **Last tested:** line found in {path}.)")
+    elif start is not None and start > tested_at + 1:   # line is above the part the page shows
+        tested = True
+        if not has_markers:
+            nl = lines[tested_at][len(lines[tested_at].rstrip("\r\n")):] or "\n"
+            lines[tested_at:tested_at + 1] = [f"<!-- {TESTED_START} -->{nl}", lines[tested_at],
+                                              f"<!-- {TESTED_END} -->{nl}"]
+            shift = 2
+    return old, "".join(lines), shift, tested
+
+
+def lab_h1(path):
+    """The lab file's first H1, without a leading emoji/symbol (e.g. '⚙ Installing X' -> 'Installing X')."""
+    try:
+        with open(path, encoding="utf-8") as f:
+            for line in f:
+                if line.startswith("# "):
+                    return re.sub(r"^[^\w(\[`'\"]+", "", line[2:].strip()).strip() or None
     except OSError:
         pass
-    path = re.sub(r"(^|/)index\.md$", r"\1", page_rel)
-    path = re.sub(r"\.md$", "/", path)
-    url = (site.rstrip("/") + "/" if site else "/") + path + "#lab"
-    print("\nFor the YouTube description:")
-    print(f"  Lab: {url}")
-    if aff:
-        print(f"  Course: {aff}")
-    if site and "davescli.com" not in site:
-        print(f"  (uses site_url from zensical.toml: {site}. Once the domain moves and site_url changes,")
-        print("   the same page is at https://davescli.com/" + path + "#lab)")
+    return None
+
+
+def show_lab_diff(path, old, new):
+    if old is None or new == old:
+        return
+    print(f"\n{path}:")
+    sys.stdout.writelines(difflib.unified_diff(old.splitlines(True), new.splitlines(True), "before", "after", n=0))
 
 
 SCRIPT_EXTS = (".sh", ".bash", ".zsh", ".py", ".pl", ".rb", ".ps1", ".js")
@@ -412,9 +525,11 @@ def main():
     for k, it in enumerate(nav_items):
         if it["link"] is None:
             kids = [c for c in children_of(nav_items, k) if c["link"]]
-            dirs = {posixpath.dirname(c["link"]) for c in kids}
-            if len(dirs) == 1:
-                folder_label.setdefault(dirs.pop(), it["title"])
+            dirs = [posixpath.dirname(c["link"]) for c in kids]
+            if dirs:
+                # most common folder: a section may also list pages from other folders
+                top_dir = max(set(dirs), key=dirs.count)
+                folder_label.setdefault(top_dir, it["title"])
     folders = sorted(
         (d for d in os.listdir(docs) if os.path.isdir(os.path.join(docs, d)) and d not in SKIP_FOLDERS),
         key=str.lower,
@@ -442,6 +557,24 @@ def main():
     if not name.endswith(".md"):
         name += ".md"
     page_rel = f"{folder}/{name}"
+
+    # -- optional second nav category (same file, listed twice in SUMMARY.md)
+    # Same list and numbers as the category menu above; the first pick can't be chosen again.
+    v["also"] = None
+    if yes("Also list it under another nav category?", default=False):
+        while True:
+            val = ask("Category number, same list as above (Enter = none)", default="")
+            if not val:
+                break
+            if not (val.isdigit() and 1 <= int(val) <= len(folders)):
+                print(f"  pick a number from 1 to {len(folders)}")
+                continue
+            if folders[int(val) - 1] == folder:
+                print("  that's the page's own category; pick another one")
+                continue
+            other = folders[int(val) - 1]
+            v["also"] = folder_label.get(other, other.replace("-", " "))
+            break
 
     # -- intro
     print("\nIntro text (a blank paragraph 1 leaves a TODO line to fill in later).")
@@ -610,7 +743,7 @@ def main():
             print(f"  Scripts/files in that folder: {shown}")
         else:
             print("  That folder has no scripts or config files (only .md).")
-        v["files_link"] = yes('Add the "Lab Files & Scripts" link?', default=bool(extras) or not labs)
+        v["files_link"] = yes('Add the "Lab Files & Scripts" link to GitHub?', default=False)
         scripts = find_scripts(os.path.join(labs, lab_folder)) if labs else []
         if args.scripts is not None:
             v["scripts"] = args.scripts
@@ -692,6 +825,21 @@ def main():
             break
 
     # -- build
+    # -- lab file: heading title, video + website links, live "Last tested" line
+    lab_file_path, lab_old, lab_new = None, None, None
+    if labs and v["snippet"]:
+        snip_file, _, snip_start = v["snippet"].partition(":")
+        lab_file_path = os.path.join(labs, snip_file)
+        v["lab_title"] = lab_h1(lab_file_path)
+        video_md = f"[{v['video_title']}](https://youtu.be/{v['yt']})"
+        final_url = FINAL_SITE + site_path(page_rel) + "#lab"
+        start = int(snip_start) if snip_start.isdigit() else None
+        lab_old, lab_new, shift, tested = prepare_lab_file(lab_file_path, video_md, final_url, start)
+        if shift:
+            v["snippet"] = f"{snip_file}:{start + shift}"
+        if tested:
+            v["tested"] = f"{snip_file}:tested"
+
     page = build_page(v)
     link_body = f"[{v['title']}]({page_rel})"
 
@@ -699,6 +847,9 @@ def main():
         return front_matter_date(os.path.join(docs, link))
 
     new_nav, nav_msg = add_to_nav(nav_text, folder, label, link_body, v["date"], date_of)
+    if v["also"]:
+        new_nav, also_msg = add_to_section(new_nav, v["also"], link_body, v["date"], date_of)
+        nav_msg += f"; {also_msg}"
 
     print("\n" + "=" * 70)
     print(f"docs/{page_rel}")
@@ -707,9 +858,11 @@ def main():
     print("=" * 70)
     print(f"docs/{NAV}: {nav_msg}")
     print(f"  * {link_body}")
+    if lab_file_path:
+        show_lab_diff(lab_file_path, lab_old, lab_new)
 
     if args.dry_run:
-        youtube_lines(page_rel, v["aff"])
+        page_address(page_rel)
         print("\nDry run: nothing was written.")
         return
     if not yes("\nWrite these files?"):
@@ -722,7 +875,11 @@ def main():
     with open(nav_path, "w", encoding="utf-8") as f:
         f.write(new_nav)
     print(f"\nWrote docs/{page_rel} and updated docs/{NAV}.")
-    youtube_lines(page_rel, v["aff"])
+    if lab_old is not None and lab_new != lab_old:
+        with open(lab_file_path, "w", encoding="utf-8", newline="") as f:
+            f.write(lab_new)
+        print(f"Updated {lab_file_path}. Push daves-cli-labs too.")
+    page_address(page_rel)
     if v["aff"] and v["canon"] not in cards:
         print("New card: its preview is fetched on the next build (delete .cache if it doesn't show).")
     if any(s.startswith("TODO") for s in (v["intro1"],)):

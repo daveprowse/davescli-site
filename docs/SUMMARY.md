@@ -3,6 +3,7 @@
     * [Voice Dictation in Linux with Vocalinux](Assistants/voice-dictation-in-linux-with-vocalinux.md)
     * [Local Linux Assistant Stack (GTX 970)](Assistants/local-linux-assistant-stack-GTX970.md)
 * Debian
+    * [Installing Debian into VirtualBox](Debian/installing-debian-into-virtualbox.md)
     * [Debian Sid — GNOME 49 Upgrade Failure](Debian/debian-sid-gnome-49-upgrade-failure.md)
     * [Debian 12 Server Installation to an HP Proliant](Debian/debian-12-server-installation-to-an-hp-proliant.md)
     * [Changing the Resolution and Font Type in Debian Server](Debian/changing-the-resolution-and-font-type-in-debian-server.md)
@@ -53,6 +54,7 @@
 * Vim
     * [Introduction to Vim](Vim/vim.md)
 * VirtualBox
+    * [Installing Debian into VirtualBox](Debian/installing-debian-into-virtualbox.md)
     * [How to Install VirtualBox with a NAT Network and SSH](VirtualBox/virtualbox.md)
 * VS Code
     * [VS Code Integrated Terminal](VS-Code/vs-code-integrated-terminal.md)

@@ -2,5 +2,5 @@
 .venv/
 site/
 .cache/
-extensions/__pychache__
+__pycache__/
 .git-push.sh

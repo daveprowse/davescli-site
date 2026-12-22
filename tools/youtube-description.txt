@@ -1,0 +1,15 @@
+Follow along with the lab: {{lab_url}}
+My video courses: {{course_url}}
+
+{{summary}}
+
+The lab page has every step written out{{extra}}.
+
+Used in this video: {{versions}}.
+
+CHAPTERS
+{{chapters}}
+
+Note: The video course link is an affiliate link. I may earn a commission if you sign up through it, at no extra cost to you.
+
+{{hashtags}}

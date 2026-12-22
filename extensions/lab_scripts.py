@@ -24,6 +24,11 @@ Only some scripts? List them after a | in the order you want:
 
     <!-- lab-scripts: proxmox/proxmox-prometheus-k8s-terraform | deploy.sh z-destroy.sh -->
 
+Where it goes: at the marker, unless the page has appendices ("## Appendix
+..." H2s, e.g. from the lab doc) above it. Then the scripts move up to just
+before the first appendix, so the page reads steps -> scripts -> appendices.
+A --- line goes above and below the section (no doubles).
+
 On a site without this extension the marker is just an HTML comment and
 shows nothing. Pages without the marker are never touched.
 
@@ -34,6 +39,8 @@ Options (zensical.toml, under [project.markdown_extensions]):
     lab_scripts.collapse = true        # each code box starts collapsed
     lab_scripts.label = "Show {name}"  # text on the collapsed box
     lab_scripts.box_type = "abstract"  # admonition type (sandbox, protip, note...)
+    lab_scripts.before = "Appendix"    # move above the first H2 starting with this ("" = stay at marker)
+    lab_scripts.rules = true           # --- above and below the section
 """
 
 import os
@@ -47,6 +54,9 @@ MARKER_RE = re.compile(r"^ {0,3}<!--\s*lab-scripts:\s*([^|>]+?)\s*(?:\|\s*([^>]*
 TITLE_RE = re.compile(r"^\s*(?:#|//|--|;|REM)\s*title:\s*(.+?)\s*$", re.I)
 SHEBANG_LANG = (("python", "python"), ("bash", "bash"), ("zsh", "bash"), ("sh", "bash"),
                 ("perl", "perl"), ("ruby", "ruby"), ("pwsh", "powershell"), ("node", "javascript"))
+FENCE_RE = re.compile(r"^ {0,3}(`{3,}|~{3,})")
+H2_RE = re.compile(r"^ {0,3}##\s+(.*?)\s*#*\s*$")
+HRULE_RE = re.compile(r"^ {0,3}([-*_])( *\1){2,} *$")
 EXT_LANG = {
     ".sh": "bash", ".bash": "bash", ".zsh": "bash", ".py": "python", ".pl": "perl",
     ".rb": "ruby", ".ps1": "powershell", ".js": "javascript",
@@ -77,6 +87,8 @@ class LabScriptsPreprocessor(Preprocessor):
         self.collapse = config["collapse"]
         self.box_type = config["box_type"]
         self.label = config["label"]
+        self.before = config["before"]
+        self.rules = config["rules"]
 
     def _scripts(self, folder, only):
         if only:
@@ -120,9 +132,39 @@ class LabScriptsPreprocessor(Preprocessor):
             code = [f'??? {self.box_type} "{label}"', ""] + ["    " + c if c else "" for c in code]
         return ["", f"### {title}", "", *code, ""]
 
+    def _first_appendix(self, lines, stop):
+        """Index of the first '## <before>...' H2 above line `stop` (outside code), or None."""
+        if not self.before:
+            return None
+        fence = None
+        for i, line in enumerate(lines[:stop]):
+            m = FENCE_RE.match(line)
+            if fence:
+                if m and m.group(1)[0] == fence[0] and len(m.group(1)) >= len(fence):
+                    fence = None
+                continue
+            if m:
+                fence = m.group(1)
+                continue
+            h = H2_RE.match(line)
+            if h and h.group(1).lower().startswith(self.before.lower()):
+                return i
+        return None
+
+    def _insert(self, out, pos, rest, block):
+        """Put block at out[pos], adding --- above/below unless one is already there."""
+        if self.rules:
+            above = [l for l in out[:pos] if l.strip()]
+            below = [l for l in (out[pos:] + rest) if l.strip()]
+            if not (above and HRULE_RE.match(above[-1])):
+                block = ["", "---"] + block
+            if not (below and HRULE_RE.match(below[0])):
+                block = block + ["", "---", ""]
+        out[pos:pos] = block
+
     def run(self, lines):
         out = []
-        for line in lines:
+        for idx, line in enumerate(lines):
             m = MARKER_RE.match(line)
             if not m:
                 out.append(line)
@@ -137,9 +179,17 @@ class LabScriptsPreprocessor(Preprocessor):
             if not scripts:
                 _log(f"no scripts found in {folder}")
                 continue
-            out += ["", f"## {self.heading}", ""]
+            block = ["", f"## {self.heading}", ""]
             for name, lang, text in scripts:
-                out += self._block(name, lang, text)
+                block += self._block(name, lang, text)
+            pos = self._first_appendix(out, len(out))
+            if pos is None:
+                self._insert(out, len(out), lines[idx + 1:], block)
+            else:
+                # Above the appendix and any --- / blank lines just before it
+                while pos > 0 and (not out[pos - 1].strip() or HRULE_RE.match(out[pos - 1])):
+                    pos -= 1
+                self._insert(out, pos, [], block)
         return out
 
 
@@ -152,6 +202,8 @@ class LabScriptsExtension(Extension):
             "collapse": [True, "Put each code box in a collapsed box (??? details)"],
             "box_type": ["abstract", "Admonition type of the collapsed box"],
             "label": ["Show {name}", "Text on the collapsed box; {name} = file name"],
+            "before": ["Appendix", "Move the section above the first H2 starting with this ('' = stay at marker)"],
+            "rules": [True, "Put a --- line above and below the section"],
         }
         super().__init__(**kwargs)
 

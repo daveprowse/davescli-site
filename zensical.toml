@@ -1,5 +1,5 @@
 [project]
-site_url = "https://daveprowse.github.io/davescli-site/"
+site_url = "https://davescli.com/"
 site_name = "DAVE'S CLI"
 site_description = "Hands-on Labs at the Command Line!"
 repo_url = "https://github.com/daveprowse/daves-cli-labs"

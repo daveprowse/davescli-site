@@ -1,7 +1,6 @@
 * [Home](index.md)
 * Assistants    
     * [Voice Dictation in Linux with Vocalinux](Assistants/voice-dictation-in-linux-with-vocalinux.md)
-    * [Local Linux Assistant Stack (GTX 970)](Assistants/local-linux-assistant-stack-GTX970.md)
 * Debian
     * [Installing Debian into VirtualBox](Debian/installing-debian-into-virtualbox.md)
     * [Debian Sid — GNOME 49 Upgrade Failure](Debian/debian-sid-gnome-49-upgrade-failure.md)

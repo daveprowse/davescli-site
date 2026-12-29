@@ -1,0 +1,104 @@
+/* "davescli.com is now Dave's CLI" slide-in
+   (built by rebrand-note.js) */
+.pt-rebrand {
+  display: grid;
+  grid-template-rows: 0fr;       /* opens to 1fr, which moves the nav down */
+  visibility: hidden;
+  transition: grid-template-rows 400ms ease, visibility 0s 400ms;
+}
+
+.pt-rebrand.is-open {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition: grid-template-rows 600ms ease;
+}
+
+.pt-rebrand__clip {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.pt-rebrand__box {
+  position: relative;
+  padding: 0.5rem 1.5rem 0.5rem 0.6rem;
+  color: var(--md-default-fg-color);
+  background: var(--md-default-bg-color);
+  border: 1px solid var(--brand-orange);
+  border-left-width: 4px;
+  border-radius: 0.3rem;
+  transform: translateX(-110%);
+  transition: transform 400ms ease;   /* sliding out */
+}
+
+/* In the left nav: line up with the category names */
+.md-sidebar .pt-rebrand__box {
+  margin: 0 1rem 0.8rem 0.6rem;   /* right side clears the orange toggle */
+}
+
+/* Shorten the nav's scroll area by the height of the note */
+.pt-rebrand.is-open ~ .md-sidebar__scrollwrap {
+  max-height: calc(100vh - 11rem - var(--pt-banner-offset, 0px));
+}
+
+/* Phones, tablets, collapsed nav, full-screen reading: bottom left corner,
+   just above the support bar */
+.pt-rebrand--corner {
+  position: fixed;
+  bottom: calc(var(--pt-meta-height, 2.35rem) + 0.6rem);
+  left: 0;
+  z-index: 4;
+}
+
+.pt-rebrand--corner .pt-rebrand__box {
+  margin: 0 0.6rem;
+}
+
+.pt-rebrand.is-open .pt-rebrand__box {
+  transform: none;
+  transition: transform 1500ms ease-out;   /* sliding in: raise to slow it down */
+}
+
+.pt-rebrand__title,
+.pt-rebrand__text {
+  display: block;
+  font-size: 0.7rem;
+  line-height: 1.35;
+}
+
+.pt-rebrand__text {
+  margin-top: 0.15rem;
+  font-size: 0.65rem;
+}
+
+.pt-rebrand__close {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 1.4rem;
+  height: 1.4rem;
+  padding: 0;
+  font-size: 0.9rem;
+  line-height: 1;
+  color: var(--md-default-fg-color--light);
+  cursor: pointer;
+}
+
+.pt-rebrand__close:hover,
+.pt-rebrand__close:focus-visible {
+  color: var(--brand-orange);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pt-rebrand,
+  .pt-rebrand.is-open,
+  .pt-rebrand__box,
+  .pt-rebrand.is-open .pt-rebrand__box {
+    transition: none;
+  }
+}
+
+@media print {
+  .pt-rebrand {
+    display: none;
+  }
+}

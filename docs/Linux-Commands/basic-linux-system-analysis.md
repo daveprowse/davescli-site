@@ -230,7 +230,7 @@ If you want to do this on an Arch-based system then switch out the following com
 
 !!! warning ""
 
-    💻 Scripts can be found at [this repository](https://github.com/daveprowse/daves-linux-labs/tree/main/linux-commands/20-linux-analysis-commands){target="_blank"} on GitHub.
+    💻 Scripts can be found at [this repository](https://github.com/daveprowse/daves-cli-labs/tree/main/linux-commands/20-linux-analysis-commands){target="_blank"} on GitHub.
 
 ## Bash script (for CentOS)
 

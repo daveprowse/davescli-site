@@ -20,7 +20,7 @@ Hello! I hope this newsletter finds you well!
 
 !!! note ""
 
-    📬 Spread the word! If you know anyone who might be interested in receiving this newsletter, they can sign up at [https://prowse.tech](https://prowse.tech/).
+    📬 Spread the word! If you know anyone who might be interested in receiving this newsletter, they can sign up at [https://davescli.com](https://davescli.com/).
 
 ---
 

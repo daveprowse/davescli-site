@@ -14,7 +14,7 @@ Here we go:
 
 I just wrote up a free ***Terraform Cram Sheet*** for you all. Sign up for free to get it:
 
-[https://prowse.tech/terraform-cramsheet/](../../terraform-cramsheet.md)
+[https://davescli.com/terraform-cramsheet/](../../terraform-cramsheet.md)
 
 !!! success ""
 
@@ -36,7 +36,7 @@ The ***Prometheus Certified Associate (PCA)*** video course just dropped! Check 
 > **[Prometheus Certified Associate (PCA) - Pearson Cert Prep (Video)](https://learning.oreilly.com/course/prometheus-certified-associate/9780135556139/)**  
 > 12+ Hours of Video Instruction Become certified in Prometheus while learning how to monitor Linux and Kubernetes effectively. Prometheus is an open source monitoring and alerting... - Selection from Prometheus Certified Associate (PCA) - Pearson Cert Prep (Video) [Video]
 
-### prowse.tech update
+### davescli.com update
 
 Also, just updated my website, new theme, bit of a new look, and some speed increases (I hope...) Enjoy!
 
@@ -48,7 +48,7 @@ Some more random thoughts about AI...
 
 !!! info ""
 
-    💡 **For part 1, see the** [**May, 2026 newsletter**](https://prowse.tech/newsletter/may-2026-updates/)**.**
+    💡 **For part 1, see the** [**May, 2026 newsletter**](https://davescli.com/newsletter/may-2026-updates/)**.**
 
 Continuing on with this subject, I've been thinking a lot about "artificial intelligence", as I am sure many of you have as well. Recently, an episode of Star Trek was playing: *The Ultimate Computer*. It's amazing how many parallels there are to AI today from a more than 50 year-old show (plus a great performance by William Marshall). Worth a watch if you have the time. A technology cautionary tale for sure.
 

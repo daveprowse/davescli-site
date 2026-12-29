@@ -19,7 +19,7 @@ Here's what I have for you this month:
 
 !!! abstract ""
 
-    📭 Spread the word! If you know anyone who might be interested in receiving this newsletter, they can sign up at [https://prowse.tech](https://prowse.tech/).
+    📭 Spread the word! If you know anyone who might be interested in receiving this newsletter, they can sign up at [https://davescli.com](https://davescli.com/).
 
 ---
 
@@ -125,7 +125,7 @@ Once you know what your path is, and you love that path, then you become boundle
     And if you do love tech, go for it! Learn it all.   
     Good luck in all your technical endeavors!
 
-Plenty more on my website: [https://prowse.tech](https://prowse.tech/)
+Plenty more on my website: [https://davescli.com](https://davescli.com/)
 
 And check out my [Discord](https://discord.com/invite/mggw8VGzUp) server too!
 

@@ -30,7 +30,7 @@ git clone https://github.com/daveprowse/davescli-site.git
 cd davescli-site
 ```
 
-> Note: The lab pages pull content from a separate local repo: `daves-linux-labs` through snippet includes, and the config looks for it at `../daves-linux-labs`. Remove the snippet includes on your system!
+> Note: The lab pages pull content from a separate local repo: `daves-cli-labs` through snippet includes, and the config looks for it at `../daves-cli-labs`. Remove the snippet includes on your system!
 
 ### 3. Create a virtual environment and install the Python packages
 

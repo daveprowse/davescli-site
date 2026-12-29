@@ -79,7 +79,7 @@ In this post, instead of focusing on jealous employees, shark-like co-workers, a
 - **Take the high road**. Be honorable in your actions. This will build your integrity and your character. The right people will remember your actions, but more importantly, *you* will know that you did the right thing, regardless of the outcome. Also, to me, a job/task is only worth it if your mental well-being remains intact. (That's why I never traded on the stock market floor in the 90s. Well... that and a dozen other reasons!)
 - **LEARN**! Keep learning, reading, and absorbing information. That's how you stay ahead in the technology world. The most successful people I know are the well-read people. They just happen to be the same people who excel at keeping adversity at bay.
 - **Remember to be grateful**. Remember who you are and what you have accomplished so far. It helps to put things in perspective. Be grateful for what you have and for the people that helped get you there.
-- **Take care of yourself**. Be positive, exercise, eat well, meditate, breathing exercises, visualize success, stay in the moment, all that good stuff. I talk about these concepts more in my *Exam-Taking Techniques* (O'Reilly [Video Course](https://www.oreilly.com/videos/it-certification-success/9780135490440/), or posts here at [prowse.tech](../../exam-taking-techniques.md).)
+- **Take care of yourself**. Be positive, exercise, eat well, meditate, breathing exercises, visualize success, stay in the moment, all that good stuff. I talk about these concepts more in my *Exam-Taking Techniques* (O'Reilly [Video Course](https://www.oreilly.com/videos/it-certification-success/9780135490440/), or posts here at [davescli.com](../../exam-taking-techniques.md).)
 - **Have a routine**. Many adversarial issues are ongoing. They might last for several days, even several months. Prepare yourself with a morning routine built to empower yourself and stick to it! (For me, listening to certain types of powerful music can really transform the outlook on life.)
 - **Don't take no for an answer**. This is key. Adversity can be the catalyst for negative emotions, and can eat away at your perseverance. Don't let the computer screen get you down.   
   Every day, confirm the mantra: "I will hang in there!"   
@@ -95,7 +95,7 @@ In this post, instead of focusing on jealous employees, shark-like co-workers, a
 ### More
 
 - We just passed 500 members on my website! Wow! As an open source, free publication that I don't put too much effort into, I was mildly surprised when this happened. Perhaps the website has actual *value*, and just perhaps I should put more time into it?  
-  Check out the latest content at <https://prowse.tech/>.
+  Check out the latest content at <https://davescli.com/>.
 - Just made a new Linux playlist on O'Reilly, check it out [here](https://learning.oreilly.com/playlists/3f773e2a-4c81-4f12-bd6b-9f59059a3788). Good stuff from my friend Sander and yours truly!
 
 !!! abstract ""

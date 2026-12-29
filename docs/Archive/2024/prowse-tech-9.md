@@ -19,7 +19,7 @@ Hello Prowse Tech Members! I hope this newsletter finds you well!
 
 !!! note ""
 
-    📬 Spread the word! If you know anyone who might be interested in receiving this newsletter, they can sign up at [https://prowse.tech](https://prowse.tech/).  
+    📬 Spread the word! If you know anyone who might be interested in receiving this newsletter, they can sign up at [https://davescli.com](https://davescli.com/).  
     We just surpassed 350 members on this website (and 600 on my Discord server).   
     Imagine that! My thanks to everyone who has joined. You are all the best!
 
@@ -54,7 +54,7 @@ We had a great time at the last one in January. Fun and learning, plus lots of l
 I just recorded a new, deep-dive KVM installation video on an actual Debian 12 system. You can find the video [here on YouTube](https://youtu.be/GgAQw08zJzs). The companion lab document can be found [here](https://github.com/daveprowse/virtualization/blob/main/kvm/kvm-install-debian-12/kvm-install-debian-12.md).
 
 > **[Deep Dive - KVM Installation to Debian 12](https://www.youtube.com/watch?v=GgAQw08zJzs&t=157s)**  
-> 💻 *Join me at one of my Live Streams!* 💻 https://prowse.tech/live-training/ ---For the lab document, see this link: https://github.com/daveprowse/virtualiz…
+> 💻 *Join me at one of my Live Streams!* 💻 https://davescli.com/live-training/ ---For the lab document, see this link: https://github.com/daveprowse/virtualiz…
 
 ---
 

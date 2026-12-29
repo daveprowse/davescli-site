@@ -97,7 +97,7 @@ It supports whisper.cpp's `/inference` endpoint and OpenAI-compatible `/v1/audio
 - whisper.cpp: <https://github.com/ggml-org/whisper.cpp>
 - ydotool: <https://github.com/ReimuNotMoe/ydotool>
 - Discord: <https://discord.com/invite/mggw8VGzUp>
-- YouTube: <https://youtube.com/@prowsetech>
+- YouTube: <https://youtube.com/@davescli>
 
 Thanks to the Vocalinux, ydotool and whisper.cpp projects, and to Georgi Gerganov, who created whisper.cpp. Open source software at its best.
 

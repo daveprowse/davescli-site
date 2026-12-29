@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the Cloudflare Bulk Redirect list that sends old prowse.tech (Ghost)
+"""Build the Cloudflare Bulk Redirect list that sends old davescli.com (Ghost)
 URLs to their new pages on davescli.com.
 
 Run from the repo root after moving or deleting pages:
@@ -15,7 +15,7 @@ import sys
 from pathlib import Path
 
 NEW = "https://davescli.com"
-OLD = "prowse.tech"
+OLD = "davescli.com"
 # Extra hosts that just forward path-for-path (defensive domains).
 FORWARD_HOSTS = ["davescli.net", "davescli.org", "daves-cli.com", "davecli.com"]
 

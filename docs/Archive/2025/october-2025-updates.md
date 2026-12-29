@@ -75,7 +75,7 @@ I've been working on the CompTIA A+ Resources page. Adding things periodically. 
 
 ### More
 
-*I'm trying to break the 30K subscriber barrier on YouTube. Please help and subscribe here:* <https://www.youtube.com/@prowsetech> THANK YOU!
+*I'm trying to break the 30K subscriber barrier on YouTube. Please help and subscribe here:* <https://www.youtube.com/@davescli> THANK YOU!
 
 !!! abstract ""
 

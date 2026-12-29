@@ -34,7 +34,7 @@ Here's an in-depth video showing how to install KVM on a Debian 12 Linux system.
 
 !!! note ""
 
-    📋 Click [here](https://github.com/daveprowse/daves-linux-labs/blob/main/kvm/kvm-install-debian-12/kvm-install-debian-12.md){target="_blank"}  for the companion lab document.
+    📋 Click [here](https://github.com/daveprowse/daves-cli-labs/blob/main/kvm/kvm-install-debian-12/kvm-install-debian-12.md){target="_blank"}  for the companion lab document.
 
 ---
 <br>

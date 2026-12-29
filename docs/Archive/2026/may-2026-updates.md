@@ -8,7 +8,7 @@ date: 2026-05-29
 Greetings my friends! It's that time again! Monthly updates, this time in the merry merry month of May!
 
 I just wrote up an ***A+ Core 1 Cram Sheet*** for you all. Sign up for free to get it:   
-[https://prowse.tech/aplus-cramsheet/](../../aplus-cramsheet.md)
+[https://davescli.com/aplus-cramsheet/](../../aplus-cramsheet.md)
 
 One live stream coming up in June:
 

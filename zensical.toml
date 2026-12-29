@@ -4,7 +4,7 @@ site_name = "DAVE'S CLI"
 site_description = "Hands-on Labs at the Command Line!"
 repo_url = "https://github.com/daveprowse/daves-cli-labs"
 repo_name = "daveprowse/daves-cli-labs"
-copyright = 'If you like my work, support me on <a href="https://oreillymedia.pxf.io/oreilly-search" target="_blank" rel="noopener">O&#39;Reilly</a> and <a href="https://www.youtube.com/@prowsetech" target="_blank" rel="noopener">YouTube</a>!'
+copyright = 'If you like my work, support me on <a href="https://oreillymedia.pxf.io/oreilly-search" target="_blank" rel="noopener">O&#39;Reilly</a> and <a href="https://www.youtube.com/@davescli" target="_blank" rel="noopener">YouTube</a>!'
 
 extra_css = [
   "assets/stylesheets/challenge.css",
@@ -18,6 +18,7 @@ extra_css = [
   "assets/stylesheets/protip.css",
   "assets/stylesheets/reading-mode.css",
   "assets/stylesheets/reading-progress.css",
+  "assets/stylesheets/rebrand-note.css",
   "assets/stylesheets/sandbox.css",
   "assets/stylesheets/signup-button.css",
   "assets/stylesheets/toc-collapse.css",
@@ -33,6 +34,7 @@ extra_javascript = [
   "assets/javascripts/pip-code-fit.js",
   "assets/javascripts/reading-mode.js",
   "assets/javascripts/reading-progress.js",
+  "assets/javascripts/rebrand-note.js",
   "assets/javascripts/tux.js",
 ]
 

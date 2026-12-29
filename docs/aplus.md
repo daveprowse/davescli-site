@@ -6,7 +6,7 @@ description: "From the author of the best-selling Complete A+ Video Course and A
 # CompTIA A+ Resources
 
 Welcome to my CompTIA A+ Resources page. Here you will find articles, videos, links, and suggestions to help you on your CompTIA A+ journey.   
-Join my [Discord](https://discord.com/invite/mggw8VGzUp) server or email me (support@prowse.tech) if you would like to communicate with me!
+Join my [Discord](https://discord.com/invite/mggw8VGzUp) server or email me (support@davescli.com) if you would like to communicate with me!
 
 !!! warning ""
 
@@ -32,7 +32,7 @@ Click [**here**](https://www.youtube.com/playlist?list=PLO2DDwYR8wZDjx2u43SJnAlB
 !!! success ""
 
     📄 **Free CompTIA A+ Core 1 Cram Sheet (14 pages) — grab yours here:**  
-    👉 [https://prowse.tech/aplus-cramsheet](aplus-cramsheet.md)
+    👉 [https://davescli.com/aplus-cramsheet](aplus-cramsheet.md)
 
 ---
 

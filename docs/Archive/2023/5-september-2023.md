@@ -15,7 +15,7 @@ date: 2023-09-21
 
 !!! note ""
 
-    📬 Spread the word! If you know anyone who might be interested in receiving this newsletter, they can sign up at [https://prowse.tech](https://prowse.tech/).
+    📬 Spread the word! If you know anyone who might be interested in receiving this newsletter, they can sign up at [https://davescli.com](https://davescli.com/).
 
 ---
 
@@ -37,7 +37,7 @@ I'll be running the popular live streams: [*Linux Networking & Security Fundamen
 
 !!! abstract ""
 
-    😁 ****We just surpassed 300 subscribers on prowse.tech.**** That's amazing! I just started this website in January of 2023 and didn't expect many (if **any**) people to sign up. Thank you to all members! The Discord channel surpassed 400 members and my YouTube channel is at 19K subscribers. Still small (good), but growing (also good). 👍🏼
+    😁 ****We just surpassed 300 subscribers on davescli.com.**** That's amazing! I just started this website in January of 2023 and didn't expect many (if **any**) people to sign up. Thank you to all members! The Discord channel surpassed 400 members and my YouTube channel is at 19K subscribers. Still small (good), but growing (also good). 👍🏼
 
 ---
 

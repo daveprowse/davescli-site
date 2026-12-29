@@ -177,7 +177,7 @@ Some of the tools I am testing with include: Ollama, Phi-4 Mini and Qwen2.5 mode
 
 !!! warning ""
 
-    📻 Stay tuned. I'll be posting more about this in the coming months in separate posts here at prowse.tech.
+    📻 Stay tuned. I'll be posting more about this in the coming months in separate posts here at davescli.com.
 
 ### Claude is down way too often (rant)
 

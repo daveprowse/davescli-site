@@ -17,7 +17,7 @@ Here's what's in store:
 
 !!! info ""
 
-    📭 Spread the word! If you know anyone who might be interested in receiving this newsletter, they can sign up at [https://prowse.tech](https://prowse.tech/).
+    📭 Spread the word! If you know anyone who might be interested in receiving this newsletter, they can sign up at [https://davescli.com](https://davescli.com/).
 
 !!! note ""
 

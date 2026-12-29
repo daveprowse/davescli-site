@@ -25,7 +25,7 @@ Also, Proxmox, Univention, MX Linux, Sparky Linux, and many others have new rele
 
 !!! abstract ""
 
-    📭 Spread the word! If you know anyone who might be interested in receiving this newsletter, they can sign up at [https://prowse.tech](https://prowse.tech/).
+    📭 Spread the word! If you know anyone who might be interested in receiving this newsletter, they can sign up at [https://davescli.com](https://davescli.com/).
 
 ---
 
@@ -112,7 +112,7 @@ Moreover, some of the sysadmins, devops, and engineers that I work with in the f
 
 ## Thanks for Reading!
 
-[https://prowse.tech](https://prowse.tech/)
+[https://davescli.com](https://davescli.com/)
 
 [Discord](https://discord.com/invite/mggw8VGzUp)
 

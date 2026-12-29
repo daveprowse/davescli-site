@@ -37,7 +37,7 @@ I really love doing these live streams. There's a strong feeling of camaraderie 
 
 !!! note ""
 
-    📭 Spread the word! If you know anyone who might be interested in receiving this newsletter, they can sign up at [https://prowse.tech](https://prowse.tech/).
+    📭 Spread the word! If you know anyone who might be interested in receiving this newsletter, they can sign up at [https://davescli.com](https://davescli.com/).
 
 ---
 
@@ -93,7 +93,7 @@ To be honest, I like to think *inside* the box. For example, virtualization syst
 
 Shameless plugs aside, I hope this month's words have been illuminating, or at least mildly amusing!
 
-##### *Dave Prowse* [https://prowse.tech](https://prowse.tech/)   [Discord](https://discord.com/invite/mggw8VGzUp)
+##### *Dave Prowse* [https://davescli.com](https://davescli.com/)   [Discord](https://discord.com/invite/mggw8VGzUp)
 
 ---
 

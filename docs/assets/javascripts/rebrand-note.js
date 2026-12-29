@@ -6,7 +6,7 @@
 // Each browser sees it on one page only: it goes away when the visitor opens
 // another page, or right away with the X.
 (function () {
-  const TITLE = "davescli.com is now Dave's\u00a0CLI"; // \u00a0 keeps "Dave's CLI" on one line
+  const TITLE = "Prowse Tech is now Dave's\u00a0CLI"; // \u00a0 keeps "Dave's CLI" on one line
   const TEXT = "More labs, less blog!";
   const LAST_DAY = "2027-03-31"; // not shown after this day
   const DELAY = 3000; // milliseconds before it slides in

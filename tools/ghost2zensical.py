@@ -46,7 +46,7 @@ from pathlib import Path
 from bs4 import BeautifulSoup, Comment, NavigableString
 from markdownify import MarkdownConverter
 
-GHOST_URL = "https://davescli.com"
+GHOST_URL = "https://prowse.tech"
 
 # nav- tag suffix -> (display name in nav, folder name on disk)
 # Anything not listed here gets a Title-cased name automatically.
@@ -101,7 +101,7 @@ class Assets:
         self.failed = []
 
     def fetch(self, url):
-        """Download a davescli.com/content/... URL. Returns path relative to docs/, or None."""
+        """Download a prowse.tech/content/... URL. Returns path relative to docs/, or None."""
         u = urllib.parse.urlparse(url)
         if not self.enabled or "/content/" not in u.path:
             return None
@@ -195,7 +195,7 @@ class PostConverter:
             return url
         url = url.replace("__GHOST_URL__", GHOST_URL)
         u = urllib.parse.urlparse(url)
-        if u.netloc in ("davescli.com", "www.davescli.com"):
+        if u.netloc in ("prowse.tech", "www.prowse.tech"):
             if "/content/" in u.path:
                 if "/content/images/" in u.path and not self.keep_images:
                     return url

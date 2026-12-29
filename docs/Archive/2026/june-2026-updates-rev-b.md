@@ -48,7 +48,7 @@ Some more random thoughts about AI...
 
 !!! info ""
 
-    💡 **For part 1, see the** [**May, 2026 newsletter**](https://davescli.com/newsletter/may-2026-updates/)**.**
+    💡 **For part 1, see the** [**May, 2026 newsletter**](https://davescli.com/newsletter/may-2026-updates.md)**.**
 
 Continuing on with this subject, I've been thinking a lot about "artificial intelligence", as I am sure many of you have as well. Recently, an episode of Star Trek was playing: *The Ultimate Computer*. It's amazing how many parallels there are to AI today from a more than 50 year-old show (plus a great performance by William Marshall). Worth a watch if you have the time. A technology cautionary tale for sure.
 

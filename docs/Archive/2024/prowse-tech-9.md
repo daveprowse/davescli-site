@@ -54,7 +54,7 @@ We had a great time at the last one in January. Fun and learning, plus lots of l
 I just recorded a new, deep-dive KVM installation video on an actual Debian 12 system. You can find the video [here on YouTube](https://youtu.be/GgAQw08zJzs). The companion lab document can be found [here](https://github.com/daveprowse/virtualization/blob/main/kvm/kvm-install-debian-12/kvm-install-debian-12.md).
 
 > **[Deep Dive - KVM Installation to Debian 12](https://www.youtube.com/watch?v=GgAQw08zJzs&t=157s)**  
-> 💻 *Join me at one of my Live Streams!* 💻 https://davescli.com/live-training/ ---For the lab document, see this link: https://github.com/daveprowse/virtualiz…
+> 💻 *Join me at one of my Live Streams!* 💻 https://davescli.com/ ---For the lab document, see this link: https://github.com/daveprowse/virtualiz…
 
 ---
 

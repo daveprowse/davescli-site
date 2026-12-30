@@ -11,5 +11,26 @@
   <link rel="icon" href="{{ 'assets/images/favicon/favicon.svg' | url }}" type="image/svg+xml">
   <link rel="apple-touch-icon" href="{{ 'assets/images/favicon/apple-touch-icon.png' | url }}">
   <link rel="manifest" href="{{ 'assets/images/favicon/site.webmanifest' | url }}">
-{% endblock %}
+
+    {#- Link previews for Discord, email, social media -#}
+  {% set og_title = page.meta.title if page.meta and page.meta.title else page.title %}
+  {% if page.url == "" %}{% set og_title = "Dave's CLI" %}{% endif %}
+  {% set og_desc = page.meta.description if page.meta and page.meta.description else config.site_description %}
+  {% set og_image = config.site_url ~ "assets/images/social-card.png" %}
+  {% set og_video = (page.content if page and page.content else "") | split("/embed/") %}
+  {% if page.meta and page.meta.image %}
+    {% set og_image = config.site_url ~ page.meta.image %}
+  {% elif og_video | length > 1 and "youtube" in og_video[0][-30:] %}
+    {% set og_image = "https://i.ytimg.com/vi/" ~ og_video[1][:11] ~ "/maxresdefault.jpg" %}
+  {% endif %}
+  <meta property="og:site_name" content="Dave's CLI">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{ og_title | e }}">
+  <meta property="og:description" content="{{ og_desc | e }}">
+  <meta property="og:url" content="{{ config.site_url ~ page.url }}">
+  <meta property="og:image" content="{{ og_image }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#CB4B16">
+
+  {% endblock %}
 

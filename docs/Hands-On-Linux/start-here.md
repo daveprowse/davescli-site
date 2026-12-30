@@ -5,7 +5,7 @@ description: "Labs and setup for the Hands-On Linux Networking & Security webina
 
 # Hands-On Linux: Start Here
 
-This is the home of my live webinar, [*Hands-On Linux Networking & Security*](https://www.oreilly.com/live-events/hands-on-linux-networking-and-security/0642572408398){target="_blank"}}. All of the labs are right here on the site. Follow along with me during the class, or work through them on your own afterward.
+This is the home of my live webinar, [*Hands-On Linux Networking & Security*](https://www.oreilly.com/live-events/hands-on-linux-networking-and-security/0642572408398){target="_blank"}. All of the labs are right here on the site. Follow along with me during the class, or work through them on your own afterward.
 
 [Have a question? Ask here!](#questions){ .md-button }
 
@@ -54,7 +54,7 @@ Two main options for you:
 
 1. **Install Linux to a virtual machine (VM)**, within a program like [VirtualBox](<https://www.virtualbox.org/wiki/Downloads>). VirtualBox is free to use and is cross-platform. Once installed, you then need to grab an .ISO image for the Linux distribution you want to use. Some of the easier "distros" to start with include [Linux Minx](<https://www.linuxmint.com/download.php>), [Ubuntu Desktop](<https://ubuntu.com/download/desktop>), and [Fedora Workstation](<https://fedoraproject.org/workstation/download/>).  Create a new VM in VirtualBox and point it to the downloaded ISO and your installation will begin. I show this entire process at the following links:
     - At [O'Reilly](<https://learning.oreilly.com/videos/hashicorp-certified-terraform/9780135909560/9780135909560-HCTA4_01_01_02/>)
-    - At [Prowse Tech](<https://prowse.tech/virtualbox/>)
+    - At [Dave's CLI](https://davescli.com/Debian/installing-debian-into-virtualbox/)
 The beauty of this is that you can practice with Linux in an isolated way that won't affect your hardware or software.
 
 2. **Boot your current system from a Live Linux USB flash drive**. To do this, you will need the following:

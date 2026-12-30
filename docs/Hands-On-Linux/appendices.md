@@ -7,6 +7,8 @@ description: "Extra labs, scripts, and a Bash shortcuts cheat sheet"
 
 Extra labs and references that go with the [Day 1](day-1.md) and [Day 2](day-2.md) labs. Click one to open it.
 
+[Have a question? Ask here!](../contact.md){ .md-button }
+
 <!-- repo-lab: z-more-stuff/appendix-1-nmcli-full-lab.md -->
 <!-- repo-lab: z-more-stuff/appendix-2-network-inspection-scripts.md -->
 <!-- repo-lab: z-more-stuff/appendix-3-mtu-performance-test.md -->

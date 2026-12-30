@@ -7,4 +7,4 @@ description: "Your message is on its way"
 
 Thanks! I got your message and will reply by email.
 
-[Back to the labs](index.md){ .md-button }
+[Back to the labs](index.md){ .md-button .pt-back }

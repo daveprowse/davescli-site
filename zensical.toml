@@ -29,6 +29,7 @@ extra_css = [
 
 extra_javascript = [
   "assets/javascripts/pip-video.js",
+  "assets/javascripts/back-to-page.js",
   "assets/javascripts/nav-collapse.js",
   "assets/javascripts/hero-terminal.js",
   "assets/javascripts/footer-center.js",

@@ -208,6 +208,21 @@
         <loc>https://davescli.com/FreeIPA/freeipa-server-install-and-client-user-connection/</loc>
       </url>
       <url>
+        <loc>https://davescli.com/Hands-On-Linux/appendices/</loc>
+      </url>
+      <url>
+        <loc>https://davescli.com/Hands-On-Linux/day-1/</loc>
+      </url>
+      <url>
+        <loc>https://davescli.com/Hands-On-Linux/day-2/</loc>
+      </url>
+      <url>
+        <loc>https://davescli.com/Hands-On-Linux/instructor-notes/</loc>
+      </url>
+      <url>
+        <loc>https://davescli.com/Hands-On-Linux/start-here/</loc>
+      </url>
+      <url>
         <loc>https://davescli.com/KVM/kvm/</loc>
       </url>
       <url>
@@ -224,6 +239,9 @@
       </url>
       <url>
         <loc>https://davescli.com/Linux-Commands/modifying-static-ip-addresses-and-network-connections-with-nmcli/</loc>
+      </url>
+      <url>
+        <loc>https://davescli.com/Linux-Tools/network-inquisition/</loc>
       </url>
       <url>
         <loc>https://davescli.com/Linux-Tools/setting-up-an-rsyslog-server-in-linux/</loc>
@@ -298,10 +316,16 @@
         <loc>https://davescli.com/aplus/</loc>
       </url>
       <url>
+        <loc>https://davescli.com/contact/</loc>
+      </url>
+      <url>
         <loc>https://davescli.com/exam-taking-techniques/</loc>
       </url>
       <url>
         <loc>https://davescli.com/free-linux-troubleshooting-quick-reference/</loc>
+      </url>
+      <url>
+        <loc>https://davescli.com/message-sent/</loc>
       </url>
       <url>
         <loc>https://davescli.com/prometheus-cram-sheet/</loc>

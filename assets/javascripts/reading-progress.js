@@ -10,6 +10,7 @@
     var max = root.scrollHeight - window.innerHeight;
     var p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
     root.style.setProperty("--pt-progress", p.toFixed(4));
+    root.classList.toggle("pt-scrolled", window.scrollY > window.innerHeight);
   }
 
   function request() {

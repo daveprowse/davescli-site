@@ -1,0 +1,32 @@
+/* Contact form (snippets/contact-form.md) */
+.md-typeset .pt-contact {
+  display: flex;
+  flex-direction: column;
+  max-width: 28rem;
+}
+.md-typeset .pt-contact label {
+  margin: 0.6rem 0 0.2rem;
+  font-weight: 700;
+}
+.md-typeset .pt-contact input,
+.md-typeset .pt-contact textarea {
+  padding: 0.4rem 0.6rem;
+  font: inherit;
+  color: var(--md-typeset-color);
+  background-color: var(--md-default-bg-color);
+  border: 1px solid var(--md-default-fg-color--light);
+  border-radius: 0.25rem;
+}
+.md-typeset .pt-contact textarea { resize: vertical; }
+.md-typeset .pt-contact input:focus,
+.md-typeset .pt-contact textarea:focus {
+  outline: 2px solid #2992CF;
+  outline-offset: 1px;
+}
+.md-typeset .pt-contact button {
+  align-self: flex-start;
+  margin-top: 0.8rem;
+  cursor: pointer;
+}
+/* Hidden box that only spam bots tick */
+.md-typeset .pt-contact .pt-contact__trap { display: none; }

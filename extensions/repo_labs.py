@@ -49,6 +49,7 @@ ITEM_RE = re.compile(r"^( *)([-*+]|\d+[.)])( +)(?=\S)")
 HRULE_RE = re.compile(r"^ {0,3}([-*_])( *\1){2,} *$")
 QUOTE_ITEM_RE = re.compile(r"^((?:> ?)+)(?:[-*+]|\d+[.)]) +\S")
 LINK_RE = re.compile(r"(\]\()(?!<|https?:|mailto:|#|/)([^)\s#]+)(#[^)\s]*)?(\))")
+IMAGE_RE = re.compile(r"!\[[^\[\]]*$")
 SCRIPT_RE = re.compile(r"`(?:\./)?([\w.-]+\.sh)`")
 EMOJI_RE = re.compile(r"^[^\w`*(\[]+")
 
@@ -219,6 +220,10 @@ class RepoLabsPreprocessor(Preprocessor):
                 if not os.path.exists(os.path.join(self.repo_path, target)):
                     _log(f"{path} links to {target}, which is not in the repo")
                 url = f"{self.repo_url}/blob/HEAD/{target}{m.group(3) or ''}"
+                if IMAGE_RE.search(line[:m.start()]):
+                    # A picture needs the file itself, not GitHub's page about it
+                    raw = self.repo_url.replace("//github.com/", "//raw.githubusercontent.com/")
+                    url = f"{raw}/HEAD/{target}"
             return f"{m.group(1)}{url}{m.group(4)}"
         return LINK_RE.sub(fix, line)
 

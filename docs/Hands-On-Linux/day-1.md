@@ -7,6 +7,8 @@ description: "Networking commands, SSH, remote monitoring, and Docker networking
 
 Day 1 is all about networking. Click a lab to open it.
 
+[Have a question? Ask here!](../contact.md){ .md-button }
+
 <!-- repo-lab: day1-labs/lab1.md -->
 <!-- repo-lab: day1-labs/lab2.md -->
 <!-- repo-lab: day1-labs/lab3.md -->

@@ -5,7 +5,7 @@ description: "Labs and setup for the Hands-On Linux Networking & Security webina
 
 # Hands-On Linux: Start Here
 
-This is the home of my live webinar, *Hands-On Linux Networking & Security*. All of the labs are right here on the site. Follow along with me during the class, or work through them on your own afterward.
+This is the home of my live webinar, [*Hands-On Linux Networking & Security*](https://www.oreilly.com/live-events/hands-on-linux-networking-and-security/0642572408398){target="_blank"}}. All of the labs are right here on the site. Follow along with me during the class, or work through them on your own afterward.
 
 [Have a question? Ask here!](#questions){ .md-button }
 

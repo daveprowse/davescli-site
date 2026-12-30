@@ -48,7 +48,7 @@ HEADING_RE = re.compile(r"^(#{1,6})\s+(.*?)\s*#*\s*$")
 ITEM_RE = re.compile(r"^( *)([-*+]|\d+[.)])( +)(?=\S)")
 HRULE_RE = re.compile(r"^ {0,3}([-*_])( *\1){2,} *$")
 QUOTE_ITEM_RE = re.compile(r"^((?:> ?)+)(?:[-*+]|\d+[.)]) +\S")
-LINK_RE = re.compile(r"(\]\()(?!https?:|mailto:|#|/)([^)\s#]+)(#[^)\s]*)?(\))")
+LINK_RE = re.compile(r"(\]\()(?!<|https?:|mailto:|#|/)([^)\s#]+)(#[^)\s]*)?(\))")
 SCRIPT_RE = re.compile(r"`(?:\./)?([\w.-]+\.sh)`")
 EMOJI_RE = re.compile(r"^[^\w`*(\[]+")
 

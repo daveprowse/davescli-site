@@ -9,7 +9,7 @@ This is the home of my live webinar, [*Hands-On Linux Networking & Security*](ht
 
 [Have a question? Ask here!](#questions){ .md-button }
 
-Want your own copy of the labs? Clone the repository:
+Want your own copy of the labs? Clone the [repository](https://github.com/daveprowse/hands-on-linux){target="_blank}:
 
 ```bash
 git clone https://github.com/daveprowse/hands-on-linux

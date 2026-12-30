@@ -12,6 +12,12 @@
 * Fedora
     * [Fedora 44 Upgrade & KVM Install](Fedora/fedora-44-upgrade-kvm-install.md)
     * [Fedora 38 WS Install to KVM](Fedora/fedora-38-ws-install-to-kvm.md)
+* Hands-On Linux (Webinar)
+    * [Start Here](Hands-On-Linux/start-here.md)
+    * [Day 1 Labs](Hands-On-Linux/day-1.md)
+    * [Day 2 Labs](Hands-On-Linux/day-2.md)
+    * [Appendices](Hands-On-Linux/appendices.md)
+    * [Instructor Notes](Hands-On-Linux/instructor-notes.md)
 * FreeIPA
     * [FreeIPA Server Install and Client/User Connection](FreeIPA/freeipa-server-install-and-client-user-connection.md)
 * Kea DHCP
@@ -27,6 +33,7 @@
     * [Analysis with top in Linux](Linux-Tools/top.md)
     * [Setting up an rsyslog Server in Linux](Linux-Tools/setting-up-an-rsyslog-server-in-linux.md)
     * [Working with rsync](Linux-Tools/working-with-rsync.md)
+    * [Network Inquisition](Linux-Tools/network-inquisition.md)
 * Markdown
     * [Markdown - My Go-to Markup Tool](Markdown/markdown.md)
 * Networking

@@ -1,0 +1,11 @@
+/* Labs from the hands-on-linux repo (extensions/repo_labs.py):
+   an open lab reads like a normal page instead of a tinted box. */
+.md-typeset details.pt-repo-lab[open] {
+  background-color: transparent;
+  border: 1px solid rgba(41, 146, 207, 0.4);
+}
+
+/* Lab text and lists at full page size; notes and code keep their smaller size */
+.md-typeset details.pt-repo-lab {
+  font-size: 0.75rem;
+}

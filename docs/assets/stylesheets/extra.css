@@ -614,3 +614,18 @@ html:has(.md-typeset pre:hover, .md-code__button:focus-visible) .md-tooltip2__in
   left: max(0.8rem, calc(var(--md-tooltip-host-x) + 2 * var(--md-tooltip-x) - var(--md-tooltip-width)));
 }
 
+/* Back to top button: sits above the support bar, centered under the post
+   column, and stays visible once you're a screen down the page */
+.md-top {
+  bottom: calc(var(--pt-meta-height, 2.35rem) + 0.8rem);
+}
+@media screen and (min-width: 76.25em) {
+  [dir="ltr"] .md-top {
+    margin-left: calc(var(--pt-content-left, 0px) + var(--pt-content-width, 100vw) - 5rem);
+  }
+}
+html.pt-scrolled .md-top[hidden] {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(-50%);
+}

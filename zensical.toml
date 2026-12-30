@@ -8,6 +8,7 @@ copyright = 'If you like my work, support me on <a href="https://oreillymedia.px
 
 extra_css = [
   "assets/stylesheets/challenge.css",
+  "assets/stylesheets/contact.css",
   "assets/stylesheets/extra.css",
   "assets/stylesheets/header-bg.css",  
   "assets/stylesheets/hero-terminal.css",
@@ -19,6 +20,7 @@ extra_css = [
   "assets/stylesheets/reading-mode.css",
   "assets/stylesheets/reading-progress.css",
   "assets/stylesheets/rebrand-note.css",
+  "assets/stylesheets/repo-labs.css",
   "assets/stylesheets/sandbox.css",
   "assets/stylesheets/signup-button.css",
   "assets/stylesheets/toc-collapse.css",
@@ -30,6 +32,7 @@ extra_javascript = [
   "assets/javascripts/nav-collapse.js",
   "assets/javascripts/hero-terminal.js",
   "assets/javascripts/footer-center.js",
+  "assets/javascripts/one-lab-open.js",
   "assets/javascripts/open-on-link.js",
   "assets/javascripts/pip-code-fit.js",
   "assets/javascripts/reading-mode.js",
@@ -96,6 +99,7 @@ footnotes = {}
 key_spans = {}
 lab_scripts = {}
 lab_appendices = {}
+repo_labs = {}
 link_cards = {}
 abbr_glossary.glossary = "snippets/glossary.md"
 md_in_html = {}
